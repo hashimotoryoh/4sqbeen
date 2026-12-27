@@ -7,8 +7,11 @@ import { SITE_ORIGIN } from '../src/site.ts'
 const origin = (process.argv[2] ?? SITE_ORIGIN).replace(/\/$/, '')
 const share = encodeShare(sample)
 // 初回デプロイの直後は、証明書とDNSの準備に数分かかることがある
-const RETRY_FOR = 5 * 60_000
+const CONNECT_FOR = 5 * 60_000
+// つながったあとも、新しい版が行き渡るまで一部のページだけ失敗することがある
+const SETTLE_FOR = 2 * 60_000
 const RETRY_EVERY = 10_000
+const wait = () => new Promise((resolve) => setTimeout(resolve, RETRY_EVERY))
 
 const get = (path, headers = {}) =>
   fetch(origin + path, { headers, redirect: 'manual', signal: AbortSignal.timeout(20_000) })
@@ -54,7 +57,7 @@ const checks = {
   },
 }
 
-const deadline = Date.now() + RETRY_FOR
+const deadline = Date.now() + CONNECT_FOR
 for (;;) {
   const connected = await get('/robots.txt').then(
     (res) => res.ok,
@@ -66,20 +69,28 @@ for (;;) {
     process.exit(1)
   }
   console.log('  接続を待っています…')
-  await new Promise((resolve) => setTimeout(resolve, RETRY_EVERY))
+  await wait()
 }
 
-let failed = 0
-for (const [name, check] of Object.entries(checks)) {
-  try {
-    await check()
-    console.log(`  ✔ ${name}`)
-  } catch (error) {
-    failed++
-    console.error(`  ✖ ${name}: ${error.message}`)
+const settleBy = Date.now() + SETTLE_FOR
+let pending = Object.entries(checks)
+for (;;) {
+  const failed = []
+  for (const [name, check] of pending) {
+    try {
+      await check()
+      console.log(`  ✔ ${name}`)
+    } catch (error) {
+      failed.push([name, check])
+      console.error(`  ✖ ${name}: ${error.message}`)
+    }
   }
-}
-if (failed > 0) {
-  console.error(`\n${failed}件の問題があります。前の版に戻すには: npx wrangler rollback`)
-  process.exit(1)
+  if (failed.length === 0) break
+  if (Date.now() > settleBy) {
+    console.error(`\n${failed.length}件の問題があります。前の版に戻すには: npx wrangler rollback`)
+    process.exit(1)
+  }
+  console.log(`  ${failed.length}件を${RETRY_EVERY / 1000}秒後に確認し直します…`)
+  await wait()
+  pending = failed
 }
