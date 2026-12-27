@@ -1,0 +1,48 @@
+---
+// The terms and the privacy policy. Texts are in src/legal; the Japanese ones are authoritative.
+import type { MarkdownInstance } from 'astro'
+import { LANGUAGES, type Language } from '../../../shared/languages.ts'
+import { messages } from '../../i18n/index.ts'
+import Base from '../../layouts/Base.astro'
+import { CONTACT, LEGAL_UPDATED, OPERATOR, SITE_NAME } from '../../site.ts'
+
+export const getStaticPaths = () =>
+  LANGUAGES.flatMap((lang) => ['terms', 'privacy'].map((doc) => ({ params: { lang, doc } })))
+const lang = Astro.params.lang as Language
+const doc = Astro.params.doc as 'terms' | 'privacy'
+const t = messages[lang].legal
+
+const texts = import.meta.glob<MarkdownInstance<Record<string, never>>>('../../legal/*/*.md', {
+  eager: true,
+})
+const text = texts[`../../legal/${lang}/${doc}.md`]
+if (!text) throw new Error(`Missing legal text: ${lang}/${doc}`)
+const { Content } = text
+const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(
+  new Date(LEGAL_UPDATED),
+)
+---
+
+<Base lang={lang} title={t[doc]} description={`${t[doc]} | ${SITE_NAME}`} path={`${doc}/`}>
+  <article class="prose mx-auto w-full max-w-3xl px-4 py-8 wrap-anywhere">
+    <h1>{t[doc]}</h1>
+    {t.translationNote && (
+      <p role="note" class="alert">
+        <span>
+          {t.translationNote}{' '}
+          <a href={`/ja/${doc}/`} class="whitespace-nowrap" lang="ja" hreflang="ja">
+            日本語
+          </a>
+        </span>
+      </p>
+    )}
+    <p>
+      {t.updated}: <time datetime={LEGAL_UPDATED}>{date}</time>
+      <br />
+      {t.operator}: {lang === 'ja' ? OPERATOR.ja : OPERATOR.en}
+      <br />
+      {t.contact}: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+    </p>
+    <Content />
+  </article>
+</Base>
