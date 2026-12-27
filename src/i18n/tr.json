@@ -1,0 +1,93 @@
+{
+  "languageName": "Türkçe",
+  "languageLabel": "Dil",
+  "home": {
+    "title": "Check-in’lerin dünyayı renklendirsin.",
+    "lead": "Swarm geçmişinde gittiğin ülke ve bölgeleri bulup boş haritayı dolduruyoruz.",
+    "start": "Swarm’ı bağla ve boya",
+    "starting": "Foursquare açılıyor…",
+    "sampleAlt": "Gidilen ülkelerin boyandığı örnek dünya haritası",
+    "privacy": "Geçmişin ve giriş bilgilerin saklanmaz. Bu sayfaya yalnızca ülke kodları ve sayılar ulaşır.",
+    "unofficial": "Resmî bir Foursquare veya Swarm hizmeti değildir.",
+    "agree": "Bağlanarak şu belgeleri kabul etmiş olursun: {terms}, {privacy}."
+  },
+  "map": {
+    "title": "Gidilen ülke ve bölgeler",
+    "connecting": "Swarm’a bağlanılıyor…",
+    "reading": "Check-in’lerin okunuyor",
+    "progress": "{fetched} / {total}",
+    "done": "{total} check-in okundu.",
+    "empty": "Check-in bulunamadı.",
+    "partial": "{total} check-in’den yalnızca {fetched} tanesi okunabildi; bazı ülkeler eksik olabilir.",
+    "withoutCountry": "{count} check-in’de ülke bilgisi yoktu.",
+    "again": "Haritayı yeniden boya",
+    "kept": "Şu ana kadar bulunan ülkeler haritada duruyor.",
+    "errors": {
+      "denied": "Erişime izin verilmediği için harita boyanamıyor.",
+      "no_code": "Haritalar saklanmaz; sayfa yeniden açıldığında silinir. Haritanı yeniden boyamak için tekrar bağlan.",
+      "state": "Bağlantının süresi doldu veya bağlantı başka bir pencerede başlatıldı. Lütfen tekrar dene.",
+      "payment_required": "Foursquare tarafındaki bir kısıtlama nedeniyle geçmişin şu anda okunamıyor.",
+      "rate_limited_or_forbidden": "Foursquare okuma sınırına ulaşıldı. Yaklaşık bir saat sonra tekrar dene.",
+      "unauthorized": "Foursquare bağlantıyı reddetti. Lütfen yeniden bağlan.",
+      "upstream": "Foursquare’e ulaşılamadı. Biraz bekleyip tekrar dene.",
+      "bad_response": "Foursquare’in yanıtı okunamadı. Biraz bekleyip tekrar dene.",
+      "network": "Bağlantı koptu. Ağını kontrol edip tekrar dene.",
+      "busy": "Art arda çok fazla istek gönderildi. Yaklaşık bir dakika bekleyip tekrar dene."
+    }
+  },
+  "world": {
+    "label": "Dünya haritası",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "reset": "Tüm dünyayı göster"
+  },
+  "places": {
+    "countries": "Ülkeler",
+    "regions": "Bölgeler",
+    "other": "ISO 3166-1’de olmayanlar",
+    "list": "Liste",
+    "title": "Gidilen ülke ve bölgeler",
+    "close": "Kapat",
+    "basis": "Sayılar, uluslararası ISO 3166-1 standardındaki 249 kayda dayanır. Standardın bağımsız olarak işaretlediği 194 kayıt ülke, diğer 55 kayıt bölge olarak gösterilir. Kosova standartta yer almadığı için sayılmaz. Bu ayrım, herhangi bir yerin siyasi statüsü hakkında görüş bildirmez."
+  },
+  "share": {
+    "title": "Haritanı paylaş",
+    "previewAlt": "Paylaşılacak görselin önizlemesi",
+    "format": "Görsel biçimi",
+    "wide": "Yatay",
+    "square": "Kare",
+    "native": "Görseli paylaş",
+    "save": "Görseli kaydet",
+    "x": "X’te paylaş",
+    "facebook": "Facebook’ta paylaş",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı.",
+    "copyFailed": "Kopyalanamadı. Bu bağlantıyı seçip kopyala.",
+    "failed": "Görsel oluşturulamadı. Bağlantı yine de çalışıyor.",
+    "text": "Şimdiye kadar gittiğim ülke ve bölge sayısı: {count}.",
+    "instagram": "Instagram için görseli kaydedip uygulamadan paylaş.",
+    "linkNote": "X, Facebook ve bağlantı, gittiğin ülkeleri içerir. Bağlantıya sahip herkes bunları görebilir ve bu geri alınamaz.",
+    "button": "Paylaş",
+    "preparing": "Görsel hazırlanıyor"
+  },
+  "shared": {
+    "title": "Gidilen ülke ve bölgeler",
+    "cardTitle": "Gidilen ülke ve bölge sayısı: __COUNT__",
+    "cardDescription": "Swarm check-in’leriyle boyanmış bir dünya haritası.",
+    "invalid": "Bu bağlantıda okunabilir bir harita yok.",
+    "cta": "Kendi haritanı boya"
+  },
+  "legal": {
+    "terms": "Kullanım Koşulları",
+    "privacy": "Gizlilik Politikası",
+    "updated": "Son güncelleme",
+    "operator": "İşleten",
+    "contact": "İletişim",
+    "translationNote": "Bu metin bilgi amaçlı bir çeviridir. Japonca sürümden farklıysa Japonca sürüm geçerlidir."
+  },
+  "skip": "İçeriğe geç",
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "home": "Ana sayfaya git"
+  }
+}

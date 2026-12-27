@@ -1,0 +1,93 @@
+{
+  "languageName": "繁體中文",
+  "languageLabel": "語言",
+  "home": {
+    "title": "打過卡的國家，逐一上色。",
+    "lead": "從你的 Swarm 紀錄找出去過的國家與地區，為空白地圖上色。",
+    "start": "連結 Swarm 並上色",
+    "starting": "正在開啟 Foursquare…",
+    "sampleAlt": "已為去過的國家上色的世界地圖範例",
+    "privacy": "我們不會儲存你的紀錄與登入資訊。傳到此頁面的只有國家代碼與數量。",
+    "unofficial": "本服務並非 Foursquare 或 Swarm 的官方服務。",
+    "agree": "連結即表示你同意{terms}與{privacy}。"
+  },
+  "map": {
+    "title": "去過的國家與地區",
+    "connecting": "正在連線至 Swarm…",
+    "reading": "正在讀取打卡紀錄",
+    "progress": "{fetched} / {total} 筆",
+    "done": "已讀取 {total} 筆打卡。",
+    "empty": "找不到打卡紀錄。",
+    "partial": "{total} 筆打卡中只讀取到 {fetched} 筆，可能有國家尚未上色。",
+    "withoutCountry": "有 {count} 筆打卡沒有國家資訊。",
+    "again": "重新上色",
+    "kept": "目前已上色的部分仍保留在地圖上。",
+    "errors": {
+      "denied": "未取得授權，無法為地圖上色。",
+      "no_code": "地圖不會儲存，重新開啟頁面後就會消失。再次連結即可重新上色。",
+      "state": "連結已過期，或是在其他視窗中開始的。請再試一次。",
+      "payment_required": "由於 Foursquare 方面的限制，目前無法讀取紀錄。",
+      "rate_limited_or_forbidden": "已達到 Foursquare 的讀取次數上限。請約一小時後再試。",
+      "unauthorized": "Foursquare 拒絕了連結。請重新連結。",
+      "upstream": "無法與 Foursquare 通訊。請稍後再試。",
+      "bad_response": "無法辨識 Foursquare 的回應。請稍後再試。",
+      "network": "連線中斷。請檢查網路後再試一次。",
+      "busy": "要求過於頻繁。請等待約一分鐘後再試。"
+    }
+  },
+  "world": {
+    "label": "世界地圖",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "reset": "顯示整個世界"
+  },
+  "places": {
+    "countries": "國家",
+    "regions": "地區",
+    "other": "不在 ISO 3166-1 中",
+    "list": "清單",
+    "title": "去過的國家與地區",
+    "close": "關閉",
+    "basis": "國家與地區的數量依據國際標準 ISO 3166-1 的 249 個項目。標準中標為獨立的 194 個計為「國家」，其餘 55 個計為「地區」。科索沃不在該標準中，因此不計入。此區分不代表我們對任何地方政治地位的看法。"
+  },
+  "share": {
+    "title": "分享地圖",
+    "previewAlt": "分享圖片預覽",
+    "format": "圖片形狀",
+    "wide": "橫式",
+    "square": "正方形",
+    "native": "分享圖片",
+    "save": "儲存圖片",
+    "x": "發佈到 X",
+    "facebook": "發佈到 Facebook",
+    "copy": "複製連結",
+    "copied": "已複製連結。",
+    "copyFailed": "無法複製。請選取此連結後複製。",
+    "failed": "無法產生圖片。連結仍可使用。",
+    "text": "到目前為止，我去過 {count} 個國家與地區。",
+    "instagram": "要發佈到 Instagram，請先儲存圖片，再從應用程式發佈。",
+    "linkNote": "X、Facebook 和連結中包含你去過的國家。任何知道連結的人都能看到，且無法收回。",
+    "button": "分享",
+    "preparing": "正在準備圖片"
+  },
+  "shared": {
+    "title": "去過的國家與地區",
+    "cardTitle": "去過 __COUNT__ 個國家與地區",
+    "cardDescription": "根據 Swarm 打卡上色的世界地圖。",
+    "invalid": "無法讀取此連結中的地圖。",
+    "cta": "為自己的地圖上色"
+  },
+  "legal": {
+    "terms": "使用條款",
+    "privacy": "隱私權政策",
+    "updated": "最後更新",
+    "operator": "營運者",
+    "contact": "聯絡方式",
+    "translationNote": "本文為參考譯文。如與日文版不一致，以日文版為準。"
+  },
+  "skip": "跳至主要內容",
+  "notFound": {
+    "title": "找不到頁面",
+    "home": "返回首頁"
+  }
+}

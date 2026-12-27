@@ -1,0 +1,93 @@
+{
+  "languageName": "English",
+  "languageLabel": "Language",
+  "home": {
+    "title": "Watch your check‑ins color the world.",
+    "lead": "We find every country and region in your Swarm history and fill in a blank map.",
+    "start": "Connect Swarm and fill the map",
+    "starting": "Opening Foursquare…",
+    "sampleAlt": "Example world map with visited countries filled in",
+    "privacy": "Your history and sign-in are never stored. Only country codes and counts reach this page.",
+    "unofficial": "Not an official Foursquare or Swarm service.",
+    "agree": "By connecting, you agree to the {terms} and {privacy}."
+  },
+  "map": {
+    "title": "Countries and regions visited",
+    "connecting": "Connecting to Swarm…",
+    "reading": "Reading your check-ins",
+    "progress": "{fetched} / {total}",
+    "done": "Read {total} check-ins.",
+    "empty": "No check-ins found.",
+    "partial": "Only {fetched} of {total} check-ins could be read, so some countries may be missing.",
+    "withoutCountry": "{count} check-ins had no country information.",
+    "again": "Fill the map again",
+    "kept": "The countries found so far are still on the map.",
+    "errors": {
+      "denied": "Access wasn't granted, so the map can't be filled.",
+      "no_code": "Maps aren't stored, so reopening the page clears them. Connect again to refill yours.",
+      "state": "This connection expired or was started in another window. Please try again.",
+      "payment_required": "A limit on Foursquare's side is blocking your history right now.",
+      "rate_limited_or_forbidden": "Foursquare's hourly reading limit was reached. Try again in about an hour.",
+      "unauthorized": "Foursquare rejected the connection. Please connect again.",
+      "upstream": "Couldn't reach Foursquare. Wait a moment and try again.",
+      "bad_response": "Foursquare sent a response we couldn't read. Wait a moment and try again.",
+      "network": "The connection dropped. Check your network and try again.",
+      "busy": "Too many requests in a row. Wait about a minute and try again."
+    }
+  },
+  "world": {
+    "label": "World map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Show the whole world"
+  },
+  "places": {
+    "countries": "Countries",
+    "regions": "Regions",
+    "other": "Not in ISO 3166-1",
+    "list": "List",
+    "title": "Countries and regions visited",
+    "close": "Close",
+    "basis": "Counts follow the 249 entries of the international standard ISO 3166-1. The 194 it marks as independent are shown as countries, the other 55 as regions. Kosovo is not in the standard, so it isn't counted. This division says nothing about our view of any place's political status."
+  },
+  "share": {
+    "title": "Share your map",
+    "previewAlt": "Preview of the image to share",
+    "format": "Image shape",
+    "wide": "Wide",
+    "square": "Square",
+    "native": "Share image",
+    "save": "Save image",
+    "x": "Post on X",
+    "facebook": "Post on Facebook",
+    "copy": "Copy link",
+    "copied": "Link copied.",
+    "copyFailed": "Couldn't copy. Select this link and copy it.",
+    "failed": "Couldn't create the image. The link still works.",
+    "text": "Countries and regions I've visited so far: {count}.",
+    "instagram": "For Instagram, save the image and post it from the app.",
+    "linkNote": "X, Facebook and the link include the countries you've visited. Anyone with the link can see them, and it can't be taken back.",
+    "button": "Share",
+    "preparing": "Preparing the image"
+  },
+  "shared": {
+    "title": "Countries and regions visited",
+    "cardTitle": "Countries and regions visited: __COUNT__",
+    "cardDescription": "A world map filled in from Swarm check-ins.",
+    "invalid": "This link doesn't contain a readable map.",
+    "cta": "Fill in your own map"
+  },
+  "legal": {
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "updated": "Last updated",
+    "operator": "Operator",
+    "contact": "Contact",
+    "translationNote": "This is a translation for reference. If it differs from the Japanese version, the Japanese version applies."
+  },
+  "skip": "Skip to content",
+  "notFound": {
+    "title": "Page not found",
+    "home": "Go to the home page"
+  }
+}

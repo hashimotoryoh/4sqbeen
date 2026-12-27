@@ -1,0 +1,93 @@
+{
+  "languageName": "Français",
+  "languageLabel": "Langue",
+  "home": {
+    "title": "Vos check-ins colorient le monde.",
+    "lead": "Nous retrouvons dans votre historique Swarm les pays et régions visités et remplissons une carte vierge.",
+    "start": "Connecter Swarm et colorier",
+    "starting": "Ouverture de Foursquare…",
+    "sampleAlt": "Exemple de carte du monde où les pays visités sont coloriés",
+    "privacy": "Votre historique et vos identifiants ne sont jamais conservés. Seuls des codes de pays et des nombres parviennent à cette page.",
+    "unofficial": "Ce service n’est pas un service officiel de Foursquare ou de Swarm.",
+    "agree": "En vous connectant, vous acceptez les {terms} et la {privacy}."
+  },
+  "map": {
+    "title": "Pays et régions visités",
+    "connecting": "Connexion à Swarm…",
+    "reading": "Lecture de vos check-ins",
+    "progress": "{fetched} / {total}",
+    "done": "Check-ins lus : {total}.",
+    "empty": "Aucun check-in trouvé.",
+    "partial": "Seuls {fetched} check-ins sur {total} ont pu être lus ; il peut manquer des pays.",
+    "withoutCountry": "Check-ins sans information de pays : {count}.",
+    "again": "Colorier à nouveau",
+    "kept": "Les pays trouvés jusqu’ici restent sur la carte.",
+    "errors": {
+      "denied": "L’accès n’a pas été accordé, la carte ne peut donc pas être coloriée.",
+      "no_code": "Les cartes ne sont pas conservées : elles disparaissent quand la page est rouverte. Reconnectez-vous pour colorier la vôtre.",
+      "state": "La connexion a expiré ou a été lancée dans une autre fenêtre. Veuillez réessayer.",
+      "payment_required": "Une limite imposée par Foursquare empêche actuellement la lecture de votre historique.",
+      "rate_limited_or_forbidden": "La limite de lecture de Foursquare est atteinte. Réessayez dans une heure environ.",
+      "unauthorized": "Foursquare a refusé la connexion. Veuillez vous reconnecter.",
+      "upstream": "Impossible de joindre Foursquare. Patientez un instant, puis réessayez.",
+      "bad_response": "La réponse de Foursquare est illisible. Patientez un instant, puis réessayez.",
+      "network": "La connexion a été interrompue. Vérifiez votre réseau, puis réessayez.",
+      "busy": "Trop de requêtes à la suite. Patientez une minute environ, puis réessayez."
+    }
+  },
+  "world": {
+    "label": "Carte du monde",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "reset": "Afficher le monde entier"
+  },
+  "places": {
+    "countries": "Pays",
+    "regions": "Régions",
+    "other": "Hors ISO 3166-1",
+    "list": "Liste",
+    "title": "Pays et régions visités",
+    "close": "Fermer",
+    "basis": "Les totaux suivent les 249 entrées de la norme internationale ISO 3166-1. Les 194 entrées qu’elle indique comme indépendantes sont comptées comme pays, les 55 autres comme régions. Le Kosovo ne figure pas dans la norme et n’est donc pas compté. Cette répartition n’exprime aucune opinion sur le statut politique d’un lieu."
+  },
+  "share": {
+    "title": "Partager votre carte",
+    "previewAlt": "Aperçu de l’image à partager",
+    "format": "Format de l’image",
+    "wide": "Paysage",
+    "square": "Carré",
+    "native": "Partager l’image",
+    "save": "Enregistrer l’image",
+    "x": "Publier sur X",
+    "facebook": "Publier sur Facebook",
+    "copy": "Copier le lien",
+    "copied": "Lien copié.",
+    "copyFailed": "Copie impossible. Sélectionnez ce lien et copiez-le.",
+    "failed": "Impossible de créer l’image. Le lien fonctionne toujours.",
+    "text": "Pays et régions que j’ai visités jusqu’ici : {count}.",
+    "instagram": "Pour Instagram, enregistrez l’image, puis publiez-la depuis l’application.",
+    "linkNote": "X, Facebook et le lien contiennent les pays que vous avez visités. Toute personne disposant du lien peut les voir, et cela ne peut pas être annulé.",
+    "button": "Partager",
+    "preparing": "Préparation de l’image"
+  },
+  "shared": {
+    "title": "Pays et régions visités",
+    "cardTitle": "Pays et régions visités : __COUNT__",
+    "cardDescription": "Une carte du monde coloriée à partir de check-ins Swarm.",
+    "invalid": "Ce lien ne contient pas de carte lisible.",
+    "cta": "Colorier votre propre carte"
+  },
+  "legal": {
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité",
+    "updated": "Dernière mise à jour",
+    "operator": "Exploitant",
+    "contact": "Contact",
+    "translationNote": "Ceci est une traduction fournie à titre indicatif. En cas de divergence, la version japonaise prévaut."
+  },
+  "skip": "Aller au contenu",
+  "notFound": {
+    "title": "Page introuvable",
+    "home": "Aller à l’accueil"
+  }
+}

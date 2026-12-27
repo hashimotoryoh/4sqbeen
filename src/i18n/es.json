@@ -1,0 +1,93 @@
+{
+  "languageName": "Español",
+  "languageLabel": "Idioma",
+  "home": {
+    "title": "Tus check-ins colorean el mundo.",
+    "lead": "Buscamos en tu historial de Swarm los países y regiones que has visitado y rellenamos un mapa en blanco.",
+    "start": "Conectar Swarm y colorear",
+    "starting": "Abriendo Foursquare…",
+    "sampleAlt": "Ejemplo de mapamundi con los países visitados coloreados",
+    "privacy": "No guardamos tu historial ni tus credenciales. A esta página solo llegan códigos de país y cantidades.",
+    "unofficial": "No es un servicio oficial de Foursquare ni de Swarm.",
+    "agree": "Al conectar, aceptas los {terms} y la {privacy}."
+  },
+  "map": {
+    "title": "Países y regiones visitados",
+    "connecting": "Conectando con Swarm…",
+    "reading": "Leyendo tus check-ins",
+    "progress": "{fetched} / {total}",
+    "done": "Check-ins leídos: {total}.",
+    "empty": "No se encontraron check-ins.",
+    "partial": "Solo se pudieron leer {fetched} de {total} check-ins, así que pueden faltar países.",
+    "withoutCountry": "Check-ins sin información de país: {count}.",
+    "again": "Volver a colorear",
+    "kept": "Los países encontrados hasta ahora siguen en el mapa.",
+    "errors": {
+      "denied": "No se concedió el acceso, así que no se puede colorear el mapa.",
+      "no_code": "Los mapas no se guardan, por eso desaparecen al volver a abrir la página. Conéctate de nuevo para colorear el tuyo.",
+      "state": "La conexión caducó o se inició en otra ventana. Inténtalo de nuevo.",
+      "payment_required": "Una limitación de Foursquare impide leer tu historial en este momento.",
+      "rate_limited_or_forbidden": "Se alcanzó el límite de lecturas de Foursquare. Inténtalo de nuevo en una hora aproximadamente.",
+      "unauthorized": "Foursquare rechazó la conexión. Conéctate de nuevo.",
+      "upstream": "No se pudo contactar con Foursquare. Espera un momento e inténtalo de nuevo.",
+      "bad_response": "No pudimos interpretar la respuesta de Foursquare. Espera un momento e inténtalo de nuevo.",
+      "network": "Se cortó la conexión. Comprueba tu red e inténtalo de nuevo.",
+      "busy": "Demasiadas solicitudes seguidas. Espera un minuto e inténtalo de nuevo."
+    }
+  },
+  "world": {
+    "label": "Mapamundi",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "reset": "Ver todo el mundo"
+  },
+  "places": {
+    "countries": "Países",
+    "regions": "Regiones",
+    "other": "Fuera de ISO 3166-1",
+    "list": "Lista",
+    "title": "Países y regiones visitados",
+    "close": "Cerrar",
+    "basis": "El recuento sigue las 249 entradas de la norma internacional ISO 3166-1. Las 194 que la norma marca como independientes figuran como países y las otras 55 como regiones. Kosovo no está en la norma, por lo que no se cuenta. Esta división no expresa ninguna opinión sobre la situación política de ningún lugar."
+  },
+  "share": {
+    "title": "Compartir tu mapa",
+    "previewAlt": "Vista previa de la imagen para compartir",
+    "format": "Forma de la imagen",
+    "wide": "Horizontal",
+    "square": "Cuadrada",
+    "native": "Compartir imagen",
+    "save": "Guardar imagen",
+    "x": "Publicar en X",
+    "facebook": "Publicar en Facebook",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado.",
+    "copyFailed": "No se pudo copiar. Selecciona este enlace y cópialo.",
+    "failed": "No se pudo crear la imagen. El enlace sigue funcionando.",
+    "text": "Países y regiones que he visitado hasta ahora: {count}.",
+    "instagram": "Para Instagram, guarda la imagen y publícala desde la aplicación.",
+    "linkNote": "X, Facebook y el enlace incluyen los países que has visitado. Cualquiera que tenga el enlace puede verlos y no se puede deshacer.",
+    "button": "Compartir",
+    "preparing": "Preparando la imagen"
+  },
+  "shared": {
+    "title": "Países y regiones visitados",
+    "cardTitle": "Países y regiones visitados: __COUNT__",
+    "cardDescription": "Un mapamundi coloreado con check-ins de Swarm.",
+    "invalid": "Este enlace no contiene un mapa legible.",
+    "cta": "Colorear tu propio mapa"
+  },
+  "legal": {
+    "terms": "Términos de uso",
+    "privacy": "Política de privacidad",
+    "updated": "Última actualización",
+    "operator": "Responsable",
+    "contact": "Contacto",
+    "translationNote": "Esta es una traducción de referencia. Si difiere de la versión japonesa, prevalece la japonesa."
+  },
+  "skip": "Ir al contenido",
+  "notFound": {
+    "title": "Página no encontrada",
+    "home": "Ir a la página de inicio"
+  }
+}
