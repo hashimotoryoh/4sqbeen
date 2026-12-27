@@ -1,0 +1,3 @@
+# .dev.vars にコピーして値を記入する。.dev.vars は共有・コミットしない。
+FSQ_CLIENT_ID=
+FSQ_CLIENT_SECRET=
