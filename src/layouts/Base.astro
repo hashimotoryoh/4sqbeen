@@ -1,0 +1,121 @@
+---
+import { FALLBACK, LANGUAGES, type Language } from '../../shared/languages.ts'
+import { messages } from '../i18n/index.ts'
+import { SITE_NAME, SITE_ORIGIN } from '../site.ts'
+import '../styles/global.css'
+
+interface Props {
+  lang: Language
+  title: string
+  description?: string
+  /** Path after the language, when the page exists in every language. */ path?: string
+  noindex?: boolean
+  /** Fill the window, for map screens. */ full?: boolean
+}
+const { lang, title, description, path, noindex, full } = Astro.props
+const t = messages[lang]
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title} | {SITE_NAME}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {path !== undefined && !noindex && (
+      <>
+        <link rel="canonical" href={`${SITE_ORIGIN}/${lang}/${path}`} />
+        {LANGUAGES.map((l) => (
+          <link rel="alternate" hreflang={l} href={`${SITE_ORIGIN}/${l}/${path}`} />
+        ))}
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={path ? `${SITE_ORIGIN}/${FALLBACK}/${path}` : `${SITE_ORIGIN}/`}
+        />
+      </>
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="author" href="/humans.txt" type="text/plain" />
+    <slot name="head" />
+  </head>
+  <body class:list={['flex flex-col', full ? 'h-dvh' : 'min-h-dvh']}>
+    <a
+      class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:h-10 focus:px-4 focus:start-2 focus:top-2 focus:z-10"
+      href="#main"
+    >
+      {t.skip}
+    </a>
+    <header class="navbar bg-base-100 px-2 sm:px-4">
+      <div class="navbar-start">
+        <a class="btn btn-ghost text-xl" href={`/${lang}/`}>
+          {SITE_NAME}
+        </a>
+      </div>
+      {path !== undefined && (
+        <nav class="navbar-end" aria-label={t.languageLabel}>
+          <button
+            class="btn btn-ghost [anchor-name:--languages]"
+            type="button"
+            popovertarget="languages"
+          >
+            {t.languageName}
+            <span aria-hidden="true">▾</span>
+          </button>
+          <ul
+            class="dropdown dropdown-end menu bg-base-100 rounded-box w-52 shadow-md [position-anchor:--languages]"
+            popover
+            id="languages"
+          >
+            {LANGUAGES.map((l) => (
+              <li>
+                <a
+                  class:list={[l === lang && 'menu-active']}
+                  href={`/${l}/${path}`}
+                  lang={l}
+                  hreflang={l}
+                  data-lang={l}
+                  aria-current={l === lang ? 'true' : undefined}
+                >
+                  {messages[l].languageName}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+    <main id="main" tabindex="-1" class="outline-none flex min-h-0 flex-1 flex-col">
+      <slot />
+    </main>
+    {!full && (
+      <footer class="footer sm:footer-horizontal bg-base-200 text-base-content/80 justify-between p-4 sm:px-6">
+        <nav class="flex flex-wrap gap-x-4 gap-y-2">
+          <a class="link link-hover" href={`/${lang}/terms/`}>
+            {t.legal.terms}
+          </a>
+          <a class="link link-hover" href={`/${lang}/privacy/`}>
+            {t.legal.privacy}
+          </a>
+        </nav>
+        <div>
+          <p>Powered by Foursquare</p>
+          <p>{t.home.unofficial}</p>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>
+<script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
+    a.addEventListener('click', () => {
+      document.cookie = `lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
+    })
+  }
+</script>

@@ -1,0 +1,25 @@
+---
+import { LANGUAGES } from '../../shared/languages.ts'
+import { messages } from '../i18n/index.ts'
+import Base from '../layouts/Base.astro'
+const t = messages.en.notFound
+---
+
+<Base lang="en" title={t.title} noindex>
+  <div class="hero flex-1">
+    <div class="hero-content text-center">
+      <div>
+        <h1 class="text-3xl font-bold">{t.title}</h1>
+        <ul class="menu bg-base-200 rounded-box mt-6 w-full sm:w-96">
+          {LANGUAGES.map((l) => (
+            <li>
+              <a href={`/${l}/`} lang={l} hreflang={l}>
+                {messages[l].notFound.title} – {messages[l].notFound.home}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Base>
