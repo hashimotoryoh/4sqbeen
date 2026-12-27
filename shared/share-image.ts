@@ -1,0 +1,96 @@
+import glyphs from '../src/data/glyphs.json' with { type: 'json' }
+import { ISO_TOTAL, sortByIso } from './iso.ts'
+import world from '../src/data/world.json' with { type: 'json' }
+
+export const FORMATS = {
+  /** Link cards, X, Facebook. */
+  wide: { width: 1200, height: 630 },
+  /** Instagram. */
+  square: { width: 1080, height: 1080 },
+} as const
+export type Format = keyof typeof FORMATS
+
+// daisyUI's light theme. The image has no theme of its own, so every copy looks the same.
+const PAGE = '#ffffff'
+const INK = '#18181b'
+const QUIET = '#5c5c66'
+const SEA = '#eeeeee'
+const LAND = '#ffffff'
+const COAST = '#b4b4bb'
+const PRIMARY = '#422ad5'
+
+interface Outline {
+  d: string
+  w: number
+}
+interface Country {
+  d?: string
+  p?: number[]
+}
+
+const text = (o: Outline, x: number, y: number, size: number, fill: string) =>
+  `<path transform="translate(${x.toFixed(1)} ${y}) scale(${size / 100})" fill="${fill}" d="${o.d}"/>`
+
+function number(
+  value: string,
+  x: number,
+  y: number,
+  size: number,
+  fill: string,
+): { svg: string; end: number } {
+  let svg = ''
+  for (const n of value) {
+    const o = n === '/' ? glyphs.slash : glyphs.digits[Number(n)]!
+    svg += text(o, x, y, size, fill)
+    x += (o.w * size) / 100
+  }
+  return { svg, end: x }
+}
+
+function map(visited: ReadonlySet<string>, x: number, y: number, width: number): string {
+  const scale = width / world.width
+  const entries = Object.entries(world.countries as Record<string, Country>)
+  let blank = world.extras
+  let filled = ''
+  let dots = ''
+  for (const [code, c] of entries) {
+    if (!visited.has(code)) blank += c.d ?? ''
+    else {
+      if (c.d) filled += c.d
+      if (c.p)
+        dots += `<circle fill="${PRIMARY}" stroke="${LAND}" stroke-width="1" cx="${c.p[0]}" cy="${c.p[1]}" r="4.5"/>`
+    }
+  }
+  return `<g transform="translate(${x} ${y}) scale(${scale})" stroke="${COAST}" stroke-width="0.5"><path fill="${SEA}" stroke="none" d="${world.sphere}"/><path fill="${LAND}" d="${blank}"/><path fill="${PRIMARY}" d="${filled}"/>${dots}</g>`
+}
+
+/** The one drawing used for downloads, phone sharing and link cards. */
+export function shareSvg(countries: readonly string[], format: Format): string {
+  const { width, height } = FORMATS[format]
+  const visited = new Set(countries)
+  // Countries and regions together, out of every ISO 3166-1 entry.
+  const count = String(sortByIso(countries).total)
+  const label = glyphs.many
+  let body: string
+  if (format === 'wide') {
+    const big = number(count, 48, 596, 104, PRIMARY)
+    const of = number(`/${ISO_TOTAL}`, big.end + 10, 596, 48, QUIET)
+    body =
+      map(visited, 100, 14, 1000) +
+      big.svg +
+      of.svg +
+      text(label, of.end + 14, 596, 30, INK) +
+      text(glyphs.site, width - 48 - glyphs.site.w * 0.3, 566, 30, INK) +
+      text(glyphs.credit, width - 48 - glyphs.credit.w * 0.2, 596, 20, QUIET)
+  } else {
+    const big = number(count, 52, 250, 240, PRIMARY)
+    body =
+      big.svg +
+      number(`/${ISO_TOTAL}`, big.end + 20, 250, 96, QUIET).svg +
+      text(label, 64, 316, 46, INK) +
+      map(visited, 20, 380, 1040) +
+      text(glyphs.site, 64, 1016, 36, INK) +
+      text(glyphs.credit, width - 64 - glyphs.credit.w * 0.26, 1016, 26, QUIET)
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="${PAGE}"/>${body}</svg>`
+}
