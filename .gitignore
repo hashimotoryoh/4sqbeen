@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+dist/
+.astro/
+src/data/world.json
+public/sample-map.svg
+src/data/glyphs.json
+src/data/map.json
+public/favicon.svg
+public/icon-*.png
+public/apple-touch-icon.png

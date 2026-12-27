@@ -1,0 +1,8 @@
+# 生成物
+dist/
+.astro/
+.wrangler/
+src/data/
+public/sample-map.svg
+public/favicon.svg
+package-lock.json
