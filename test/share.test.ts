@@ -57,7 +57,7 @@ describe('share codes', () => {
 })
 
 describe('share image', () => {
-  it.each(['wide', 'square'] as const)(
+  it.each(['wide', 'square', 'story'] as const)(
     'draws %s at its own size, without text or outside references',
     (format) => {
       const svg = shareSvg(['JP', 'SG'], format)
