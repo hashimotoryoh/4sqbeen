@@ -19,9 +19,11 @@ O Serviço é mantido por uma pessoa física. Não é um serviço oficial do Fou
 - Contornar as medidas de segurança do Serviço
 - Usar o Serviço para fins ilegais ou para violar direitos de terceiros
 
+<a id="places"></a>
+
 ## Mapa, países e regiões
 
-A contagem segue a norma internacional ISO 3166-1. As fronteiras, os nomes e as categorias exibidos não expressam opinião do responsável sobre a situação jurídica ou a soberania de nenhum lugar.
+A contagem segue as 249 entradas da norma internacional ISO 3166-1. As 194 que a norma marca como independentes aparecem como países, e as outras 55 como regiões. O Kosovo não está na norma, por isso não é contado. As fronteiras, os nomes e as categorias exibidos não expressam opinião do responsável sobre a situação jurídica ou a soberania de nenhum lugar.
 
 Os resultados se baseiam nos check-ins e podem ser diferentes dos lugares em que você realmente esteve.
 

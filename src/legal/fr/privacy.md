@@ -2,12 +2,13 @@
 
 ## Informations traitées
 
-| Information                                  | Utilisation                                              | Durée de présence                                                        |
-| -------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Jeton d’accès Foursquare                     | Lire votre historique de check-ins                       | Uniquement dans la mémoire du serveur pendant la lecture                 |
-| Historique de check-ins, avec lieux et dates | Extraire les codes de pays et les nombres                | Comme ci-dessus ; supprimé juste après l’extraction                      |
-| Codes de pays et nombres                     | Afficher la carte                                        | Dans votre navigateur jusqu’à la fermeture ou au rechargement de la page |
-| Adresse IP                                   | Limiter un trop grand nombre de requêtes en peu de temps | Uniquement pour cette vérification ; le Service ne l’enregistre pas      |
+| Information                                  | Utilisation                                              | Durée de présence                                                                                      |
+| -------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Jeton d’accès Foursquare                     | Lire votre historique de check-ins                       | Uniquement dans la mémoire du serveur pendant la lecture                                               |
+| Historique de check-ins, avec lieux et dates | Extraire les codes de pays et les nombres                | Comme ci-dessus ; supprimé juste après l’extraction                                                    |
+| Codes de pays                                | Afficher la carte                                        | Dans un cookie de votre navigateur. Il parvient au serveur à chaque requête, mais n’y est pas conservé |
+| Nombres                                      | Afficher la progression                                  | Dans votre navigateur jusqu’à la fermeture ou au rechargement de la page                               |
+| Adresse IP                                   | Limiter un trop grand nombre de requêtes en peu de temps | Uniquement pour cette vérification ; le Service ne l’enregistre pas                                    |
 
 Le mot de passe Foursquare est saisi sur la page de Foursquare et ne parvient jamais au Service.
 
@@ -25,10 +26,11 @@ Le Service n’utilise ni publicité ni mesure d’audience et ne vend pas vos i
 
 Nous n’utilisons que les cookies nécessaires au fonctionnement.
 
-| Nom                  | Finalité                                 | Durée                 |
-| -------------------- | ---------------------------------------- | --------------------- |
-| `__Host-oauth_state` | Empêcher le détournement de la connexion | 10 minutes au maximum |
-| `lang`               | Mémoriser la langue choisie              | 1 an                  |
+| Nom                  | Finalité                                                    | Durée                            |
+| -------------------- | ----------------------------------------------------------- | -------------------------------- |
+| `__Host-oauth_state` | Empêcher le détournement de la connexion                    | 10 minutes au maximum            |
+| `lang`               | Mémoriser la langue choisie                                 | 1 an                             |
+| `map`                | Mémoriser les pays visités et si tout l’historique a été lu | 1 an après votre dernière visite |
 
 ## Autres services concernés
 

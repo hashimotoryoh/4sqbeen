@@ -19,9 +19,11 @@ Le Service est exploité par un particulier. Ce n’est pas un service officiel 
 - Contourner les mesures de sécurité du Service
 - Utiliser le Service à des fins illégales ou pour porter atteinte aux droits d’autrui
 
+<a id="places"></a>
+
 ## Carte, pays et régions
 
-Les totaux suivent la norme internationale ISO 3166-1. Les frontières, noms et catégories affichés n’expriment aucune opinion de l’exploitant sur le statut juridique ou la souveraineté d’un lieu.
+Les totaux suivent les 249 entrées de la norme internationale ISO 3166-1. Les 194 entrées qu’elle indique comme indépendantes sont comptées comme pays, les 55 autres comme régions. Le Kosovo ne figure pas dans la norme et n’est donc pas compté. Les frontières, noms et catégories affichés n’expriment aucune opinion de l’exploitant sur le statut juridique ou la souveraineté d’un lieu.
 
 Les résultats reposent sur les check-ins et peuvent différer de vos visites réelles.
 

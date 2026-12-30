@@ -19,9 +19,11 @@ Der Dienst wird von einer Privatperson betrieben. Er ist kein offizieller Dienst
 - Sicherheitsmaßnahmen des Dienstes umgehen
 - Den Dienst für rechtswidrige Zwecke oder zur Verletzung der Rechte anderer nutzen
 
+<a id="places"></a>
+
 ## Karte, Länder und Regionen
 
-Gezählt wird nach der internationalen Norm ISO 3166-1. Die gezeigten Grenzen, Namen und Einteilungen drücken keine Haltung des Betreibers zum rechtlichen Status oder zur Souveränität eines Ortes aus.
+Gezählt wird nach den 249 Einträgen der internationalen Norm ISO 3166-1. Die 194 dort als unabhängig gekennzeichneten Einträge gelten als Länder, die übrigen 55 als Regionen. Der Kosovo steht nicht in der Norm und wird daher nicht gezählt. Die gezeigten Grenzen, Namen und Einteilungen drücken keine Haltung des Betreibers zum rechtlichen Status oder zur Souveränität eines Ortes aus.
 
 Die Ergebnisse beruhen auf Check-ins und können von deinen tatsächlichen Besuchen abweichen.
 

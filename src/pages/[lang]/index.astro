@@ -2,7 +2,7 @@
 import { LANGUAGES, type Language } from '../../../shared/languages.ts'
 import { messages } from '../../i18n/index.ts'
 import Base from '../../layouts/Base.astro'
-import StartLink from '../../components/StartLink.astro'
+import MapApp from '../../components/MapApp.svelte'
 import { encodeShare } from '../../../shared/share-code.ts'
 import { FORMATS } from '../../../shared/share-image.ts'
 import sample from '../../data/sample.json'
@@ -11,13 +11,10 @@ import { SITE_NAME, SITE_ORIGIN } from '../../site.ts'
 export const getStaticPaths = () => LANGUAGES.map((lang) => ({ params: { lang } }))
 const lang = Astro.params.lang as Language
 const t = messages[lang].home
-const { legal } = messages[lang]
 const card = `${SITE_ORIGIN}/og/${encodeShare(sample)}.png`
-/** The sentence with its two placeholders turned into links. */
-const agree = t.agree.split(/\{(terms|privacy)\}/)
 ---
 
-<Base lang={lang} title={t.title} description={t.lead} path="">
+<Base lang={lang} title={t.title} description={t.lead} path="" full>
   <Fragment slot="head">
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -30,34 +27,5 @@ const agree = t.agree.split(/\{(terms|privacy)\}/)
     <meta property="og:image:alt" content={t.sampleAlt} />
     <meta name="twitter:card" content="summary_large_image" />
   </Fragment>
-  <div class="hero flex-1">
-    <div class="hero-content w-full max-w-6xl flex-col gap-8 text-center">
-      <img
-        class="h-auto max-h-[52dvh] w-full object-contain"
-        src="/sample-map.svg"
-        alt={t.sampleAlt}
-        width="1000"
-        height="500"
-      />
-      <div class="max-w-2xl">
-        <h1 class="text-3xl font-bold text-balance sm:text-5xl [word-break:auto-phrase]">
-          {t.title}
-        </h1>
-        <p class="py-6 text-lg text-balance [word-break:auto-phrase]">{t.lead}</p>
-        <StartLink lang={lang} />
-        <p class="text-base-content/70 mt-4 text-sm text-balance">{t.privacy}</p>
-        <p class="text-base-content/70 mt-2 text-sm text-balance">
-          {agree.map((part) =>
-            part === 'terms' || part === 'privacy' ? (
-              <a class="link" href={`/${lang}/${part}/`}>
-                {legal[part]}
-              </a>
-            ) : (
-              part
-            ),
-          )}
-        </p>
-      </div>
-    </div>
-  </div>
+  <MapApp client:load lang={lang} m={messages[lang]} />
 </Base>

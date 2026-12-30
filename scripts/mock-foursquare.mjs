@@ -155,6 +155,15 @@ export function createMock(options = {}) {
       })
       res.end(body)
     }
+    // A finished map blocks a new start, so trying another scenario needs a way to forget it.
+    // Cookies ignore ports, so this reaches the app's cookie on the same host.
+    if (url.pathname === '/demo/reset') {
+      res.writeHead(302, {
+        'Set-Cookie': 'map=; Path=/; Max-Age=0; SameSite=Lax',
+        Location: 'http://localhost:8789/',
+      })
+      return res.end()
+    }
     if (url.pathname === '/oauth2/authenticate' || url.pathname === '/demo/custom') {
       const redirectUri = q.get('redirect_uri') ?? ''
       const state = q.get('state') ?? ''

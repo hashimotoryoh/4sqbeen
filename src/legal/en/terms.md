@@ -19,9 +19,11 @@ The Service is run by an individual. It is not an official Foursquare or Swarm s
 - Get around the Service's security measures
 - Use the Service for unlawful purposes or to infringe the rights of others
 
+<a id="places"></a>
+
 ## The map, countries and regions
 
-Counts follow the international standard ISO 3166-1. The borders, names and categories shown do not express any opinion of the operator on the legal status or sovereignty of any place.
+Counts follow the 249 entries of the international standard ISO 3166-1. The 194 it marks as independent are shown as countries, the other 55 as regions. Kosovo is not in the standard, so it isn't counted. The borders, names and categories shown do not express any opinion of the operator on the legal status or sovereignty of any place.
 
 Results are based on check-in data and may differ from where you have actually been.
 

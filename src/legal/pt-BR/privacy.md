@@ -2,12 +2,13 @@ O 4sqBeen (“o Serviço”) encontra no seu histórico de check-ins do Swarm os
 
 ## Informações que tratamos
 
-| Informação                                  | Finalidade                                     | Por quanto tempo permanece                              |
-| ------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------- |
-| Token de acesso do Foursquare               | Ler seu histórico de check-ins                 | Somente na memória do servidor durante a leitura        |
-| Histórico de check-ins, com lugares e datas | Extrair códigos de país e quantidades          | Igual ao anterior; descartado logo após a extração      |
-| Códigos de país e quantidades               | Mostrar o mapa                                 | No seu navegador até você fechar ou recarregar a página |
-| Endereço IP                                 | Limitar excesso de solicitações em pouco tempo | Somente para essa verificação; o Serviço não o registra |
+| Informação                                  | Finalidade                                     | Por quanto tempo permanece                                                                       |
+| ------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Token de acesso do Foursquare               | Ler seu histórico de check-ins                 | Somente na memória do servidor durante a leitura                                                 |
+| Histórico de check-ins, com lugares e datas | Extrair códigos de país e quantidades          | Igual ao anterior; descartado logo após a extração                                               |
+| Códigos de país                             | Mostrar o mapa                                 | Em um cookie no seu navegador. Ele chega ao servidor a cada solicitação, mas não é armazenado lá |
+| Quantidades                                 | Mostrar o progresso                            | No seu navegador até você fechar ou recarregar a página                                          |
+| Endereço IP                                 | Limitar excesso de solicitações em pouco tempo | Somente para essa verificação; o Serviço não o registra                                          |
 
 A senha do Foursquare é digitada na página do Foursquare e nunca chega ao Serviço.
 
@@ -25,10 +26,11 @@ O Serviço não usa publicidade nem análise de acessos e não vende suas inform
 
 Usamos somente os cookies necessários ao funcionamento.
 
-| Nome                 | Finalidade                                   | Duração        |
-| -------------------- | -------------------------------------------- | -------------- |
-| `__Host-oauth_state` | Impedir que outra pessoa sequestre a conexão | Até 10 minutos |
-| `lang`               | Lembrar o idioma escolhido                   | 1 ano          |
+| Nome                 | Finalidade                                                 | Duração                      |
+| -------------------- | ---------------------------------------------------------- | ---------------------------- |
+| `__Host-oauth_state` | Impedir que outra pessoa sequestre a conexão               | Até 10 minutos               |
+| `lang`               | Lembrar o idioma escolhido                                 | 1 ano                        |
+| `map`                | Lembrar os países visitados e se todo o histórico foi lido | 1 ano após sua última visita |
 
 ## Outros serviços envolvidos
 

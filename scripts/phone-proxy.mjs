@@ -10,7 +10,7 @@ import { join } from 'node:path'
 
 const APP = 'http://localhost:8789'
 const MOCK = 'http://localhost:8788'
-const MOCK_PATHS = ['/oauth2/authenticate', '/demo/custom']
+const MOCK_PATHS = ['/oauth2/authenticate', '/demo/custom', '/demo/reset']
 const PORT = 8790
 
 function lanAddress() {

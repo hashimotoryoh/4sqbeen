@@ -2,29 +2,25 @@
   "languageName": "한국어",
   "languageLabel": "언어",
   "home": {
-    "title": "체크인한 나라가 색으로 물듭니다.",
-    "lead": "Swarm 기록에서 다녀온 국가와 지역을 찾아 백지도를 채웁니다.",
-    "start": "Swarm 연결하고 채우기",
+    "title": "몇 개국에 가 보셨나요?",
+    "lead": "Swarm 기록으로 다녀온 국가와 지역을 되돌아보세요.",
+    "start": "Swarm에서 체크인 가져오기",
     "starting": "Foursquare를 여는 중…",
     "sampleAlt": "다녀온 나라가 칠해진 세계 지도 예시",
-    "privacy": "기록과 로그인 정보는 저장하지 않습니다. 이 페이지로 전달되는 것은 국가 코드와 개수뿐입니다.",
-    "unofficial": "Foursquare 또는 Swarm의 공식 서비스가 아닙니다.",
     "agree": "연결하면 {terms} 및 {privacy}에 동의하는 것으로 간주됩니다."
   },
   "map": {
-    "title": "다녀온 국가와 지역",
     "connecting": "Swarm에 연결하는 중…",
     "reading": "체크인을 읽는 중",
     "progress": "{fetched} / {total}건",
     "done": "체크인 {total}건을 읽었습니다.",
     "empty": "체크인을 찾지 못했습니다.",
     "partial": "{total}건 중 {fetched}건만 읽었습니다. 칠해지지 않은 나라가 있을 수 있습니다.",
+    "incomplete": "기록을 끝까지 읽지 못해 칠해지지 않은 나라가 있을 수 있습니다.",
     "withoutCountry": "국가 정보가 없는 체크인이 {count}건 있었습니다.",
-    "again": "다시 채우기",
-    "kept": "지금까지 칠한 지도는 그대로 남아 있습니다.",
+    "again": "다시 가져오기",
     "errors": {
       "denied": "연결이 허용되지 않아 지도를 채울 수 없습니다.",
-      "no_code": "지도는 저장되지 않으므로 페이지를 다시 열면 사라집니다. 다시 연결하면 새로 채울 수 있습니다.",
       "state": "연결이 만료되었거나 다른 창에서 시작되었습니다. 다시 시도해 주세요.",
       "payment_required": "Foursquare 측 제한으로 지금은 기록을 읽을 수 없습니다.",
       "rate_limited_or_forbidden": "Foursquare의 읽기 횟수 한도에 도달했습니다. 약 1시간 후에 다시 시도해 주세요.",
@@ -39,16 +35,16 @@
     "label": "세계 지도",
     "zoomIn": "확대",
     "zoomOut": "축소",
-    "reset": "전 세계 보기"
+    "reset": "보기 초기화"
   },
   "places": {
     "countries": "국가",
     "regions": "지역",
-    "other": "ISO 3166-1에 없는 곳",
+    "other": "기타",
     "list": "목록",
     "title": "다녀온 국가와 지역",
     "close": "닫기",
-    "basis": "국가와 지역의 수는 국제 표준 ISO 3166-1의 249개 항목을 따릅니다. 표준에서 독립국으로 표시한 194개를 ‘국가’, 나머지 55개를 ‘지역’으로 셉니다. 코소보는 표준에 없어 세지 않습니다. 이 구분은 특정 지역의 정치적 지위에 대한 견해를 나타내지 않습니다."
+    "basisLink": "국가와 지역을 세는 방법"
   },
   "share": {
     "title": "지도 공유",
@@ -58,17 +54,14 @@
     "square": "정사각형",
     "native": "이미지 공유",
     "save": "이미지 저장",
-    "x": "X에 게시",
-    "facebook": "Facebook에 게시",
     "copy": "링크 복사",
     "copied": "링크를 복사했습니다.",
     "copyFailed": "복사하지 못했습니다. 이 링크를 선택해 복사해 주세요.",
     "failed": "이미지를 만들지 못했습니다. 링크는 사용할 수 있습니다.",
     "text": "지금까지 국가와 지역 {count}곳을 다녀왔습니다.",
-    "instagram": "Instagram에는 이미지를 저장한 뒤 앱에서 게시해 주세요.",
-    "linkNote": "X, Facebook, 링크에는 다녀온 국가가 포함됩니다. 링크를 아는 사람은 누구나 볼 수 있으며 되돌릴 수 없습니다.",
     "button": "공유",
-    "preparing": "이미지를 준비하는 중"
+    "preparing": "이미지를 준비하는 중",
+    "story": "세로"
   },
   "shared": {
     "title": "다녀온 국가와 지역",

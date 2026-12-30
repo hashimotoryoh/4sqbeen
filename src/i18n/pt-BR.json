@@ -2,29 +2,25 @@
   "languageName": "Português (Brasil)",
   "languageLabel": "Idioma",
   "home": {
-    "title": "Seus check-ins colorem o mundo.",
-    "lead": "Encontramos no seu histórico do Swarm os países e regiões que você visitou e preenchemos um mapa em branco.",
-    "start": "Conectar o Swarm e colorir",
+    "title": "Quantos países você já visitou?",
+    "lead": "Relembre os países e regiões do seu histórico do Swarm.",
+    "start": "Obter check-ins do Swarm",
     "starting": "Abrindo o Foursquare…",
     "sampleAlt": "Exemplo de mapa-múndi com os países visitados coloridos",
-    "privacy": "Seu histórico e suas credenciais nunca são armazenados. Só códigos de país e quantidades chegam a esta página.",
-    "unofficial": "Este não é um serviço oficial do Foursquare nem do Swarm.",
     "agree": "Ao conectar, você concorda com os {terms} e a {privacy}."
   },
   "map": {
-    "title": "Países e regiões visitados",
     "connecting": "Conectando ao Swarm…",
     "reading": "Lendo seus check-ins",
     "progress": "{fetched} / {total}",
     "done": "Check-ins lidos: {total}.",
     "empty": "Nenhum check-in encontrado.",
     "partial": "Só foi possível ler {fetched} de {total} check-ins, então podem faltar países.",
+    "incomplete": "Seu histórico não foi lido até o fim, então podem faltar países.",
     "withoutCountry": "Check-ins sem informação de país: {count}.",
-    "again": "Colorir de novo",
-    "kept": "Os países encontrados até agora continuam no mapa.",
+    "again": "Obter novamente",
     "errors": {
       "denied": "O acesso não foi autorizado, então não é possível colorir o mapa.",
-      "no_code": "Os mapas não são salvos e somem quando a página é reaberta. Conecte de novo para colorir o seu.",
       "state": "A conexão expirou ou foi iniciada em outra janela. Tente novamente.",
       "payment_required": "Uma limitação do Foursquare impede a leitura do seu histórico no momento.",
       "rate_limited_or_forbidden": "O limite de leituras do Foursquare foi atingido. Tente novamente em cerca de uma hora.",
@@ -39,16 +35,16 @@
     "label": "Mapa-múndi",
     "zoomIn": "Aumentar zoom",
     "zoomOut": "Diminuir zoom",
-    "reset": "Mostrar o mundo inteiro"
+    "reset": "Redefinir visualização"
   },
   "places": {
     "countries": "Países",
     "regions": "Regiões",
-    "other": "Fora da ISO 3166-1",
+    "other": "Outros",
     "list": "Lista",
     "title": "Países e regiões visitados",
     "close": "Fechar",
-    "basis": "A contagem segue as 249 entradas da norma internacional ISO 3166-1. As 194 que a norma marca como independentes aparecem como países, e as outras 55 como regiões. O Kosovo não está na norma, por isso não é contado. Essa divisão não expressa opinião sobre a situação política de nenhum lugar."
+    "basisLink": "Como os lugares são contados"
   },
   "share": {
     "title": "Compartilhar seu mapa",
@@ -58,17 +54,14 @@
     "square": "Quadrada",
     "native": "Compartilhar imagem",
     "save": "Salvar imagem",
-    "x": "Postar no X",
-    "facebook": "Postar no Facebook",
     "copy": "Copiar link",
     "copied": "Link copiado.",
     "copyFailed": "Não foi possível copiar. Selecione este link e copie.",
     "failed": "Não foi possível criar a imagem. O link continua funcionando.",
     "text": "Países e regiões que visitei até agora: {count}.",
-    "instagram": "Para o Instagram, salve a imagem e publique pelo aplicativo.",
-    "linkNote": "O X, o Facebook e o link incluem os países que você visitou. Qualquer pessoa com o link pode vê-los, e isso não pode ser desfeito.",
     "button": "Compartilhar",
-    "preparing": "Preparando a imagem"
+    "preparing": "Preparando a imagem",
+    "story": "Vertical"
   },
   "shared": {
     "title": "Países e regiões visitados",
