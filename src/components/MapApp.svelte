@@ -8,7 +8,7 @@
   import { sortByIso } from '../../shared/iso.ts'
   import { mapLabel } from '../lib/label.ts'
   import { readEvents } from '../lib/stream.ts'
-  import { keepSavedMap, readSavedMap, saveMap } from '../lib/saved-map.ts'
+  import { keepSavedMap, readSavedMap, saveMap, storeMap } from '../lib/saved-map.ts'
   import ConnectLink from './ConnectLink.svelte'
   import Intro from './Intro.svelte'
   import PlaceStats from './PlaceStats.svelte'
@@ -41,6 +41,7 @@
 
   async function load(code: string, state: string, signal: AbortSignal) {
     const found: string[] = []
+    const earlier = saved?.countries ?? []
     loading = true
     try {
       const res = await fetch('/api/checkins', {
@@ -56,6 +57,9 @@
             progress = event
             found.push(...event.countries)
             queue.push(...event.countries)
+            // Kept as it goes: leaving the page now must not lose what was found.
+            if (event.countries.length > 0)
+              storeMap({ countries: [...earlier, ...found], complete: false })
           } else if (event.type === 'done') result = event
           else failure = event.kind
         }
@@ -68,7 +72,7 @@
     const complete = result !== undefined && result.fetched >= result.total
     if (complete) for (const c of visited) if (!found.includes(c)) visited.delete(c)
     // An unfinished retry only adds to what an earlier one found.
-    const countries = complete ? found : [...(saved?.countries ?? []), ...found]
+    const countries = complete ? found : [...earlier, ...found]
     saved = saveMap({ countries, complete })
     loading = false
   }
@@ -82,7 +86,8 @@
     saved = readSavedMap()
     if (saved) {
       for (const c of saved.countries) visited.add(c)
-      keepSavedMap()
+      // A read saves the map itself; a late answer to this one would bring the old map back.
+      if (!code) keepSavedMap()
     }
     const abort = new AbortController()
     if (canFetch(saved)) {
