@@ -1,7 +1,8 @@
 ---
-import { FALLBACK, LANGUAGES, type Language } from '../../shared/languages.ts'
+import { FALLBACK, FLAGS, LANGUAGES, type Language } from '../../shared/languages.ts'
+import { flagEmoji } from '../../shared/iso.ts'
 import { messages } from '../i18n/index.ts'
-import { SITE_NAME, SITE_ORIGIN } from '../site.ts'
+import { OPERATOR, REPOSITORY, SITE_NAME, SITE_ORIGIN } from '../site.ts'
 import '../styles/global.css'
 
 interface Props {
@@ -65,6 +66,7 @@ const t = messages[lang]
             type="button"
             popovertarget="languages"
           >
+            <span aria-hidden="true">{flagEmoji(FLAGS[lang])}</span>
             {t.languageName}
             <span aria-hidden="true">▾</span>
           </button>
@@ -83,6 +85,7 @@ const t = messages[lang]
                   data-lang={l}
                   aria-current={l === lang ? 'true' : undefined}
                 >
+                  <span aria-hidden="true">{flagEmoji(FLAGS[l])}</span>
                   {messages[l].languageName}
                 </a>
               </li>
@@ -94,25 +97,43 @@ const t = messages[lang]
     <main id="main" tabindex="-1" class="outline-none flex min-h-0 flex-1 flex-col">
       <slot />
     </main>
-    {!full && (
-      <footer class="footer sm:footer-horizontal bg-base-200 text-base-content/80 justify-between p-4 sm:px-6">
-        <nav class="flex flex-wrap gap-x-4 gap-y-2">
-          <a class="link link-hover" href={`/${lang}/terms/`}>
-            {t.legal.terms}
+    <footer class="footer bg-base-200 text-base-content/80 grid-cols-2 items-center gap-y-2 px-4 py-2 text-xs sm:grid-cols-[1fr_auto_1fr]">
+      <p>
+        <span>
+          © <span id="year">{new Date().getFullYear()}</span>{' '}
+          <a
+            class="link link-hover"
+            href="https://hashimotoryoh.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {OPERATOR.en}
           </a>
-          <a class="link link-hover" href={`/${lang}/privacy/`}>
-            {t.legal.privacy}
-          </a>
-        </nav>
-        <div>
-          <p>Powered by Foursquare</p>
-          <p>{t.home.unofficial}</p>
-        </div>
-      </footer>
-    )}
+        </span>
+      </p>
+      <nav class="order-first col-span-2 flex flex-wrap justify-center gap-x-4 gap-y-1 justify-self-center sm:order-none sm:col-span-1">
+        <a class="link link-hover" href={`/${lang}/terms/`}>
+          {t.legal.terms}
+        </a>
+        <a class="link link-hover" href={`/${lang}/privacy/`}>
+          {t.legal.privacy}
+        </a>
+      </nav>
+      <a
+        class="link link-hover justify-self-end"
+        href={`${REPOSITORY}/releases/tag/${__RELEASE__}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        v{__RELEASE__.replace(/^v/, '')}
+      </a>
+    </footer>
   </body>
 </html>
 <script>
+  // The page is prebuilt; keep the year current between deploys.
+  const year = document.querySelector('#year')
+  if (year) year.textContent = String(new Date().getFullYear())
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
     a.addEventListener('click', () => {
       document.cookie = `lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
