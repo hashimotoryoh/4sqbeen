@@ -62,5 +62,10 @@
   "dependencies": {
     "@resvg/resvg-wasm": "^2.6.2",
     "hono": "^5.0.5"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
   }
 }
