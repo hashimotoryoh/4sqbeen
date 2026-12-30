@@ -30,3 +30,7 @@ export function sortByIso(codes: Iterable<string>) {
     result[countries.has(c) ? 'countries' : regions.has(c) ? 'regions' : 'other'].push(c)
   return { ...result, total: result.countries.length + result.regions.length }
 }
+
+/** A flag emoji is the two letters of the code, each as a "regional indicator". Windows shows the letters. */
+export const flagEmoji = (code: string) =>
+  String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))

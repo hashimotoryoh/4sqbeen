@@ -2,29 +2,25 @@
   "languageName": "简体中文",
   "languageLabel": "语言",
   "home": {
-    "title": "签到过的国家，逐一点亮。",
-    "lead": "从你的 Swarm 记录中找出去过的国家和地区，为空白地图上色。",
-    "start": "连接 Swarm 并上色",
+    "title": "你去过多少个国家？",
+    "lead": "通过 Swarm 记录，回顾你去过的国家和地区吧。",
+    "start": "从 Swarm 获取签到",
     "starting": "正在打开 Foursquare…",
     "sampleAlt": "已为去过的国家上色的世界地图示例",
-    "privacy": "我们不保存你的记录和登录信息。传到此页面的只有国家代码和数量。",
-    "unofficial": "本服务并非 Foursquare 或 Swarm 的官方服务。",
     "agree": "连接即表示你同意{terms}和{privacy}。"
   },
   "map": {
-    "title": "去过的国家和地区",
     "connecting": "正在连接 Swarm…",
     "reading": "正在读取签到记录",
     "progress": "{fetched} / {total} 条",
     "done": "已读取 {total} 条签到。",
     "empty": "没有找到签到记录。",
     "partial": "{total} 条签到中只读取到 {fetched} 条，可能有国家未上色。",
+    "incomplete": "签到记录尚未全部读取，可能有国家未上色。",
     "withoutCountry": "有 {count} 条签到没有国家信息。",
-    "again": "重新上色",
-    "kept": "目前已上色的部分仍保留在地图上。",
+    "again": "重新获取",
     "errors": {
       "denied": "未获得授权，无法为地图上色。",
-      "no_code": "地图不会被保存，重新打开页面后就会消失。再次连接即可重新上色。",
       "state": "连接已过期，或是在其他窗口中开始的。请重试。",
       "payment_required": "由于 Foursquare 方面的限制，目前无法读取记录。",
       "rate_limited_or_forbidden": "已达到 Foursquare 的读取次数上限。请约一小时后再试。",
@@ -39,16 +35,16 @@
     "label": "世界地图",
     "zoomIn": "放大",
     "zoomOut": "缩小",
-    "reset": "显示整个世界"
+    "reset": "重置视图"
   },
   "places": {
     "countries": "国家",
     "regions": "地区",
-    "other": "不在 ISO 3166-1 中",
+    "other": "其他",
     "list": "列表",
     "title": "去过的国家和地区",
     "close": "关闭",
-    "basis": "国家和地区的数量依据国际标准 ISO 3166-1 的 249 个条目。标准中标为独立的 194 个计为“国家”，其余 55 个计为“地区”。科索沃不在该标准中，因此不计入。此划分不代表我们对任何地方政治地位的看法。"
+    "basisLink": "国家和地区的计数方式"
   },
   "share": {
     "title": "分享地图",
@@ -58,17 +54,14 @@
     "square": "正方形",
     "native": "分享图片",
     "save": "保存图片",
-    "x": "发布到 X",
-    "facebook": "发布到 Facebook",
     "copy": "复制链接",
     "copied": "已复制链接。",
     "copyFailed": "无法复制。请选中此链接后复制。",
     "failed": "无法生成图片。链接仍可使用。",
     "text": "到目前为止，我去过 {count} 个国家和地区。",
-    "instagram": "要发布到 Instagram，请先保存图片，再从应用中发布。",
-    "linkNote": "X、Facebook 和链接中包含你去过的国家。任何知道链接的人都能看到，且无法撤回。",
     "button": "分享",
-    "preparing": "正在准备图片"
+    "preparing": "正在准备图片",
+    "story": "竖版"
   },
   "shared": {
     "title": "去过的国家和地区",

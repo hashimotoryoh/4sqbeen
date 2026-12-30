@@ -19,9 +19,11 @@ Hizmet bir birey tarafından işletilir. Resmî bir Foursquare veya Swarm hizmet
 - Hizmet’in güvenlik önlemlerini aşmak
 - Hizmet’i yasa dışı amaçlarla veya başkalarının haklarını ihlal etmek için kullanmak
 
+<a id="places"></a>
+
 ## Harita, ülkeler ve bölgeler
 
-Sayılar uluslararası ISO 3166-1 standardına dayanır. Gösterilen sınırlar, adlar ve sınıflandırmalar, işletenin herhangi bir yerin hukuki statüsü veya egemenliği hakkındaki görüşünü yansıtmaz.
+Sayılar, uluslararası ISO 3166-1 standardındaki 249 kayda dayanır. Standardın bağımsız olarak işaretlediği 194 kayıt ülke, diğer 55 kayıt bölge olarak gösterilir. Kosova standartta yer almadığı için sayılmaz. Gösterilen sınırlar, adlar ve sınıflandırmalar, işletenin herhangi bir yerin hukuki statüsü veya egemenliği hakkındaki görüşünü yansıtmaz.
 
 Sonuçlar check-in verilerine dayanır ve gerçekte gittiğin yerlerden farklı olabilir.
 

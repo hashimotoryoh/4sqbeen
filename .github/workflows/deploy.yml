@@ -57,6 +57,8 @@ jobs:
       - name: Build and deploy to Cloudflare Workers
         run: npm run deploy
         env:
+          # フッターに表示するバージョン
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 

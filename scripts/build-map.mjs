@@ -1,8 +1,7 @@
 // Projects Natural Earth once at build time, so the browser needs no map library.
 // Output, all from the same shapes:
-//   src/data/map.json      the interactive map; cylindrical, so its left and right edges meet
-//   src/data/world.json    the share image; the whole globe in one frame
-//   public/sample-map.svg  the home page
+//   src/data/map.json    the interactive map; cylindrical, so its left and right edges meet
+//   src/data/world.json  the share image; the whole globe in one frame
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { gzipSync } from 'node:zlib'
@@ -119,19 +118,4 @@ const millerHeight = Math.round(
 )
 write('src/data/map.json', project(readShapes(0.004), miller, millerHeight, 2))
 
-const world = project(readShapes(0.015), geoNaturalEarth1(), 500, 1)
-write('src/data/world.json', world)
-
-const sample = new Set(JSON.parse(readFileSync('src/data/sample.json', 'utf8')))
-const cls = (c) => (sample.has(c) ? 'v' : 'b')
-const entries = Object.entries(world.countries)
-const body = entries.map(([c, e]) => (e.d ? `<path class="${cls(c)}" d="${e.d}"/>` : '')).join('')
-const dots = entries
-  .filter(([c, e]) => e.p && sample.has(c))
-  .map(([, e]) => `<circle class="v" cx="${e.p[0]}" cy="${e.p[1]}" r="3.5"/>`)
-  .join('')
-// An <img> cannot see the page's theme, so daisyUI's light and dark colours are repeated here.
-writeFileSync(
-  'public/sample-map.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} 500"><style>path,circle{stroke:#b4b4bb;stroke-width:.5}.s{fill:#eee;stroke:none}.b{fill:#fff}.v{fill:#422ad5}@media(prefers-color-scheme:dark){path,circle{stroke:#5b6470}.s{fill:#15191e}.b{fill:#2a323c}.v{fill:#605dff}}</style><path class="s" d="${world.sphere}"/>${body}${dots}</svg>`,
-)
+write('src/data/world.json', project(readShapes(0.015), geoNaturalEarth1(), 500, 1))

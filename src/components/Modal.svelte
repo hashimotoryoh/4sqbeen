@@ -10,6 +10,7 @@
   const id = $props.id()
   $effect(() => {
     if (open && !dialog.open) dialog.showModal()
+    else if (!open && dialog.open) dialog.close()
   })
 </script>
 

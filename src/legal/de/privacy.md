@@ -2,12 +2,13 @@
 
 ## Welche Daten wir verarbeiten
 
-| Daten                                 | Zweck                                        | Verbleib                                                    |
-| ------------------------------------- | -------------------------------------------- | ----------------------------------------------------------- |
-| Foursquare-Zugriffstoken              | Lesen deines Check-in-Verlaufs               | Nur im Arbeitsspeicher des Servers, während gelesen wird    |
-| Check-in-Verlauf mit Orten und Zeiten | Ermitteln von Ländercodes und Anzahl         | Wie oben; wird direkt danach verworfen                      |
-| Ländercodes und Anzahl                | Anzeige der Karte                            | In deinem Browser, bis du die Seite schließt oder neu lädst |
-| IP-Adresse                            | Begrenzung zu vieler Anfragen in kurzer Zeit | Nur für diese Prüfung; der Dienst zeichnet sie nicht auf    |
+| Daten                                 | Zweck                                        | Verbleib                                                                                                      |
+| ------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Foursquare-Zugriffstoken              | Lesen deines Check-in-Verlaufs               | Nur im Arbeitsspeicher des Servers, während gelesen wird                                                      |
+| Check-in-Verlauf mit Orten und Zeiten | Ermitteln von Ländercodes und Anzahl         | Wie oben; wird direkt danach verworfen                                                                        |
+| Ländercodes                           | Anzeige der Karte                            | In einem Cookie in deinem Browser. Es erreicht den Server bei jeder Anfrage, wird dort aber nicht gespeichert |
+| Anzahl                                | Anzeige des Fortschritts                     | In deinem Browser, bis du die Seite schließt oder neu lädst                                                   |
+| IP-Adresse                            | Begrenzung zu vieler Anfragen in kurzer Zeit | Nur für diese Prüfung; der Dienst zeichnet sie nicht auf                                                      |
 
 Dein Foursquare-Passwort gibst du auf der Seite von Foursquare ein. Es erreicht den Dienst nie.
 
@@ -25,10 +26,11 @@ Der Dienst nutzt weder Werbung noch Besucheranalyse und verkauft deine Daten nic
 
 Wir verwenden nur Cookies, die für die Funktion nötig sind.
 
-| Name                 | Zweck                                             | Dauer                |
-| -------------------- | ------------------------------------------------- | -------------------- |
-| `__Host-oauth_state` | Schützt die Verbindung vor Übernahme durch andere | Höchstens 10 Minuten |
-| `lang`               | Merkt sich die gewählte Sprache                   | 1 Jahr               |
+| Name                 | Zweck                                                                  | Dauer                           |
+| -------------------- | ---------------------------------------------------------------------- | ------------------------------- |
+| `__Host-oauth_state` | Schützt die Verbindung vor Übernahme durch andere                      | Höchstens 10 Minuten            |
+| `lang`               | Merkt sich die gewählte Sprache                                        | 1 Jahr                          |
+| `map`                | Merkt sich die besuchten Länder und ob der ganze Verlauf gelesen wurde | 1 Jahr ab deinem letzten Besuch |
 
 ## Beteiligte Dienste
 

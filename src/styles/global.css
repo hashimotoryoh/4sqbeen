@@ -6,3 +6,32 @@
     dark --prefersdark;
   logs: false;
 }
+
+/* Swarm's orange, and the dark slate of its app icon. Orange is too light for text on white: use it as a fill. */
+@plugin "daisyui/theme" {
+  name: 'light';
+  default: true;
+  color-scheme: light;
+  --color-base-content: #1f2a2c;
+  --color-primary: #ffa633;
+  --color-primary-content: #1f2a2c;
+  --color-error: #c62828;
+  --color-error-content: #ffffff;
+  --color-neutral: #1f2a2c;
+  --color-neutral-content: #ffffff;
+}
+@plugin "daisyui/theme" {
+  name: 'dark';
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #2a383b;
+  --color-base-200: #1f2a2c;
+  --color-base-300: #162022;
+  --color-base-content: #f1f4f4;
+  --color-primary: #ffa633;
+  --color-primary-content: #1f2a2c;
+  --color-error: #ff8a80;
+  --color-error-content: #1f2a2c;
+  --color-neutral: #162022;
+  --color-neutral-content: #f1f4f4;
+}

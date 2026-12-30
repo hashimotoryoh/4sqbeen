@@ -19,9 +19,11 @@ Lo gestiona una persona particular. No es un servicio oficial de Foursquare ni d
 - Eludir las medidas de seguridad del Servicio
 - Usar el Servicio con fines ilícitos o para vulnerar derechos de terceros
 
+<a id="places"></a>
+
 ## El mapa, los países y las regiones
 
-El recuento sigue la norma internacional ISO 3166-1. Las fronteras, los nombres y las categorías no expresan ninguna opinión del responsable sobre la situación jurídica o la soberanía de ningún lugar.
+El recuento sigue las 249 entradas de la norma internacional ISO 3166-1. Las 194 que la norma marca como independientes figuran como países y las otras 55 como regiones. Kosovo no está en la norma, por lo que no se cuenta. Las fronteras, los nombres y las categorías no expresan ninguna opinión del responsable sobre la situación jurídica o la soberanía de ningún lugar.
 
 Los resultados se basan en los check-ins y pueden diferir de los lugares donde realmente has estado.
 

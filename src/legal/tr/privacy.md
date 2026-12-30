@@ -2,12 +2,13 @@
 
 ## İşlenen bilgiler
 
-| Bilgi                               | Ne için kullanılır                      | Ne kadar kalır                                     |
-| ----------------------------------- | --------------------------------------- | -------------------------------------------------- |
-| Foursquare erişim belirteci         | Check-in geçmişini okumak               | Yalnızca okuma sürerken sunucu belleğinde          |
-| Yer ve zaman dâhil check-in geçmişi | Ülke kodlarını ve sayıları çıkarmak     | Yukarıdaki gibi; hemen ardından silinir            |
-| Ülke kodları ve sayılar             | Haritayı göstermek                      | Sayfayı kapatana veya yenileyene kadar tarayıcında |
-| IP adresi                           | Kısa sürede çok fazla isteği sınırlamak | Yalnızca bu denetim için; Hizmet kaydetmez         |
+| Bilgi                               | Ne için kullanılır                      | Ne kadar kalır                                                             |
+| ----------------------------------- | --------------------------------------- | -------------------------------------------------------------------------- |
+| Foursquare erişim belirteci         | Check-in geçmişini okumak               | Yalnızca okuma sürerken sunucu belleğinde                                  |
+| Yer ve zaman dâhil check-in geçmişi | Ülke kodlarını ve sayıları çıkarmak     | Yukarıdaki gibi; hemen ardından silinir                                    |
+| Ülke kodları                        | Haritayı göstermek                      | Tarayıcındaki bir çerezde. Her istekte sunucuya ulaşır ama orada saklanmaz |
+| Sayılar                             | İlerlemeyi göstermek                    | Sayfayı kapatana veya yenileyene kadar tarayıcında                         |
+| IP adresi                           | Kısa sürede çok fazla isteği sınırlamak | Yalnızca bu denetim için; Hizmet kaydetmez                                 |
 
 Foursquare parolanı Foursquare’in kendi sayfasında girersin; parola Hizmet’e hiç ulaşmaz.
 
@@ -25,10 +26,11 @@ Hizmet reklam veya ziyaretçi analizi kullanmaz ve bilgilerini satmaz.
 
 Yalnızca çalışma için gerekli çerezleri kullanırız.
 
-| Ad                   | Amaç                                               | Süre               |
-| -------------------- | -------------------------------------------------- | ------------------ |
-| `__Host-oauth_state` | Bağlantının başkalarınca ele geçirilmesini önlemek | En fazla 10 dakika |
-| `lang`               | Seçtiğin dili hatırlamak                           | 1 yıl              |
+| Ad                   | Amaç                                                                  | Süre                            |
+| -------------------- | --------------------------------------------------------------------- | ------------------------------- |
+| `__Host-oauth_state` | Bağlantının başkalarınca ele geçirilmesini önlemek                    | En fazla 10 dakika              |
+| `lang`               | Seçtiğin dili hatırlamak                                              | 1 yıl                           |
+| `map`                | Gidilen ülkeleri ve geçmişin tamamının okunup okunmadığını hatırlamak | Son ziyaretinden itibaren 1 yıl |
 
 ## İlgili diğer hizmetler
 

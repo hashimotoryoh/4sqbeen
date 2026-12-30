@@ -12,6 +12,19 @@ export const LANGUAGES = [
   'tr',
 ] as const
 export type Language = (typeof LANGUAGES)[number]
+/** ISO 3166-1 code of the flag shown beside each language in the menu. */
+export const FLAGS: Record<Language, string> = {
+  ja: 'JP',
+  en: 'US',
+  'zh-Hans': 'CN',
+  'zh-Hant': 'TW',
+  ko: 'KR',
+  es: 'ES',
+  fr: 'FR',
+  de: 'DE',
+  'pt-BR': 'BR',
+  tr: 'TR',
+}
 export const FALLBACK: Language = 'en'
 
 export const isLanguage = (v: unknown): v is Language => LANGUAGES.includes(v as Language)

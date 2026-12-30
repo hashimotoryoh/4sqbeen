@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMock, TOKEN } from '../scripts/mock-foursquare.mjs'
 import type { StreamEvent } from '../shared/events.ts'
+import { encodeSavedMap } from '../shared/saved-map.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 import app, { type Env } from '../worker/index.ts'
 
@@ -170,19 +171,19 @@ describe('OAuth', () => {
   it('returns to the chosen language with the code in the fragment only', async () => {
     const { env } = await setup()
     const { location } = await connect(env, 'en')
-    expect(location).toMatch(/^\/en\/map\/#code=mock-code&state=en\./)
+    expect(location).toMatch(/^\/en\/#code=mock-code&state=en\./)
   })
 
   it('does not follow an unknown language from the state', async () => {
     const { env } = await setup()
     const res = await app.request(`${ORIGIN}/callback?code=x&state=//evil.example.x`, {}, env)
-    expect(res.headers.get('Location')).toMatch(/^\/en\/map\/#/)
+    expect(res.headers.get('Location')).toMatch(/^\/en\/#/)
   })
 
   it('passes a refusal on without a code', async () => {
     const { env } = await setup()
     const res = await app.request(`${ORIGIN}/callback?error=access_denied&state=ja.x`, {}, env)
-    expect(res.headers.get('Location')).toBe('/ja/map/#error=denied')
+    expect(res.headers.get('Location')).toBe('/ja/#error=denied')
   })
 
   it('rejects bad state, missing cookie and foreign origins before contacting Foursquare', async () => {
@@ -218,6 +219,55 @@ describe('OAuth', () => {
     expect(cookie).toMatch(/^__Host-oauth_state=/)
     for (const flag of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/'])
       expect(cookie).toContain(flag)
+  })
+})
+
+describe('saved map', () => {
+  const cookieFor = (complete: boolean) =>
+    `map=${encodeSavedMap({ countries: ['JP', 'TW'], complete })}`
+
+  it('refuses to read again once the whole history was read', async () => {
+    const { env, requests } = await setup()
+    const { cookie, state } = await connect(env)
+    const login = await app.request(
+      `${ORIGIN}/api/login?lang=ko`,
+      { headers: { Cookie: cookieFor(true) } },
+      env,
+    )
+    expect(login.headers.get('Location')).toBe('/ko/')
+    const res = await post(env, `${cookie}; ${cookieFor(true)}`, { code: 'mock-code', state })
+    expect(res.status).toBe(400)
+    expect(requests).toHaveLength(0)
+  })
+
+  it.each([cookieFor(false), 'map=broken', 'map=.full'])('allows it with %s', async (map) => {
+    const { env } = await setup({ count: 1 })
+    const login = await app.request(`${ORIGIN}/api/login`, { headers: { Cookie: map } }, env)
+    expect(login.headers.get('Location')).toContain('/oauth2/authenticate')
+    const { cookie, state } = await connect(env)
+    const res = await post(env, `${cookie}; ${map}`, { code: 'mock-code', state })
+    expect(parse(await res.text()).at(-1)).toMatchObject({ type: 'done' })
+  })
+
+  const keep = (Cookie: string, Origin = ORIGIN) =>
+    app.request(`${ORIGIN}/api/map`, { method: 'POST', headers: { Origin, Cookie } }, {})
+
+  it('sends the same cookie back for another year', async () => {
+    for (const complete of [true, false]) {
+      const cookie = (await keep(cookieFor(complete))).headers.get('Set-Cookie')!
+      expect(cookie.split(';')[0]).toBe(cookieFor(complete))
+      expect(cookie).toContain('Max-Age=31536000')
+      expect(cookie).not.toContain('HttpOnly')
+    }
+  })
+
+  it('sends nothing back for a bad cookie or a foreign origin', async () => {
+    for (const res of [
+      await keep(''),
+      await keep('map=broken'),
+      await keep(cookieFor(true), 'https://evil.example'),
+    ])
+      expect(res.headers.get('Set-Cookie')).toBeNull()
   })
 })
 

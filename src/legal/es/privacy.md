@@ -2,12 +2,13 @@
 
 ## Información que tratamos
 
-| Información                                  | Para qué se usa                                 | Cuánto permanece                                        |
-| -------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------- |
-| Token de acceso de Foursquare                | Leer tu historial de check-ins                  | Solo en la memoria del servidor mientras se lee         |
-| Historial de check-ins, con lugares y fechas | Extraer códigos de país y cantidades            | Igual que arriba; se descarta justo después             |
-| Códigos de país y cantidades                 | Mostrar el mapa                                 | En tu navegador hasta que cierres o recargues la página |
-| Dirección IP                                 | Limitar un exceso de solicitudes en poco tiempo | Solo para esa comprobación; el Servicio no la registra  |
+| Información                                  | Para qué se usa                                 | Cuánto permanece                                                                            |
+| -------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Token de acceso de Foursquare                | Leer tu historial de check-ins                  | Solo en la memoria del servidor mientras se lee                                             |
+| Historial de check-ins, con lugares y fechas | Extraer códigos de país y cantidades            | Igual que arriba; se descarta justo después                                                 |
+| Códigos de país                              | Mostrar el mapa                                 | En una cookie de tu navegador. Llega al servidor con cada solicitud, pero no se guarda allí |
+| Cantidades                                   | Mostrar el progreso                             | En tu navegador hasta que cierres o recargues la página                                     |
+| Dirección IP                                 | Limitar un exceso de solicitudes en poco tiempo | Solo para esa comprobación; el Servicio no la registra                                      |
 
 La contraseña de Foursquare se introduce en la página de Foursquare, por lo que nunca llega al Servicio.
 
@@ -25,10 +26,11 @@ El Servicio no usa publicidad ni análisis de visitas y no vende tu información
 
 Solo usamos las cookies necesarias para el funcionamiento.
 
-| Nombre               | Finalidad                               | Duración         |
-| -------------------- | --------------------------------------- | ---------------- |
-| `__Host-oauth_state` | Evitar que otros secuestren la conexión | Hasta 10 minutos |
-| `lang`               | Recordar el idioma elegido              | 1 año            |
+| Nombre               | Finalidad                                                    | Duración                     |
+| -------------------- | ------------------------------------------------------------ | ---------------------------- |
+| `__Host-oauth_state` | Evitar que otros secuestren la conexión                      | Hasta 10 minutos             |
+| `lang`               | Recordar el idioma elegido                                   | 1 año                        |
+| `map`                | Recordar los países visitados y si se leyó todo el historial | 1 año desde tu última visita |
 
 ## Otros servicios que intervienen
 

@@ -2,12 +2,13 @@
 
 ## Information we handle
 
-| Information                                  | What it is for                             | How long it remains                                      |
-| -------------------------------------------- | ------------------------------------------ | -------------------------------------------------------- |
-| Foursquare access token                      | Reading your check-in history              | Only in server memory while the history is being read    |
-| Check-in history, including places and times | Extracting country codes and counts        | As above; discarded right after extraction               |
-| Country codes and counts                     | Showing the map                            | In your browser until you close or reload the page       |
-| IP address                                   | Limiting too many requests in a short time | Used only for that check; the Service does not record it |
+| Information                                  | What it is for                             | How long it remains                                                                           |
+| -------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Foursquare access token                      | Reading your check-in history              | Only in server memory while the history is being read                                         |
+| Check-in history, including places and times | Extracting country codes and counts        | As above; discarded right after extraction                                                    |
+| Country codes                                | Showing the map                            | In a cookie in your browser. It reaches the server with each request, but is not stored there |
+| Counts                                       | Showing progress                           | In your browser until you close or reload the page                                            |
+| IP address                                   | Limiting too many requests in a short time | Used only for that check; the Service does not record it                                      |
 
 You enter your Foursquare password on Foursquare's own page, so it never reaches the Service.
 
@@ -25,10 +26,11 @@ The Service uses no advertising or analytics, and does not sell your information
 
 We use only the cookies the Service needs to work.
 
-| Name                 | Purpose                                       | Duration         |
-| -------------------- | --------------------------------------------- | ---------------- |
-| `__Host-oauth_state` | Prevents others from hijacking the connection | Up to 10 minutes |
-| `lang`               | Remembers the language you chose              | 1 year           |
+| Name                 | Purpose                                                                     | Duration                     |
+| -------------------- | --------------------------------------------------------------------------- | ---------------------------- |
+| `__Host-oauth_state` | Prevents others from hijacking the connection                               | Up to 10 minutes             |
+| `lang`               | Remembers the language you chose                                            | 1 year                       |
+| `map`                | Remembers the countries you visited and whether your whole history was read | 1 year after your last visit |
 
 ## Other services involved
 

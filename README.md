@@ -1,7 +1,7 @@
 # 4sqBeen
 
 Swarmのチェックイン履歴から訪れた国と地域を見つけ、白地図を塗るWebアプリ。
-トークンも履歴も保存しない。ブラウザに届くのは国コードと件数だけ。
+トークンも履歴も保存しない。ブラウザに届くのは国コードと件数だけで、国の一覧はそのブラウザのCookieに残す。
 
 ## 起動
 
@@ -18,6 +18,10 @@ Swarmのチェックイン履歴から訪れた国と地域を見つけ、白地
 
 Foursquareには接続しない。連携ボタンを押すと、試すデータやエラーを選ぶ画面が出る。
 `npm run dev` と同時に動かせる。`.dev.vars` は不要。
+
+全件を読み終えると再取得できなくなる。別のデータを試すときは http://localhost:8788/demo/reset を開く。
+保存した地図を消してトップに戻る(スマホでは `https://(MacのIPアドレス):8790/demo/reset`)。
+Cookieはポートを区別しないので、`npm run dev` の地図も一緒に消える。
 
 ### スマホの実機で試す
 
@@ -40,8 +44,9 @@ Foursquareには接続しない。連携ボタンを押すと、試すデータ�
 | `scripts/build-map.mjs`          | 地図データをビルド時に投影・簡略化する。画面用(ミラー図法、左右がつながる)とシェア画像用の2種類                    |
 | `src/components/WorldMap.svelte` | ループ・拡大縮小・国名表示ができる地図                                                                             |
 | `shared/iso.ts`                  | ISO 3166-1の国194と地域55。コソボ(XK)は塗るが数えない                                                              |
-| `src/styles/global.css`          | daisyUIの設定。画面は公式コンポーネントとTailwindで組み、独自CSSは書かない                                         |
-| `src/components/MapApp.svelte`   | 地図画面の状態管理                                                                                                 |
+| `src/styles/global.css`          | daisyUIの設定と、Swarmのオレンジに合わせたテーマ。画面は公式コンポーネントとTailwindで組み、独自CSSは書かない      |
+| `src/components/MapApp.svelte`   | トップページ(地図)の状態管理                                                                                       |
+| `shared/saved-map.ts`            | 訪れた国と全件取得の成否をCookie `map` に保存する形式。再取得を許すかは `canFetch` だけで決める                    |
 | `shared/share-code.ts`           | 訪れた国を44文字の共有コードに変換する。**`SHARE_ORDER` は末尾への追加のみ**(順序を変えると公開済みリンクが壊れる) |
 | `shared/share-image.ts`          | シェア画像の描画。ブラウザでの保存・共有とリンクカードで共用する                                                   |
 | `worker/og.ts`                   | リンクカード画像(PNG)の生成                                                                                        |
@@ -51,6 +56,8 @@ Foursquareには接続しない。連携ボタンを押すと、試すデータ�
 | `scripts/build-icons.mjs`        | アイコンの生成                                                                                                     |
 
 `security.txt` の期限はビルドから360日。**年に1回以上デプロイし直す。**
+
+フッターのバージョンは、デプロイ時はリリースのタグ、手元のビルドでは最新のタグを表示する(`astro.config.mjs`)。
 
 公開先のURLは `src/site.ts` の `SITE_ORIGIN` と `wrangler.jsonc` の `routes` で決まる。変えるときは両方を直す。
 

@@ -3,6 +3,13 @@ import { getCookie, setCookie } from 'hono/cookie'
 import type { StreamEvent } from '../shared/events.ts'
 import { isLanguage, type Language, negotiate } from '../shared/languages.ts'
 import { sortByIso } from '../shared/iso.ts'
+import {
+  canFetch,
+  decodeSavedMap,
+  encodeSavedMap,
+  MAP_COOKIE,
+  MAP_MAX_AGE,
+} from '../shared/saved-map.ts'
 import { decodeShare } from '../shared/share-code.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 import { authorizeUrl, type FsqConfig } from './foursquare.ts'
@@ -51,6 +58,8 @@ function writeState(c: Ctx, value: string, maxAge: number) {
   })
 }
 
+const savedMap = (c: Ctx) => decodeSavedMap(getCookie(c, MAP_COOKIE))
+
 /** The address is used as a short-lived counter key and is never written anywhere. */
 async function overLimit(c: Ctx, limiter: RateLimit | undefined): Promise<boolean> {
   if (!limiter) return false
@@ -90,9 +99,11 @@ app.get('/', (c) => {
 app.get('/api/login', (c) => {
   const cfg = config(c)
   if (!cfg) return c.text('Not configured', 500)
-  const lang = c.req.query('lang')
+  const asked = c.req.query('lang')
+  const lang = isLanguage(asked) ? asked : negotiate(c.req.header('Accept-Language'))
+  if (!canFetch(savedMap(c))) return c.redirect(`/${lang}/`)
   // The language rides in the state so the callback can return to the right page.
-  const state = `${isLanguage(lang) ? lang : negotiate(c.req.header('Accept-Language'))}.${crypto.randomUUID()}`
+  const state = `${lang}.${crypto.randomUUID()}`
   writeState(c, state, 600)
   return c.redirect(authorizeUrl(cfg, state))
 })
@@ -104,7 +115,7 @@ app.get('/callback', (c) => {
   // A fragment is never sent to a server, so the code stays out of later requests.
   const fragment = new URLSearchParams(code ? { code, state } : { error: 'denied' })
   return c.redirect(
-    `/${isLanguage(lang) ? lang : negotiate(c.req.header('Accept-Language'))}/map/#${fragment}`,
+    `/${isLanguage(lang) ? lang : negotiate(c.req.header('Accept-Language'))}/#${fragment}`,
   )
 })
 
@@ -113,7 +124,7 @@ app.post('/api/checkins', async (c) => {
   if (!cfg) return c.text('Not configured', 500)
   const fail = () => c.json({ type: 'error', kind: 'state' } satisfies StreamEvent, 400)
 
-  if (c.req.header('Origin') !== appOrigin(c)) return fail()
+  if (c.req.header('Origin') !== appOrigin(c) || !canFetch(savedMap(c))) return fail()
   if (await overLimit(c, c.env.API_LIMIT))
     return c.json({ type: 'error', kind: 'busy' } satisfies StreamEvent, 429)
   const expected = getCookie(c, stateCookie(c))
@@ -127,6 +138,22 @@ app.post('/api/checkins', async (c) => {
     // Compression would hold lines back until a buffer fills.
     'Content-Encoding': 'identity',
   })
+})
+
+/** Sends the page's own cookie back unchanged: Safari keeps those from a server far longer. */
+app.post('/api/map', (c) => {
+  if (c.req.header('Origin') !== appOrigin(c)) return c.body(null, 400)
+  const saved = savedMap(c)
+  const value = saved && encodeSavedMap(saved)
+  if (value)
+    // Not HttpOnly: the page is static, so its script reads the map from here.
+    setCookie(c, MAP_COOKIE, value, {
+      path: '/',
+      sameSite: 'Lax',
+      secure: isSecure(c),
+      maxAge: MAP_MAX_AGE,
+    })
+  return c.body(null, 204)
 })
 
 /** A shared map. The page is static; only the link-card details are filled in here. */

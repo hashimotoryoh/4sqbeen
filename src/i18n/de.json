@@ -2,29 +2,25 @@
   "languageName": "Deutsch",
   "languageLabel": "Sprache",
   "home": {
-    "title": "Deine Check-ins färben die Welt.",
-    "lead": "Wir finden in deinem Swarm-Verlauf alle besuchten Länder und Regionen und füllen eine leere Karte.",
-    "start": "Swarm verbinden und ausmalen",
+    "title": "In wie vielen Ländern warst du schon?",
+    "lead": "Blicke auf die Länder und Regionen in deinem Swarm-Verlauf zurück.",
+    "start": "Check-ins aus Swarm abrufen",
     "starting": "Foursquare wird geöffnet…",
     "sampleAlt": "Beispiel einer Weltkarte mit ausgemalten besuchten Ländern",
-    "privacy": "Dein Verlauf und deine Zugangsdaten werden nicht gespeichert. Auf dieser Seite kommen nur Ländercodes und Zahlen an.",
-    "unofficial": "Kein offizieller Dienst von Foursquare oder Swarm.",
     "agree": "Mit dem Verbinden akzeptierst du die {terms} und die {privacy}."
   },
   "map": {
-    "title": "Besuchte Länder und Regionen",
     "connecting": "Verbindung zu Swarm wird hergestellt…",
     "reading": "Deine Check-ins werden gelesen",
     "progress": "{fetched} / {total}",
     "done": "Gelesene Check-ins: {total}.",
     "empty": "Keine Check-ins gefunden.",
     "partial": "Nur {fetched} von {total} Check-ins konnten gelesen werden. Es können Länder fehlen.",
+    "incomplete": "Dein Verlauf wurde nicht bis zum Ende gelesen. Es können Länder fehlen.",
     "withoutCountry": "Check-ins ohne Länderangabe: {count}.",
-    "again": "Neu ausmalen",
-    "kept": "Die bisher gefundenen Länder bleiben auf der Karte.",
+    "again": "Erneut abrufen",
     "errors": {
       "denied": "Der Zugriff wurde nicht erlaubt, daher kann die Karte nicht ausgemalt werden.",
-      "no_code": "Karten werden nicht gespeichert und verschwinden beim erneuten Öffnen der Seite. Verbinde dich noch einmal, um deine Karte auszumalen.",
       "state": "Die Verbindung ist abgelaufen oder wurde in einem anderen Fenster gestartet. Bitte versuche es erneut.",
       "payment_required": "Eine Beschränkung bei Foursquare verhindert derzeit das Lesen deines Verlaufs.",
       "rate_limited_or_forbidden": "Das Leselimit von Foursquare ist erreicht. Versuche es in etwa einer Stunde erneut.",
@@ -39,16 +35,16 @@
     "label": "Weltkarte",
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
-    "reset": "Ganze Welt anzeigen"
+    "reset": "Ansicht zurücksetzen"
   },
   "places": {
     "countries": "Länder",
     "regions": "Regionen",
-    "other": "Nicht in ISO 3166-1",
+    "other": "Sonstige",
     "list": "Liste",
     "title": "Besuchte Länder und Regionen",
     "close": "Schließen",
-    "basis": "Gezählt wird nach den 249 Einträgen der internationalen Norm ISO 3166-1. Die 194 dort als unabhängig gekennzeichneten Einträge gelten als Länder, die übrigen 55 als Regionen. Der Kosovo steht nicht in der Norm und wird daher nicht gezählt. Diese Einteilung sagt nichts über unsere Haltung zum politischen Status eines Ortes aus."
+    "basisLink": "So wird gezählt"
   },
   "share": {
     "title": "Karte teilen",
@@ -58,17 +54,14 @@
     "square": "Quadrat",
     "native": "Bild teilen",
     "save": "Bild speichern",
-    "x": "Auf X posten",
-    "facebook": "Auf Facebook posten",
     "copy": "Link kopieren",
     "copied": "Link kopiert.",
     "copyFailed": "Kopieren nicht möglich. Markiere diesen Link und kopiere ihn.",
     "failed": "Das Bild konnte nicht erstellt werden. Der Link funktioniert trotzdem.",
     "text": "Länder und Regionen, die ich bisher besucht habe: {count}.",
-    "instagram": "Für Instagram: Speichere das Bild und poste es in der App.",
-    "linkNote": "X, Facebook und der Link enthalten die von dir besuchten Länder. Alle, die den Link haben, können sie sehen. Das lässt sich nicht rückgängig machen.",
     "button": "Teilen",
-    "preparing": "Bild wird vorbereitet"
+    "preparing": "Bild wird vorbereitet",
+    "story": "Hochformat"
   },
   "shared": {
     "title": "Besuchte Länder und Regionen",

@@ -2,7 +2,7 @@
   import { select } from 'd3-selection'
   import { untrack } from 'svelte'
   import 'd3-transition' // adds selection.transition()
-  import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom'
+  import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
   import world from '../data/map.json'
   import type { Language } from '../../shared/languages.ts'
   import type { Messages } from '../i18n/index.ts'
@@ -19,6 +19,8 @@
   }: { visited: ReadonlySet<string>; label: string; lang: Language; t: Messages['world'] } =
     $props()
 
+  /** Middle of the view and its size, in map units. */
+  type ZoomView = [number, number, number]
   const MAX_ZOOM = 12
   const places = Object.entries(world.countries as Record<string, Place>)
   // svelte-ignore state_referenced_locally
@@ -32,17 +34,14 @@
   let tip = $state.raw<{ name: string; x: number; y: number }>()
   let behavior: ZoomBehavior<HTMLDivElement, unknown>
 
-  /** The world never gets narrower than the frame, so two copies always cover it. */
-  const fit = $derived(width / world.width)
+  /** The world always covers the frame, both ways, so two copies are enough and no edge shows. */
+  const fit = $derived(Math.max(width / world.width, height / world.height))
   const span = $derived(world.width * view.k)
   const offset = $derived((((view.x % span) + span) % span) - span)
 
-  /** Sideways is endless; up and down stops at the poles, or centres a world shorter than the frame. */
+  /** Sideways is endless; up and down stops at the poles. */
   function place(x: number, y: number, k: number) {
-    const spare = height - world.height * k
-    return zoomIdentity
-      .translate(x, spare >= 0 ? spare / 2 : Math.min(0, Math.max(spare, y)))
-      .scale(k)
+    return zoomIdentity.translate(x, Math.min(0, Math.max(height - world.height * k, y))).scale(k)
   }
 
   $effect(() => {
@@ -51,6 +50,8 @@
         [0, 0],
         [width, height],
       ])
+      // Straight there: the default flies out first, which would show past the poles.
+      .interpolate((from, to) => (at) => from.map((v, i) => v + (to[i]! - v) * at) as ZoomView)
       .constrain((next) => place(next.x, next.y, next.k))
       .on('zoom', ({ transform }) => {
         view = { x: transform.x, y: transform.y, k: transform.k }
@@ -86,10 +87,55 @@
   function reset(smooth = true) {
     // Slightly north of the equator, where most land is.
     goal = undefined
-    const target = place(0, height / 2 - world.height * 0.41 * fit, fit)
-    if (smooth && animate())
-      select(frame).transition().duration(350).call(behavior.transform, target)
+    const x = (width - world.width * fit) / 2
+    go(place(x, height / 2 - world.height * 0.41 * fit, fit), smooth ? 350 : 0)
+  }
+  function go(target: ZoomTransform, duration: number) {
+    if (duration && animate())
+      select(frame).transition().duration(duration).call(behavior.transform, target)
     else behavior.transform(select(frame), target)
+  }
+
+  /** [left, top, right, bottom] of the largest piece, so far-off islands do not widen the view. */
+  function bounds({ d = '', p }: Place): [number, number, number, number] {
+    let best: [number, number, number, number] = [
+      p?.[0] ?? 0,
+      p?.[1] ?? 0,
+      p?.[0] ?? 0,
+      p?.[1] ?? 0,
+    ]
+    let largest = 0
+    if (p) return best
+    for (const ring of d.split('Z')) {
+      const points = [...ring.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(
+        (m) => [+m[1]!, +m[2]!] as const,
+      )
+      if (points.length === 0) continue
+      const xs = points.map(([x]) => x)
+      const ys = points.map(([, y]) => y)
+      const box = [
+        Math.min(...xs),
+        Math.min(...ys),
+        Math.max(...xs),
+        Math.max(...ys),
+      ] as typeof best
+      const size = (box[2] - box[0]) * (box[3] - box[1])
+      if (size > largest) [best, largest] = [box, size]
+    }
+    return best
+  }
+  /** Moves to one place, the short way round. */
+  export function focus(code: string) {
+    const target = (world.countries as Record<string, Place>)[code]
+    if (!target) return
+    goal = undefined
+    const [left, top, right, bottom] = bounds(target)
+    const room = 0.6 * Math.min(width / (right - left), height / (bottom - top))
+    const k = Math.min(fit * MAX_ZOOM, Math.max(fit, room))
+    const middle = (width / 2 - view.x) / view.k
+    const x = (left + right) / 2
+    const lap = Math.round((middle - x) / world.width) * world.width
+    go(place(width / 2 - (x + lap) * k, height / 2 - ((top + bottom) / 2) * k, k), 900)
   }
   /** Where the buttons are heading, so quick presses add up instead of cutting each other short. */
   let goal: number | undefined
@@ -228,9 +274,17 @@
       </svg>
     </button>
   </div>
+  <!-- A new tab: leaving the page would cut off a history that is still being read. -->
   <p
-    class="bg-base-100/80 text-base-content/80 absolute start-0 bottom-0 rounded-se px-2 py-0.5 text-xs"
+    class="bg-base-100/80 text-base-content/80 absolute end-0 bottom-0 rounded-ss px-2 py-0.5 text-xs"
   >
-    Powered by Foursquare
+    <a
+      class="link link-hover"
+      href="https://foursquare.com"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Powered by Foursquare
+    </a>
   </p>
 </div>
