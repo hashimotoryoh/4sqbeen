@@ -79,3 +79,19 @@ it('reads events split at arbitrary byte positions', async () => {
   for await (const e of readEvents(body)) events.push(e.type)
   expect(events).toEqual(['error', 'progress'])
 })
+
+const eventsOf = async (text: string) => {
+  const events = []
+  for await (const e of readEvents(new Response(text).body!)) events.push(e)
+  return events
+}
+
+it('reads a refusal that has no line break at the end', async () =>
+  expect(await eventsOf('{"type":"error","kind":"state"}')).toEqual([
+    { type: 'error', kind: 'state' },
+  ]))
+
+it('fails when the response was cut off within a line', () =>
+  expect(
+    eventsOf('{"type":"progress","fetched":1,"total":2,"countries":[]}\n{"type":"do'),
+  ).rejects.toThrow())
