@@ -66,6 +66,9 @@
   "overrides": {
     "@tailwindcss/typography": {
       "postcss-selector-parser": "^6.1.6"
+    },
+    "miniflare": {
+      "ws": "^8.23.2"
     }
   }
 }
