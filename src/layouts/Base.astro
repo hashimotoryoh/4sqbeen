@@ -149,6 +149,9 @@ const t = messages[lang]
   if (year) year.textContent = String(new Date().getFullYear())
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
     a.addEventListener('click', () => {
+      // `/` follows the cookie set below: name this page's language, so Back returns to it.
+      if (location.pathname === '/')
+        history.replaceState(null, '', `/${document.documentElement.lang}/`)
       document.cookie = `lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
     })
   }
