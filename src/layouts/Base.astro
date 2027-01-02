@@ -51,7 +51,7 @@ const t = messages[lang]
     </a>
     <header class="navbar bg-base-100 px-2 sm:px-4">
       <div class="navbar-start">
-        <a class="btn btn-ghost text-xl" href={`/${lang}/`} data-home>
+        <a class="btn btn-ghost text-xl" href={`/${lang}/`} data-home={lang}>
           {SITE_NAME}
         </a>
       </div>
@@ -129,6 +129,10 @@ const t = messages[lang]
 <script>
   import { isLanguage, negotiate } from '../../shared/languages.ts'
 
+  const home = document.querySelector<HTMLAnchorElement>('a[data-home]')!
+  // Not <html lang>: a browser's translation rewrites that.
+  const lang = home.dataset.home
+
   /** Whether `/` would show this page's language. */
   function isDefaultLanguage() {
     const chosen = /(?:^|; )lang=([^;]*)/.exec(document.cookie)?.[1]
@@ -136,12 +140,11 @@ const t = messages[lang]
     const shown = isLanguage(chosen)
       ? [chosen]
       : [negotiate(navigator.language), negotiate(navigator.languages.join())]
-    return shown.every((l) => l === document.documentElement.lang)
+    return shown.every((l) => l === lang)
   }
   // Decided on the click: the cookie may have changed since the page was opened.
-  const home = document.querySelector<HTMLAnchorElement>('a[data-home]')
-  home?.addEventListener('click', () => {
-    home.href = isDefaultLanguage() ? '/' : `/${document.documentElement.lang}/`
+  home.addEventListener('click', () => {
+    home.href = isDefaultLanguage() ? '/' : `/${lang}/`
   })
 
   // The page is prebuilt; keep the year current between deploys.
@@ -150,8 +153,7 @@ const t = messages[lang]
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
     a.addEventListener('click', () => {
       // `/` follows the cookie set below: name this page's language, so Back returns to it.
-      if (location.pathname === '/')
-        history.replaceState(null, '', `/${document.documentElement.lang}/`)
+      if (location.pathname === '/') history.replaceState(null, '', `/${lang}/`)
       document.cookie = `lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
     })
   }
