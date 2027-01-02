@@ -172,14 +172,14 @@ describe('demo data', () => {
 describe('OAuth', () => {
   it('returns to the chosen language with the code in the fragment only', async () => {
     const { env } = await setup()
-    const { location } = await connect(env, 'en')
-    expect(location).toMatch(/^\/en\/#code=mock-code&state=en\./)
+    const { location } = await connect(env, 'ja')
+    expect(location).toMatch(/^\/ja\/#code=mock-code&state=ja\./)
   })
 
   it('does not follow an unknown language from the state', async () => {
     const { env } = await setup()
     const res = await app.request(`${ORIGIN}/callback?code=x&state=//evil.example.x`, {}, env)
-    expect(res.headers.get('Location')).toMatch(/^\/en\/#/)
+    expect(res.headers.get('Location')).toMatch(/^\/#/)
   })
 
   it('passes a refusal on without a code', async () => {
@@ -340,7 +340,19 @@ describe('leaks', () => {
   })
 })
 
-describe('root redirect', () => {
+describe('top page', () => {
+  const ASSETS = {
+    fetch: async (req: Request) => {
+      const { pathname } = new URL(req.url)
+      const headers = { ETag: `"${pathname}"`, 'Cache-Control': 'public, max-age=0' }
+      return req.headers.get('If-None-Match') === headers.ETag
+        ? new Response(null, { status: 304, headers })
+        : new Response(pathname, { headers })
+    },
+  } as unknown as Fetcher
+  const open = (headers: Record<string, string>) =>
+    app.request(`${ORIGIN}/`, { headers }, { ASSETS })
+
   it.each([
     [{ 'Accept-Language': 'ja,en;q=0.8' }, '/ja/'],
     [{ 'Accept-Language': 'fi, en-GB;q=0.7, ja;q=0.9' }, '/ja/'],
@@ -348,8 +360,32 @@ describe('root redirect', () => {
     [{}, '/en/'],
     [{ 'Accept-Language': 'ja', Cookie: 'lang=en' }, '/en/'],
     [{ 'Accept-Language': 'ja', Cookie: 'lang=//evil' }, '/ja/'],
-  ])('%o → %s', async (headers, expected) => {
-    const res = await app.request(`${ORIGIN}/`, { headers: headers as Record<string, string> }, {})
-    expect(res.headers.get('Location')).toBe(expected)
+  ])('%o shows %s without a redirect', async (headers, expected) => {
+    const res = await open(headers as Record<string, string>)
+    expect(res.status).toBe(200)
+    expect(await res.text()).toBe(expected)
+    expect(res.headers.get('Vary')).toBe('Accept-Language, Cookie')
+    // The strict default for API answers would stop the page's own scripts.
+    expect(res.headers.get('Content-Security-Policy')).toBe("frame-ancestors 'none'")
+  })
+
+  it('answers 304 only while the language stays the same', async () => {
+    const seen = { 'If-None-Match': '"/ja/"', 'Accept-Language': 'ja' }
+    expect((await open(seen)).status).toBe(304)
+    expect((await open({ ...seen, Cookie: 'lang=en' })).status).toBe(200)
+  })
+
+  it.each([
+    ['ja', { 'Accept-Language': 'ja' }, '/#'],
+    ['ja', { 'Accept-Language': 'en' }, '/ja/#'],
+    ['ja', { 'Accept-Language': 'ja', Cookie: 'lang=en' }, '/ja/#'],
+    ['unknown', { 'Accept-Language': 'ja', Cookie: 'lang=en' }, '/#'],
+  ])('returns from Foursquare in %s with %o to %s', async (lang, headers, expected) => {
+    const res = await app.request(
+      `${ORIGIN}/callback?code=x&state=${lang}.y`,
+      { headers: headers as Record<string, string> },
+      {},
+    )
+    expect(res.headers.get('Location')!.split('code=')[0]).toBe(expected)
   })
 })

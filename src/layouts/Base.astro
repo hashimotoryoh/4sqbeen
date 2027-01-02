@@ -32,11 +32,7 @@ const t = messages[lang]
         {LANGUAGES.map((l) => (
           <link rel="alternate" hreflang={l} href={`${SITE_ORIGIN}/${l}/${path}`} />
         ))}
-        <link
-          rel="alternate"
-          hreflang="x-default"
-          href={path ? `${SITE_ORIGIN}/${FALLBACK}/${path}` : `${SITE_ORIGIN}/`}
-        />
+        <link rel="alternate" hreflang="x-default" href={`${SITE_ORIGIN}/${FALLBACK}/${path}`} />
       </>
     )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -55,7 +51,7 @@ const t = messages[lang]
     </a>
     <header class="navbar bg-base-100 px-2 sm:px-4">
       <div class="navbar-start">
-        <a class="btn btn-ghost text-xl" href={`/${lang}/`}>
+        <a class="btn btn-ghost text-xl" href="/">
           {SITE_NAME}
         </a>
       </div>

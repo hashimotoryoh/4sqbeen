@@ -29,11 +29,14 @@ async function page(path, type, ...texts) {
 
 const checks = {
   言語の振り分け: async () => {
-    const res = await get('/', { 'Accept-Language': 'ja' })
-    expect(
-      new URL(res.headers.get('Location') ?? '', origin).pathname === '/ja/',
-      '/ja/ へ転送されない',
-    )
+    for (const lang of ['ja', 'en']) {
+      const res = await get('/', { 'Accept-Language': lang })
+      expect(res.status === 200, `status ${res.status}`)
+      expect((await res.text()).includes(`<html lang="${lang}"`), `${lang} のページが返らない`)
+      // Workerの既定のCSPが付くと、画面が動かなくなる
+      const csp = res.headers.get('Content-Security-Policy')
+      expect(csp === "frame-ancestors 'none'", `CSP が ${csp}`)
+    }
   },
   トップページ: () => page('/ja/', 'text/html', '/api/login?lang=ja', 'content-security-policy'),
   プライバシーポリシー: () => page('/ja/privacy/', 'text/html'),
