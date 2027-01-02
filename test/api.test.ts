@@ -341,8 +341,12 @@ describe('leaks', () => {
 })
 
 describe('chosen language', () => {
-  const choose = (to: string, headers: Record<string, string> = {}) =>
-    app.request(`${ORIGIN}/api/lang?to=${to}`, { headers }, {})
+  const choose = (to: string, site: string | null = 'same-origin') =>
+    app.request(
+      `${ORIGIN}/api/lang?to=${to}`,
+      { headers: site ? { 'Sec-Fetch-Site': site } : {} },
+      {},
+    )
 
   it.each(['/pt-BR/', '/pt-BR/terms/', '/pt-BR/privacy/'])(
     'is kept for a year on the way to %s',
@@ -364,8 +368,8 @@ describe('chosen language', () => {
     },
   )
 
-  it('is not changed by a link on another site', async () => {
-    const res = await choose('/ja/', { 'Sec-Fetch-Site': 'cross-site' })
+  it.each(['cross-site', 'same-site', 'none', null])('is not changed from %s', async (site) => {
+    const res = await choose('/ja/', site)
     expect(res.headers.get('Location')).toBe('/ja/')
     expect(res.headers.get('Set-Cookie')).toBeNull()
   })

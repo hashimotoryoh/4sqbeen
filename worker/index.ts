@@ -169,8 +169,8 @@ app.get('/api/lang', (c) => {
   const to = c.req.query('to') ?? ''
   const [, lang] = /^\/([\w-]+)\/(?:terms\/|privacy\/)?$/.exec(to) ?? []
   if (!isLanguage(lang)) return c.redirect('/')
-  // A link on another site must not change the choice.
-  if (c.req.header('Sec-Fetch-Site') !== 'cross-site')
+  // Only our own menu may change the choice. Every browser that can open it sends this header.
+  if (c.req.header('Sec-Fetch-Site') === 'same-origin')
     setCookie(c, 'lang', lang, { path: '/', sameSite: 'Lax', maxAge: 31536000 })
   return c.redirect(to)
 })
