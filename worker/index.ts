@@ -2,7 +2,6 @@ import { type Context, Hono } from 'hono'
 import { getCookie, setCookie } from 'hono/cookie'
 import type { StreamEvent } from '../shared/events.ts'
 import { isLanguage, type Language, negotiate } from '../shared/languages.ts'
-import { sortByIso } from '../shared/iso.ts'
 import {
   canFetch,
   decodeSavedMap,
@@ -10,7 +9,6 @@ import {
   MAP_COOKIE,
   MAP_MAX_AGE,
 } from '../shared/saved-map.ts'
-import { decodeShare } from '../shared/share-code.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 import { authorizeUrl, type FsqConfig } from './foursquare.ts'
 import { streamCountries } from './stream.ts'
@@ -18,10 +16,8 @@ import { streamCountries } from './stream.ts'
 export interface Env {
   FSQ_CLIENT_ID?: string
   FSQ_CLIENT_SECRET?: string
-  ASSETS?: Fetcher
   /** Per visitor, per minute. Absent in unit tests. */
   API_LIMIT?: RateLimit
-  IMAGE_LIMIT?: RateLimit
   /** Local mock only. */
   FSQ_OAUTH_BASE?: string
   FSQ_API_BASE?: string
@@ -60,18 +56,17 @@ function writeState(c: Ctx, value: string, maxAge: number) {
 
 const savedMap = (c: Ctx) => decodeSavedMap(getCookie(c, MAP_COOKIE))
 
-/** The address is used as a short-lived counter key and is never written anywhere. */
+/** The address is used only as a short-lived counter key here. */
 async function overLimit(c: Ctx, limiter: RateLimit | undefined): Promise<boolean> {
   if (!limiter) return false
   return !(await limiter.limit({ key: c.req.header('CF-Connecting-IP') ?? 'unknown' })).success
 }
 
-/** Explicit choice, then the browser, then a hint for crawlers that state no language. */
-function pickLanguage(c: Ctx, hint?: string): Language {
+/** Explicit choice, then the browser. */
+function pickLanguage(c: Ctx): Language {
   const chosen = getCookie(c, 'lang')
   if (isLanguage(chosen)) return chosen
-  const header = c.req.header('Accept-Language')
-  return !header && isLanguage(hint) ? hint : negotiate(header)
+  return negotiate(c.req.header('Accept-Language'))
 }
 
 const app = new Hono<{ Bindings: Env }>()
@@ -154,57 +149,6 @@ app.post('/api/map', (c) => {
       maxAge: MAP_MAX_AGE,
     })
   return c.body(null, 204)
-})
-
-/** A shared map. The page is static; only the link-card details are filled in here. */
-app.get('/s/:code', async (c) => {
-  const code = c.req.param('code')
-  const countries = decodeShare(code)
-  const origin = appOrigin(c)
-  if (!c.env.ASSETS) return c.text('Not configured', 500)
-  if (!countries) return c.env.ASSETS.fetch(new URL('/404/not-found/', origin))
-
-  const page = await c.env.ASSETS.fetch(
-    new URL(`/${pickLanguage(c, c.req.query('l'))}/shared/`, origin),
-  )
-  if (!page.ok) return c.text('Not found', 404)
-  // Safe without escaping: the code has passed a strict pattern and the rest is ours.
-  const html = (await page.text())
-    .replaceAll('__COUNT__', String(sortByIso(countries).total))
-    .replaceAll('__CODE__', code)
-    .replaceAll('__ORIGIN__', origin)
-  return c.html(html, 200, {
-    // The page carries its own detailed policy in a meta tag.
-    'Content-Security-Policy': "frame-ancestors 'none'",
-    'X-Robots-Tag': 'noindex',
-    Vary: 'Accept-Language, Cookie',
-  })
-})
-
-app.get('/og/:file{.+\\.png}', async (c) => {
-  const code = c.req.param('file').slice(0, -'.png'.length)
-  const countries = decodeShare(code)
-  if (!countries) return c.text('Not found', 404)
-
-  // Keyed by path alone, so query strings cannot force a new drawing.
-  const key = new Request(new URL(`/og/${code}.png`, c.req.url))
-  const cache =
-    typeof caches === 'undefined' ? undefined : (caches as unknown as { default: Cache }).default
-  const hit = await cache?.match(key)
-  if (hit) return new Response(hit.body, hit)
-  if (await overLimit(c, c.env.IMAGE_LIMIT))
-    return c.text('Too many requests', 429, { 'Retry-After': '60' })
-
-  const { renderCard } = await import('./og.ts')
-  const response = new Response(await renderCard(countries), {
-    headers: {
-      'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=2592000',
-      'X-Robots-Tag': 'noindex',
-    },
-  })
-  if (cache) c.executionCtx.waitUntil(cache.put(key, response.clone()))
-  return response
 })
 
 export default app

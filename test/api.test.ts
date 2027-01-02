@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMock, TOKEN } from '../scripts/mock-foursquare.mjs'
 import type { StreamEvent } from '../shared/events.ts'
 import { encodeSavedMap } from '../shared/saved-map.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 import app, { type Env } from '../worker/index.ts'
+import { redact } from '../worker/foursquare.ts'
 
 const ORIGIN = 'http://localhost:8787'
 type MockOptions = Parameters<typeof createMock>[0]
@@ -268,6 +270,51 @@ describe('saved map', () => {
       await keep(cookieFor(true), 'https://evil.example'),
     ])
       expect(res.headers.get('Set-Cookie')).toBeNull()
+  })
+})
+
+describe('logs', () => {
+  const written = () => logs.map((l) => (l as unknown[])[0])
+
+  it('keeps the reason for a refused token request, without the values we sent', async () => {
+    const { events } = await run({
+      tokenError: {
+        error: 'invalid_grant',
+        error_description: 'Code mock-code of a@example.com is bad for CLIENT_SECRET_MUST_NOT_LEAK',
+      },
+    })
+    expect(events).toEqual([{ type: 'error', kind: 'upstream' }])
+    expect(written()).toEqual([
+      {
+        stage: 'token',
+        status: 400,
+        reason: 'invalid_grant',
+        detail: 'Code [secret] of [email] is bad for [secret]',
+      },
+    ])
+  })
+
+  it('records a failure while reading the history', async () => {
+    await run({ mode: '402' })
+    expect(written()).toEqual([{ stage: 'checkins', status: 402, reason: '', detail: '' }])
+  })
+
+  it('writes nothing when all goes well', async () => {
+    await run({ count: 300 })
+    expect(logs).toEqual([])
+  })
+
+  it('removes addresses and long values from text written by others', () => {
+    expect(redact(`see https://a.example/?code=1 or ${'A1'.repeat(24)}`)).toBe(
+      'see [url] or [long]',
+    )
+    expect(redact({ a: 1 })).toBe('')
+  })
+
+  it('keeps query strings out of the request log, and the calls to Foursquare out of traces', () => {
+    const config = readFileSync('wrangler.jsonc', 'utf8')
+    expect(config).toContain('"redact_query_string": true')
+    expect(config).toContain('"traces": { "enabled": false }')
   })
 })
 

@@ -1,5 +1,16 @@
 import type { StreamEvent } from '../shared/events.ts'
-import { exchangeCode, type FsqConfig, FsqError, readHistory } from './foursquare.ts'
+import { exchangeCode, type FsqConfig, FsqError, readHistory, redact } from './foursquare.ts'
+
+/**
+ * The only log line we write ourselves. The response has already begun as 200 by now, so
+ * Cloudflare's own request log cannot show that the reading failed, or why.
+ */
+function logFailure(e: unknown) {
+  if (e instanceof FsqError) {
+    const { stage, status, reason, detail } = e
+    console.error({ stage, status, reason, detail })
+  } else if (e instanceof Error) console.error({ reason: e.name, detail: redact(e.message) })
+}
 
 /**
  * Exchanges the code and streams newly seen country codes as they are found.
@@ -38,7 +49,12 @@ export function streamCountries(cfg: FsqConfig, code: string): ReadableStream<Ui
       }
       // Not awaited: start() must return for the response to begin.
       run()
-        .catch((e) => send({ type: 'error', kind: e instanceof FsqError ? e.kind : 'upstream' }))
+        .catch((e) => {
+          // The visitor left; the failure is only our own cancellation.
+          if (abort.signal.aborted) return
+          logFailure(e)
+          send({ type: 'error', kind: e instanceof FsqError ? e.kind : 'upstream' })
+        })
         .finally(() => {
           if (!abort.signal.aborted) controller.close()
         })

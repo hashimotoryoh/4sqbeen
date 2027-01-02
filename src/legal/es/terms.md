@@ -10,7 +10,7 @@ Lo gestiona una persona particular. No es un servicio oficial de Foursquare ni d
 
 - Usa tu propia cuenta de Foursquare.
 - Respeta los términos de Foursquare.
-- Los enlaces y las imágenes que compartes incluyen los países y regiones que has visitado. Antes de compartir, comprueba que quieres hacerlos públicos.
+- Las imágenes que compartes incluyen los países y regiones que has visitado. Antes de compartir, comprueba que quieres hacerlos públicos.
 
 ## Lo que no está permitido
 

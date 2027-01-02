@@ -54,21 +54,11 @@
     "square": "Quadrat",
     "native": "Bild teilen",
     "save": "Bild speichern",
-    "copy": "Link kopieren",
-    "copied": "Link kopiert.",
-    "copyFailed": "Kopieren nicht möglich. Markiere diesen Link und kopiere ihn.",
-    "failed": "Das Bild konnte nicht erstellt werden. Der Link funktioniert trotzdem.",
+    "failed": "Das Bild konnte nicht erstellt werden.",
     "text": "Länder und Regionen, die ich bisher besucht habe: {count}.",
     "button": "Teilen",
     "preparing": "Bild wird vorbereitet",
     "story": "Hochformat"
-  },
-  "shared": {
-    "title": "Besuchte Länder und Regionen",
-    "cardTitle": "Besuchte Länder und Regionen: __COUNT__",
-    "cardDescription": "Eine Weltkarte, ausgemalt mit Swarm-Check-ins.",
-    "invalid": "Dieser Link enthält keine lesbare Karte.",
-    "cta": "Eigene Karte ausmalen"
   },
   "legal": {
     "terms": "Nutzungsbedingungen",

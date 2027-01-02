@@ -2,13 +2,14 @@
 
 ## İşlenen bilgiler
 
-| Bilgi                               | Ne için kullanılır                      | Ne kadar kalır                                                             |
-| ----------------------------------- | --------------------------------------- | -------------------------------------------------------------------------- |
-| Foursquare erişim belirteci         | Check-in geçmişini okumak               | Yalnızca okuma sürerken sunucu belleğinde                                  |
-| Yer ve zaman dâhil check-in geçmişi | Ülke kodlarını ve sayıları çıkarmak     | Yukarıdaki gibi; hemen ardından silinir                                    |
-| Ülke kodları                        | Haritayı göstermek                      | Tarayıcındaki bir çerezde. Her istekte sunucuya ulaşır ama orada saklanmaz |
-| Sayılar                             | İlerlemeyi göstermek                    | Sayfayı kapatana veya yenileyene kadar tarayıcında                         |
-| IP adresi                           | Kısa sürede çok fazla isteği sınırlamak | Yalnızca bu denetim için; Hizmet kaydetmez                                 |
+| Bilgi                                                                                               | Ne için kullanılır                      | Ne kadar kalır                                                                                   |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Foursquare erişim belirteci                                                                         | Check-in geçmişini okumak               | Yalnızca okuma sürerken sunucu belleğinde                                                        |
+| Yer ve zaman dâhil check-in geçmişi                                                                 | Ülke kodlarını ve sayıları çıkarmak     | Yukarıdaki gibi; hemen ardından silinir                                                          |
+| Ülke kodları                                                                                        | Haritayı göstermek                      | Tarayıcındaki bir çerezde. Her istekte sunucuya ulaşır ama orada saklanmaz                       |
+| Sayılar                                                                                             | İlerlemeyi göstermek                    | Sayfayı kapatana veya yenileyene kadar tarayıcında                                               |
+| IP adresi                                                                                           | Kısa sürede çok fazla isteği sınırlamak | Bu denetim için. Kayıt hakkında sonraki satıra bak                                               |
+| Erişim kaydı: zaman, IP adresi, yaklaşık konum, tarayıcı türü, açılan adres, hata nedeni ve benzeri | Sorunları araştırmak                    | En fazla 7 gün Cloudflare sunucularında. Adını, Foursquare hesabını ve gittiğin ülkeleri içermez |
 
 Foursquare parolanı Foursquare’in kendi sayfasında girersin; parola Hizmet’e hiç ulaşmaz.
 
@@ -16,9 +17,6 @@ Hizmet reklam veya ziyaretçi analizi kullanmaz ve bilgilerini satmaz.
 
 ## Haritayı paylaşma
 
-- Paylaşılan bağlantı, gittiğin ülke ve bölgelerin listesini kodlanmış olarak içerir. Bağlantıya sahip herkes bunu görebilir.
-- Hizmet, bağlantıların veya onları oluşturanların listesini tutmaz. Bu nedenle paylaşılan bir bağlantı sonradan geçersiz kılınamaz.
-- Daha hızlı yüklenmesi için bağlantı önizleme görselleri Cloudflare’de en fazla 30 gün önbelleğe alınabilir.
 - Kaydettiğin veya paylaştığın görseller tarayıcının içinde oluşturulur.
 - X, Facebook veya başka bir yerde paylaştıkların, ilgili hizmetin koşullarına ve gizlilik politikasına tabidir.
 
@@ -43,7 +41,7 @@ Hizmet erişim belirtecini saklamaz, ancak verdiğin iznin kaydı Foursquare’d
 
 ## Sorular ve talepler
 
-Kişisel verilere erişim, düzeltme veya silme talepleri için yukarıdaki iletişim adresini kullan. Hizmet seni tanımlayan bir bilgi saklamadığından, böyle bir verinin bulunmadığını bildirebiliriz. Gönderdiğin e-postalar yalnızca yanıt vermek için kullanılır.
+Kişisel verilere erişim, düzeltme veya silme talepleri için yukarıdaki iletişim adresini kullan. Kayıtta ad veya hesap bulunmadığından, hangi kayıtların sana ait olduğunu belirleyemeyebilir ve talebini yerine getiremeyebiliriz. Gönderdiğin e-postalar yalnızca yanıt vermek için kullanılır.
 
 ## Değişiklikler
 

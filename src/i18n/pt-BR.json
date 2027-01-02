@@ -54,21 +54,11 @@
     "square": "Quadrada",
     "native": "Compartilhar imagem",
     "save": "Salvar imagem",
-    "copy": "Copiar link",
-    "copied": "Link copiado.",
-    "copyFailed": "Não foi possível copiar. Selecione este link e copie.",
-    "failed": "Não foi possível criar a imagem. O link continua funcionando.",
+    "failed": "Não foi possível criar a imagem.",
     "text": "Países e regiões que visitei até agora: {count}.",
     "button": "Compartilhar",
     "preparing": "Preparando a imagem",
     "story": "Vertical"
-  },
-  "shared": {
-    "title": "Países e regiões visitados",
-    "cardTitle": "Países e regiões visitados: __COUNT__",
-    "cardDescription": "Um mapa-múndi colorido com check-ins do Swarm.",
-    "invalid": "Este link não contém um mapa legível.",
-    "cta": "Colorir seu próprio mapa"
   },
   "legal": {
     "terms": "Termos de Uso",

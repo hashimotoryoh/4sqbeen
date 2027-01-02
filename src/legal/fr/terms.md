@@ -10,7 +10,7 @@ Le Service est exploité par un particulier. Ce n’est pas un service officiel 
 
 - Utilisez votre propre compte Foursquare.
 - Respectez les conditions de Foursquare.
-- Les liens et images partagés contiennent les pays et régions que vous avez visités. Avant de partager, assurez-vous de vouloir les rendre publics.
+- Les images partagées contiennent les pays et régions que vous avez visités. Avant de partager, assurez-vous de vouloir les rendre publics.
 
 ## Ce qui est interdit
 

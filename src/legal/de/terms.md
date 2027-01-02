@@ -10,7 +10,7 @@ Der Dienst wird von einer Privatperson betrieben. Er ist kein offizieller Dienst
 
 - Verwende dein eigenes Foursquare-Konto.
 - Halte dich an die Bedingungen von Foursquare.
-- Geteilte Links und Bilder enthalten die von dir besuchten Länder und Regionen. Prüfe vor dem Teilen, ob du sie veröffentlichen möchtest.
+- Geteilte Bilder enthalten die von dir besuchten Länder und Regionen. Prüfe vor dem Teilen, ob du sie veröffentlichen möchtest.
 
 ## Was nicht erlaubt ist
 

@@ -3,7 +3,7 @@ import { ISO_TOTAL, sortByIso } from './iso.ts'
 import world from '../src/data/world.json' with { type: 'json' }
 
 export const FORMATS = {
-  /** Link cards, X, Facebook. */
+  /** X, Facebook, and the site's link card. */
   wide: { width: 1200, height: 630 },
   square: { width: 1080, height: 1080 },
   /** Instagram stories, which cover the top and bottom 250 pixels with their own controls. */
@@ -65,7 +65,7 @@ function map(visited: ReadonlySet<string>, x: number, y: number, width: number):
   return `<g transform="translate(${x} ${y}) scale(${scale})" stroke="${COAST}" stroke-width="0.5"><path fill="${SEA}" stroke="none" d="${world.sphere}"/><path fill="${LAND}" d="${blank}"/><path fill="${PRIMARY}" d="${filled}"/>${dots}</g>`
 }
 
-/** The one drawing used for downloads, phone sharing and link cards. */
+/** The one drawing used for downloads, phone sharing and the site's own link card. */
 export function shareSvg(countries: readonly string[], format: Format): string {
   const { width, height } = FORMATS[format]
   const visited = new Set(countries)

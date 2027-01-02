@@ -10,7 +10,7 @@ The Service is run by an individual. It is not an official Foursquare or Swarm s
 
 - Use your own Foursquare account.
 - Follow Foursquare's terms.
-- Shared links and images include the countries and regions you visited. Make sure you are happy to make them public before sharing.
+- Images you share include the countries and regions you visited. Make sure you are happy to make them public before sharing.
 
 ## What you must not do
 

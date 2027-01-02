@@ -54,21 +54,11 @@
     "square": "Square",
     "native": "Share image",
     "save": "Save image",
-    "copy": "Copy link",
-    "copied": "Link copied.",
-    "copyFailed": "Couldn't copy. Select this link and copy it.",
-    "failed": "Couldn't create the image. The link still works.",
+    "failed": "Couldn't create the image.",
     "text": "Countries and regions I've visited so far: {count}.",
     "button": "Share",
     "preparing": "Preparing the image",
     "story": "Story"
-  },
-  "shared": {
-    "title": "Countries and regions visited",
-    "cardTitle": "Countries and regions visited: __COUNT__",
-    "cardDescription": "A world map filled in from Swarm check-ins.",
-    "invalid": "This link doesn't contain a readable map.",
-    "cta": "Fill in your own map"
   },
   "legal": {
     "terms": "Terms of Use",

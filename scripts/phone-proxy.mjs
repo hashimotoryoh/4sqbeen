@@ -1,5 +1,5 @@
-// Lets a phone on the same Wi-Fi open the demo that `npm run demo` is serving. HTTPS is required for the share sheet and
-// clipboard, so this uses a throwaway self-signed certificate; the phone shows a warning once.
+// Lets a phone on the same Wi-Fi open the demo that `npm run demo` is serving. HTTPS is required for the share sheet,
+// so this uses a throwaway self-signed certificate; the phone shows a warning once.
 // Only the dummy-data demo may sit behind this: never point it at `npm run dev`.
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'

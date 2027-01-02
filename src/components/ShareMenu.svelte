@@ -2,7 +2,6 @@
   import { sortByIso } from '../../shared/iso.ts'
   import type { Language } from '../../shared/languages.ts'
   import type { Format } from '../../shared/share-image.ts'
-  import { encodeShare } from '../../shared/share-code.ts'
   import type { Messages } from '../i18n/index.ts'
   import Icon from './Icon.svelte'
   import Modal from './Modal.svelte'
@@ -19,11 +18,8 @@
   let file = $state.raw<File>()
   let preview = $state<string>()
   let failed = $state(false)
-  let notice = $state<'copied' | 'copyFailed'>()
 
   const total = $derived(sortByIso(countries).total)
-  const code = $derived(encodeShare(countries))
-  const link = $derived(code ? `${location.origin}/s/${code}?l=${lang}` : null)
   const text = $derived(t.text.replace('{count}', new Intl.NumberFormat(lang).format(total)))
   const canShare = $derived(
     file !== undefined && (navigator.canShare?.({ files: [file] }) ?? false),
@@ -60,32 +56,17 @@
 
   async function share() {
     if (!file) return
-    // Only the image and a sentence: the personal link is left out unless chosen below.
     await navigator.share({ files: [file], text }).catch(() => {})
-  }
-  async function copyLink() {
-    if (!link) return
-    notice = await navigator.clipboard.writeText(link).then(
-      () => 'copied' as const,
-      () => 'copyFailed' as const,
-    )
   }
   const ACTION = 'btn btn-ghost h-auto flex-col gap-2 px-1 py-2 text-xs font-normal'
 </script>
 
-{#snippet action(icon: 'share' | 'save' | 'link' | 'check', name: string)}
+{#snippet action(icon: 'share' | 'save', name: string)}
   <span class="bg-base-200 rounded-full p-4"><Icon name={icon} class="size-6" /></span>
   {name}
 {/snippet}
 
-<button
-  class="btn btn-primary"
-  type="button"
-  onclick={() => {
-    notice = undefined
-    open = true
-  }}
->
+<button class="btn btn-primary" type="button" onclick={() => (open = true)}>
   <Icon name="share" />
   {t.button}
 </button>
@@ -112,19 +93,12 @@
     {/each}
   </div>
 
-  <div class="mt-4 grid grid-cols-3 gap-2">
+  <div class="mt-4 grid grid-cols-2 gap-2">
     <button class={ACTION} type="button" disabled={!canShare} onclick={share}>
       {@render action('share', t.native)}
     </button>
     <a class={[ACTION, !preview && 'btn-disabled']} href={preview} download={file?.name}>
       {@render action('save', t.save)}
     </a>
-    <button class={ACTION} type="button" disabled={!link} onclick={copyLink}>
-      {@render action(notice === 'copied' ? 'check' : 'link', t.copy)}
-    </button>
   </div>
-  <p class="sr-only" role="status">{notice ? t[notice] : ''}</p>
-  {#if notice === 'copyFailed'}<p class="mt-2 text-sm">
-      {t.copyFailed} <span class="break-all select-all">{link}</span>
-    </p>{/if}
 </Modal>

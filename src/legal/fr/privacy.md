@@ -2,13 +2,14 @@
 
 ## Informations traitées
 
-| Information                                  | Utilisation                                              | Durée de présence                                                                                      |
-| -------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Jeton d’accès Foursquare                     | Lire votre historique de check-ins                       | Uniquement dans la mémoire du serveur pendant la lecture                                               |
-| Historique de check-ins, avec lieux et dates | Extraire les codes de pays et les nombres                | Comme ci-dessus ; supprimé juste après l’extraction                                                    |
-| Codes de pays                                | Afficher la carte                                        | Dans un cookie de votre navigateur. Il parvient au serveur à chaque requête, mais n’y est pas conservé |
-| Nombres                                      | Afficher la progression                                  | Dans votre navigateur jusqu’à la fermeture ou au rechargement de la page                               |
-| Adresse IP                                   | Limiter un trop grand nombre de requêtes en peu de temps | Uniquement pour cette vérification ; le Service ne l’enregistre pas                                    |
+| Information                                                                                                                                          | Utilisation                                              | Durée de présence                                                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Jeton d’accès Foursquare                                                                                                                             | Lire votre historique de check-ins                       | Uniquement dans la mémoire du serveur pendant la lecture                                                                                |
+| Historique de check-ins, avec lieux et dates                                                                                                         | Extraire les codes de pays et les nombres                | Comme ci-dessus ; supprimé juste après l’extraction                                                                                     |
+| Codes de pays                                                                                                                                        | Afficher la carte                                        | Dans un cookie de votre navigateur. Il parvient au serveur à chaque requête, mais n’y est pas conservé                                  |
+| Nombres                                                                                                                                              | Afficher la progression                                  | Dans votre navigateur jusqu’à la fermeture ou au rechargement de la page                                                                |
+| Adresse IP                                                                                                                                           | Limiter un trop grand nombre de requêtes en peu de temps | Pour cette vérification. Pour l’enregistrement, voir la ligne suivante                                                                  |
+| Journal d’accès : date et heure, adresse IP, localisation approximative, type de navigateur, adresse ouverte, motif des échecs et données similaires | Rechercher la cause des problèmes                        | Sur les serveurs de Cloudflare pendant 7 jours au maximum. Il ne contient ni votre nom, ni votre compte Foursquare, ni les pays visités |
 
 Le mot de passe Foursquare est saisi sur la page de Foursquare et ne parvient jamais au Service.
 
@@ -16,9 +17,6 @@ Le Service n’utilise ni publicité ni mesure d’audience et ne vend pas vos i
 
 ## Partage de la carte
 
-- Un lien partagé contient, sous forme codée, la liste des pays et régions visités. Toute personne disposant du lien peut la voir.
-- Le Service ne garde ni la liste des liens ni leur auteur. Un lien déjà partagé ne peut donc pas être désactivé.
-- Pour accélérer l’affichage, les images d’aperçu des liens peuvent être mises en cache par Cloudflare pendant 30 jours au maximum.
 - Les images que vous enregistrez ou partagez sont créées dans votre navigateur.
 - Ce que vous publiez sur X, Facebook ou ailleurs est soumis aux conditions et à la politique de confidentialité du service concerné.
 
@@ -43,7 +41,7 @@ Le Service ne conserve pas le jeton d’accès, mais Foursquare garde une trace 
 
 ## Questions et demandes
 
-Pour demander l’accès à des données personnelles, leur rectification ou leur suppression, utilisez l’adresse de contact ci-dessus. Le Service ne conservant rien qui permette de vous identifier, il est possible que nous répondions qu’aucune donnée n’existe. Vos e-mails servent uniquement à vous répondre.
+Pour demander l’accès à des données personnelles, leur rectification ou leur suppression, utilisez l’adresse de contact ci-dessus. Le journal ne contenant ni nom ni compte, il est possible que nous ne puissions pas retrouver les entrées qui vous concernent ni, par conséquent, donner suite à la demande. Vos e-mails servent uniquement à vous répondre.
 
 ## Modifications
 

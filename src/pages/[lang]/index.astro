@@ -3,15 +3,12 @@ import { LANGUAGES, type Language } from '../../../shared/languages.ts'
 import { messages } from '../../i18n/index.ts'
 import Base from '../../layouts/Base.astro'
 import MapApp from '../../components/MapApp.svelte'
-import { encodeShare } from '../../../shared/share-code.ts'
 import { FORMATS } from '../../../shared/share-image.ts'
-import sample from '../../data/sample.json'
 import { SITE_NAME, SITE_ORIGIN } from '../../site.ts'
 
 export const getStaticPaths = () => LANGUAGES.map((lang) => ({ params: { lang } }))
 const lang = Astro.params.lang as Language
 const t = messages[lang].home
-const card = `${SITE_ORIGIN}/og/${encodeShare(sample)}.png`
 ---
 
 <Base lang={lang} title={t.title} description={t.lead} path="" full>
@@ -21,7 +18,7 @@ const card = `${SITE_ORIGIN}/og/${encodeShare(sample)}.png`
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.lead} />
     <meta property="og:url" content={`${SITE_ORIGIN}/${lang}/`} />
-    <meta property="og:image" content={card} />
+    <meta property="og:image" content={`${SITE_ORIGIN}/card.png`} />
     <meta property="og:image:width" content={String(FORMATS.wide.width)} />
     <meta property="og:image:height" content={String(FORMATS.wide.height)} />
     <meta property="og:image:alt" content={t.sampleAlt} />

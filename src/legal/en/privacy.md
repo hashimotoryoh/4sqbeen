@@ -2,13 +2,14 @@
 
 ## Information we handle
 
-| Information                                  | What it is for                             | How long it remains                                                                           |
-| -------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Foursquare access token                      | Reading your check-in history              | Only in server memory while the history is being read                                         |
-| Check-in history, including places and times | Extracting country codes and counts        | As above; discarded right after extraction                                                    |
-| Country codes                                | Showing the map                            | In a cookie in your browser. It reaches the server with each request, but is not stored there |
-| Counts                                       | Showing progress                           | In your browser until you close or reload the page                                            |
-| IP address                                   | Limiting too many requests in a short time | Used only for that check; the Service does not record it                                      |
+| Information                                                                                                          | What it is for                             | How long it remains                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Foursquare access token                                                                                              | Reading your check-in history              | Only in server memory while the history is being read                                                            |
+| Check-in history, including places and times                                                                         | Extracting country codes and counts        | As above; discarded right after extraction                                                                       |
+| Country codes                                                                                                        | Showing the map                            | In a cookie in your browser. It reaches the server with each request, but is not stored there                    |
+| Counts                                                                                                               | Showing progress                           | In your browser until you close or reload the page                                                               |
+| IP address                                                                                                           | Limiting too many requests in a short time | Used for that check. For what is logged, see the next row                                                        |
+| Access log: time, IP address, approximate location, browser type, address opened, reason for any failure and similar | Investigating problems                     | On Cloudflare's servers for up to 7 days. It does not include your name, Foursquare account or countries visited |
 
 You enter your Foursquare password on Foursquare's own page, so it never reaches the Service.
 
@@ -16,9 +17,6 @@ The Service uses no advertising or analytics, and does not sell your information
 
 ## Sharing your map
 
-- A shared link contains, in coded form, the list of countries and regions you visited. Anyone with the link can see it.
-- The Service keeps no list of links or of who made them, so a link cannot be disabled after you share it.
-- To load faster, link preview images may be cached by Cloudflare for up to 30 days.
 - Images you save or share are drawn inside your browser.
 - Anything you post to X, Facebook or elsewhere is handled under that service's own terms and privacy policy.
 
@@ -43,7 +41,7 @@ The Service does not keep your access token, but Foursquare keeps a record that 
 
 ## Questions and requests
 
-To ask for access to, correction of or deletion of personal information, use the contact address above. Because the Service stores nothing that identifies you, we may answer that there is no such information. Emails you send are used only to respond to you.
+To ask for access to, correction of or deletion of personal information, use the contact address above. Because the log holds no name or account, we may be unable to tell which entries are yours and so unable to act on a request. Emails you send are used only to respond to you.
 
 ## Changes
 

@@ -54,21 +54,11 @@
     "square": "Carré",
     "native": "Partager l’image",
     "save": "Enregistrer l’image",
-    "copy": "Copier le lien",
-    "copied": "Lien copié.",
-    "copyFailed": "Copie impossible. Sélectionnez ce lien et copiez-le.",
-    "failed": "Impossible de créer l’image. Le lien fonctionne toujours.",
+    "failed": "Impossible de créer l’image.",
     "text": "Pays et régions que j’ai visités jusqu’ici : {count}.",
     "button": "Partager",
     "preparing": "Préparation de l’image",
     "story": "Vertical"
-  },
-  "shared": {
-    "title": "Pays et régions visités",
-    "cardTitle": "Pays et régions visités : __COUNT__",
-    "cardDescription": "Une carte du monde coloriée à partir de check-ins Swarm.",
-    "invalid": "Ce lien ne contient pas de carte lisible.",
-    "cta": "Colorier votre propre carte"
   },
   "legal": {
     "terms": "Conditions d’utilisation",

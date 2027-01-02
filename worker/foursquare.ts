@@ -30,6 +30,9 @@ export class FsqError extends Error {
     readonly kind: FsqErrorKind,
     readonly stage: 'token' | 'checkins',
     readonly status: number,
+    /** Already redacted, for the log only. */
+    readonly reason = '',
+    readonly detail = '',
   ) {
     super(`${stage}: ${kind} (${status})`)
   }
@@ -43,9 +46,30 @@ function classify(status: number): FsqErrorKind {
   return 'upstream'
 }
 
+/** Makes text written by others safe to log: known secrets go first, then anything like one. */
+export function redact(text: unknown, secrets: readonly string[] = []): string {
+  if (typeof text !== 'string') return ''
+  return secrets
+    .filter(Boolean)
+    .reduce((t, secret) => t.replaceAll(secret, '[secret]'), text)
+    .replace(/https?:\/\/\S+/gi, '[url]')
+    .replace(/\S+@\S+/g, '[email]')
+    .replace(/[\w.~+/=%-]{24,}/g, '[long]')
+    .slice(0, 300)
+}
+
+/** Foursquare's own words for what went wrong, with the values we sent taken out. */
+function explain(body: unknown, secrets: readonly string[]): [reason: string, detail: string] {
+  const { error, error_description, meta } = (body ?? {}) as Record<string, unknown>
+  const { errorType, errorDetail } = (meta ?? {}) as Record<string, unknown>
+  return [redact(error ?? errorType, secrets), redact(error_description ?? errorDetail, secrets)]
+}
+
 async function request(
   stage: 'token' | 'checkins',
   url: URL,
+  /** Values that must never reach the log. */
+  secrets: readonly string[],
   init: RequestInit = {},
   abort?: AbortSignal,
 ): Promise<Response> {
@@ -57,13 +81,13 @@ async function request(
       redirect: 'manual',
       signal: abort ? AbortSignal.any([abort, timeout]) : timeout,
     })
-  } catch {
-    // The original error may contain the URL, which holds secrets.
-    throw new FsqError('upstream', stage, 0)
+  } catch (e) {
+    // Only the name: the message may contain the URL, which holds secrets.
+    throw new FsqError('upstream', stage, 0, e instanceof Error ? redact(e.name) : '')
   }
   if (!res.ok) {
-    await res.body?.cancel()
-    throw new FsqError(classify(res.status), stage, res.status)
+    const body = await res.json().catch(() => null)
+    throw new FsqError(classify(res.status), stage, res.status, ...explain(body, secrets))
   }
   return res
 }
@@ -92,10 +116,11 @@ export async function exchangeCode(
     redirect_uri: cfg.redirectUri,
     code,
   }).toString()
-  const res = await request('token', url, {}, abort)
+  const secrets = [cfg.clientSecret, code]
+  const res = await request('token', url, secrets, {}, abort)
   const body = (await res.json().catch(() => null)) as Record<string, unknown> | null
   if (typeof body?.access_token !== 'string' || !body.access_token) {
-    throw new FsqError('bad_response', 'token', res.status)
+    throw new FsqError('bad_response', 'token', res.status, ...explain(body, secrets))
   }
   return body.access_token
 }
@@ -114,6 +139,7 @@ export async function fetchPage(
   const res = await request(
     'checkins',
     url,
+    [token],
     { headers: { Authorization: `Bearer ${token}` } },
     abort,
   )
