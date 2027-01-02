@@ -153,13 +153,24 @@ const t = messages[lang]
   // The page is prebuilt; keep the year current between deploys.
   const year = document.querySelector('#year')
   if (year) year.textContent = String(new Date().getFullYear())
+  let keeping: AbortController | undefined
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
-    a.addEventListener('click', () => {
+    a.addEventListener('click', (e) => {
       // `/` follows the cookie set below: name this page's language, so Back returns to it.
       if (location.pathname === '/') history.replaceState(null, '', `/${lang}/`)
       document.cookie = `lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
+
       // Safari drops cookies written by a page after 7 days, so the server sends the same one back.
-      fetch('/api/lang', { method: 'POST', keepalive: true }).catch(() => {})
+      // Wait for it, but not for long: an answer that came later could undo a newer choice.
+      keeping?.abort()
+      const current = (keeping = new AbortController())
+      const signal = AbortSignal.any([current.signal, AbortSignal.timeout(1000)])
+      const kept = fetch('/api/lang', { method: 'POST', signal }).catch(() => {})
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      kept.then(() => {
+        if (keeping === current) location.assign(a.href)
+      })
     })
   }
 </script>
