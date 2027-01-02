@@ -10,7 +10,7 @@ O Serviço é mantido por uma pessoa física. Não é um serviço oficial do Fou
 
 - Use sua própria conta do Foursquare.
 - Siga os termos do Foursquare.
-- Os links e imagens compartilhados incluem os países e regiões que você visitou. Antes de compartilhar, confirme se quer torná-los públicos.
+- As imagens compartilhadas incluem os países e regiões que você visitou. Antes de compartilhar, confirme se quer torná-los públicos.
 
 ## O que não é permitido
 

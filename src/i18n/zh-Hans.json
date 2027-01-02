@@ -54,21 +54,11 @@
     "square": "正方形",
     "native": "分享图片",
     "save": "保存图片",
-    "copy": "复制链接",
-    "copied": "已复制链接。",
-    "copyFailed": "无法复制。请选中此链接后复制。",
-    "failed": "无法生成图片。链接仍可使用。",
+    "failed": "无法生成图片。",
     "text": "到目前为止，我去过 {count} 个国家和地区。",
     "button": "分享",
     "preparing": "正在准备图片",
     "story": "竖版"
-  },
-  "shared": {
-    "title": "去过的国家和地区",
-    "cardTitle": "去过 __COUNT__ 个国家和地区",
-    "cardDescription": "根据 Swarm 签到上色的世界地图。",
-    "invalid": "无法读取此链接中的地图。",
-    "cta": "为自己的地图上色"
   },
   "legal": {
     "terms": "使用条款",

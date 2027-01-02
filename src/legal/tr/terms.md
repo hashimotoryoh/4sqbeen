@@ -10,7 +10,7 @@ Hizmet bir birey tarafından işletilir. Resmî bir Foursquare veya Swarm hizmet
 
 - Kendi Foursquare hesabını kullan.
 - Foursquare’in koşullarına uy.
-- Paylaşılan bağlantı ve görseller, gittiğin ülke ve bölgeleri içerir. Paylaşmadan önce bunları herkese açmak istediğinden emin ol.
+- Paylaşılan görseller, gittiğin ülke ve bölgeleri içerir. Paylaşmadan önce bunları herkese açmak istediğinden emin ol.
 
 ## Yasak olanlar
 

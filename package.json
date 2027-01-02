@@ -27,6 +27,7 @@
     "@cloudflare/workers-types": "^5.20261223.1",
     "@eslint/js": "^10.0.1",
     "@fontsource/inter": "^5.3.2",
+    "@resvg/resvg-wasm": "^2.6.2",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@types/d3-selection": "^3.0.14",
@@ -60,7 +61,6 @@
     "wrangler": "^4.177.0"
   },
   "dependencies": {
-    "@resvg/resvg-wasm": "^2.6.2",
     "hono": "^5.0.5"
   },
   "overrides": {

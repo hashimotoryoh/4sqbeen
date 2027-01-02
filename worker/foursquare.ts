@@ -1,5 +1,3 @@
-import { redact } from './log.ts'
-
 /** Foursquare v2 client. Errors never carry URLs, tokens or response bodies. */
 
 export const PAGE_LIMIT = 250
@@ -46,6 +44,18 @@ function classify(status: number): FsqErrorKind {
   // Documented behaviour: exceeding the rate limit returns 403, not 429.
   if (status === 403 || status === 429) return 'rate_limited_or_forbidden'
   return 'upstream'
+}
+
+/** Makes text written by others safe to log: known secrets go first, then anything like one. */
+export function redact(text: unknown, secrets: readonly string[] = []): string {
+  if (typeof text !== 'string') return ''
+  return secrets
+    .filter(Boolean)
+    .reduce((t, secret) => t.replaceAll(secret, '[secret]'), text)
+    .replace(/https?:\/\/\S+/gi, '[url]')
+    .replace(/\S+@\S+/g, '[email]')
+    .replace(/[\w.~+/=%-]{24,}/g, '[long]')
+    .slice(0, 300)
 }
 
 /** Foursquare's own words for what went wrong, with the values we sent taken out. */

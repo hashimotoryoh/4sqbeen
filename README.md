@@ -29,32 +29,30 @@ Cookieはポートを区別しないので、`npm run dev` の地図も一緒に
     npm run demo:phone  # 別のターミナルで実行し、表示された https://(MacのIPアドレス):8790 を開く
 
 同じWi-Fiにつないだスマホから開ける。証明書はその場で作る自己署名のものなので、最初に警告が出る。
-共有シートとクリップボードがHTTPSでしか動かないため、HTTPSにしている。同じWi-Fiの他の人も開けるが、見えるのはダミーデータだけ。
+共有シートがHTTPSでしか動かないため、HTTPSにしている。同じWi-Fiの他の人も開けるが、見えるのはダミーデータだけ。
 
 **`wrangler dev` を直接実行しない。** Wranglerのローカルトレースが `client_secret` と認可コードを含むURLを
 `.wrangler/` に保存する。npmスクリプトはこれを無効にしている。
 
 ## 構成
 
-| 場所                             | 役割                                                                                                               |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `worker/index.ts`                | 言語の振り分け、連携の開始、コールバック、取得API                                                                  |
-| `worker/foursquare.ts`           | Foursquareとの通信。`offset` の6並列で読み、不足時は `beforeTimestamp` に切り替える                                |
-| `worker/stream.ts`               | 見つかった国コードを1行ずつ返す                                                                                    |
-| `scripts/build-map.mjs`          | 地図データをビルド時に投影・簡略化する。画面用(ミラー図法、左右がつながる)とシェア画像用の2種類                    |
-| `src/components/WorldMap.svelte` | ループ・拡大縮小・国名表示ができる地図                                                                             |
-| `shared/iso.ts`                  | ISO 3166-1の国194と地域55。コソボ(XK)は塗るが数えない                                                              |
-| `src/styles/global.css`          | daisyUIの設定と、Swarmのオレンジに合わせたテーマ。画面は公式コンポーネントとTailwindで組み、独自CSSは書かない      |
-| `src/components/MapApp.svelte`   | トップページ(地図)の状態管理                                                                                       |
-| `shared/saved-map.ts`            | 訪れた国と全件取得の成否をCookie `map` に保存する形式。再取得を許すかは `canFetch` だけで決める                    |
-| `shared/share-code.ts`           | 訪れた国を44文字の共有コードに変換する。**`SHARE_ORDER` は末尾への追加のみ**(順序を変えると公開済みリンクが壊れる) |
-| `shared/share-image.ts`          | シェア画像の描画。ブラウザでの保存・共有とリンクカードで共用する                                                   |
-| `worker/log.ts`                  | 連携と読み取りの記録。ログはここからだけ書く                                                                       |
-| `worker/og.ts`                   | リンクカード画像(PNG)の生成                                                                                        |
-| `src/i18n/`                      | 画面の文言(10言語)。言語を足すときは `shared/languages.ts`、`src/legal/` にも追加する                              |
-| `src/legal/`                     | 利用規約とプライバシーポリシー。日本語が正本。内容を変えたら `src/site.ts` の `LEGAL_UPDATED` も変える             |
-| `src/pages/*.ts`                 | `robots.txt`、`humans.txt`、`security.txt`、`llms.txt`、`sitemap.xml`、`site.webmanifest`                          |
-| `scripts/build-icons.mjs`        | アイコンの生成                                                                                                     |
+| 場所                             | 役割                                                                                                                              |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `worker/index.ts`                | 言語の振り分け、連携の開始、コールバック、取得API                                                                                 |
+| `worker/foursquare.ts`           | Foursquareとの通信。`offset` の6並列で読み、不足時は `beforeTimestamp` に切り替える                                               |
+| `worker/stream.ts`               | 見つかった国コードを1行ずつ返す                                                                                                   |
+| `scripts/build-map.mjs`          | 地図データをビルド時に投影・簡略化する。画面用(ミラー図法、左右がつながる)とシェア画像用の2種類                                   |
+| `src/components/WorldMap.svelte` | ループ・拡大縮小・国名表示ができる地図                                                                                            |
+| `shared/iso.ts`                  | ISO 3166-1の国194と地域55。コソボ(XK)は塗るが数えない                                                                             |
+| `src/styles/global.css`          | daisyUIの設定と、Swarmのオレンジに合わせたテーマ。画面は公式コンポーネントとTailwindで組み、独自CSSは書かない                     |
+| `src/components/MapApp.svelte`   | トップページ(地図)の状態管理                                                                                                      |
+| `shared/saved-map.ts`            | 訪れた国と全件取得の成否をCookie `map` に保存する形式。再取得を許すかは `canFetch` だけで決める                                   |
+| `shared/share-code.ts`           | 訪れた国をCookie用の44文字に変換する。URLには入れない。**`SHARE_ORDER` は末尾への追加のみ**(順序を変えると保存済みの地図が壊れる) |
+| `shared/share-image.ts`          | シェア画像の描画。ブラウザでの保存・共有と、サイトのリンクカードで共用する                                                        |
+| `src/i18n/`                      | 画面の文言(10言語)。言語を足すときは `shared/languages.ts`、`src/legal/` にも追加する                                             |
+| `src/legal/`                     | 利用規約とプライバシーポリシー。日本語が正本。内容を変えたら `src/site.ts` の `LEGAL_UPDATED` も変える                            |
+| `src/pages/*.ts`                 | `robots.txt`、`humans.txt`、`security.txt`、`llms.txt`、`sitemap.xml`、`site.webmanifest`                                         |
+| `scripts/build-icons.mjs`        | アイコンと、サイトのリンクカード画像の生成                                                                                        |
 
 `security.txt` の期限はビルドから360日。**年に1回以上デプロイし直す。**
 
@@ -96,22 +94,17 @@ GitHubでリリースを公開すると、検査の成功後に自動で本番�
 
 ## ログ
 
-連携の開始から読み取りの終わりまでを、`worker/log.ts` だけが記録する。Cloudflareに最長7日残る。
-ダッシュボードの Workers → `4sqbeen` → Observability で見る。同じ連携の記録は `attempt` が同じになる。
+Cloudflareのダッシュボードで Workers → `4sqbeen` → Observability を開く。最長7日残る。
 
-| `event`                             | 意味                                                                    |
-| ----------------------------------- | ----------------------------------------------------------------------- |
-| `connect_started`                   | Foursquareの許可画面へ送った                                            |
-| `connect_returned`                  | 許可画面から戻った。`outcome` が `no_code` なら許可されていない         |
-| `connect_rejected`                  | Foursquareに接続する前に断った。理由は `reason`                         |
-| `read_done` / `read_cancelled`      | 読み終えた / 途中でページを離れた                                       |
-| `read_failed`                       | 失敗した。`stage`、`status`、Foursquareの説明(`reason`、`detail`)を見る |
-| `not_configured` / `internal_error` | シークレットの未設定 / 想定外のエラー                                   |
+- **リクエストの記録**はCloudflareが自動で残す(日時、IPアドレス、国、ブラウザ、パス、ステータス)。静的なページは対象外
+- **読み取りの失敗**は `worker/stream.ts` が1行残す。`/api/checkins` は200を返してから結果を送るので、リクエストの記録では成功に見える。`stage`、`status`、Foursquareの説明(`reason`、`detail`)を見る
 
-- 国(接続元)とブラウザの種類も残す。環境による失敗を見分けるため
-- 認可コード、`state`、トークン、IPアドレス、訪れた国は残さない。IPアドレスは、失敗の調査では国とブラウザ以上の手がかりにならない
-- **`wrangler.jsonc` の `invocation_logs` と `traces` を有効にしない。** IPアドレスと、訪れた国を含む共有リンクのURLが並んで残る
-- 記録する項目を変えたら、プライバシーポリシーも直す
+守ること:
+
+- **`redact_query_string` を外さない。** `/callback` のURLに認可コードが入る
+- **`traces` を有効にしない。** Foursquareへの通信のURLに `client_secret` が入る
+- 訪れた国をURLに入れない。IPアドレスと並んで残る
+- 記録する内容を変えたら、プライバシーポリシーも直す
 
 ## Foursquare APIの挙動
 

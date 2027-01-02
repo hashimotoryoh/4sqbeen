@@ -9,22 +9,21 @@
   "routes": [{ "pattern": "4sqbeen.hashimotoryoh.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
     // Everything else is served as a free static asset.
-    "run_worker_first": ["/", "/api/*", "/callback", "/s/*", "/og/*"],
+    // Old shared links (/s/, /og/) list countries in the URL: keep them away from the Worker, which logs.
+    "run_worker_first": ["/", "/api/*", "/callback", "!/s/*", "!/og/*"],
   },
   // Requests per visitor per minute, counted separately in each Cloudflare location.
   "ratelimits": [
     { "name": "API_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
-    { "name": "IMAGE_LIMIT", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } },
   ],
-  // Only the lines the Worker writes itself (worker/log.ts). Request logs and traces stay off:
-  // they would keep IP addresses next to shared links, which list the countries visited.
+  // Callback URLs carry the authorization code: never log query strings. Traces stay off because
+  // they also record the calls to Foursquare, whose URLs hold the client secret.
   "observability": {
     "redact_query_string": true,
-    "logs": { "enabled": true, "invocation_logs": false },
+    "logs": { "enabled": true, "invocation_logs": true },
     "traces": { "enabled": false },
   },
 }

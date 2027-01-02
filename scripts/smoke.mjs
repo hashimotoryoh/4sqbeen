@@ -1,11 +1,8 @@
 // 公開したサイトが動いているかを確かめる。Foursquareには接続しない。
 //   npm run smoke -- http://localhost:8789
-import sample from '../src/data/sample.json' with { type: 'json' }
-import { encodeShare } from '../shared/share-code.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 
 const origin = (process.argv[2] ?? SITE_ORIGIN).replace(/\/$/, '')
-const share = encodeShare(sample)
 // 初回デプロイの直後は、証明書とDNSの準備に数分かかることがある
 const CONNECT_FOR = 5 * 60_000
 // つながったあとも、新しい版が行き渡るまで一部のページだけ失敗することがある
@@ -49,8 +46,7 @@ const checks = {
     expect(callback === `${origin}/callback`, `redirect_uri が ${callback}`)
     expect(target.searchParams.get('client_id'), 'client_id がない')
   },
-  共有ページ: () => page(`/s/${share}`, 'text/html', `${origin}/og/${share}.png`),
-  リンクカード画像: () => page(`/og/${share}.png`, 'image/png'),
+  リンクカード画像: () => page('/card.png', 'image/png'),
   存在しないページ: async () => {
     const { status } = await get('/no-such-page/')
     expect(status === 404, `status ${status}`)

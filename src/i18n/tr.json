@@ -54,21 +54,11 @@
     "square": "Kare",
     "native": "Görseli paylaş",
     "save": "Görseli kaydet",
-    "copy": "Bağlantıyı kopyala",
-    "copied": "Bağlantı kopyalandı.",
-    "copyFailed": "Kopyalanamadı. Bu bağlantıyı seçip kopyala.",
-    "failed": "Görsel oluşturulamadı. Bağlantı yine de çalışıyor.",
+    "failed": "Görsel oluşturulamadı.",
     "text": "Şimdiye kadar gittiğim ülke ve bölge sayısı: {count}.",
     "button": "Paylaş",
     "preparing": "Görsel hazırlanıyor",
     "story": "Dikey"
-  },
-  "shared": {
-    "title": "Gidilen ülke ve bölgeler",
-    "cardTitle": "Gidilen ülke ve bölge sayısı: __COUNT__",
-    "cardDescription": "Swarm check-in’leriyle boyanmış bir dünya haritası.",
-    "invalid": "Bu bağlantıda okunabilir bir harita yok.",
-    "cta": "Kendi haritanı boya"
   },
   "legal": {
     "terms": "Kullanım Koşulları",

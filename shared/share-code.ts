@@ -1,8 +1,8 @@
 /**
  * A share code is "1" + the visited countries as one bit each, base64url encoded.
- * It is the whole record: nothing is stored on a server.
+ * It is how the map is kept in the visitor's cookie, and must never go into a URL: those are logged.
  *
- * Published links depend on this order. Append new codes at the end; never sort,
+ * Saved maps depend on this order. Append new codes at the end; never sort,
  * remove or insert. Up to 256 fit before a new version prefix is needed.
  */
 export const SHARE_ORDER: readonly string[] = (
@@ -45,6 +45,6 @@ export function decodeShare(text: string): string[] | null {
   if (!PATTERN.test(text)) return null
   const raw = atob(text.slice(1).replace(/-/g, '+').replace(/_/g, '/'))
   const countries = SHARE_ORDER.filter((_, i) => raw.charCodeAt(i >> 3) & (1 << (i & 7)))
-  // One spelling per map, so links cannot be varied to defeat the image cache.
+  // One spelling per map: anything else was not written by us.
   return encodeShare(countries) === text ? countries : null
 }

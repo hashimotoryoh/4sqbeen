@@ -10,7 +10,6 @@ export const GET = () =>
 - The list of visited countries is kept in a cookie in the visitor's own browser, not on the server.
 - There are no user accounts, and no public API.
 - Counts follow ISO 3166-1: 194 countries (entries marked independent) and 55 regions. Kosovo is filled in but not counted.
-- A shared map link (/s/...) contains the list of visited places itself. Treat it as personal information: do not index or collect it.
 - This is not an official Foursquare or Swarm service.
 
 ## Pages

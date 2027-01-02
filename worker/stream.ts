@@ -1,19 +1,22 @@
 import type { StreamEvent } from '../shared/events.ts'
-import { exchangeCode, type FsqConfig, FsqError, readHistory } from './foursquare.ts'
-import { describe, type Log } from './log.ts'
+import { exchangeCode, type FsqConfig, FsqError, readHistory, redact } from './foursquare.ts'
+
+/**
+ * The only log line we write ourselves. The response has already begun as 200 by now, so
+ * Cloudflare's own request log cannot show that the reading failed, or why.
+ */
+function logFailure(e: unknown) {
+  if (e instanceof FsqError) {
+    const { stage, status, reason, detail } = e
+    console.error({ stage, status, reason, detail })
+  } else if (e instanceof Error) console.error({ reason: e.name, detail: redact(e.message) })
+}
 
 /**
  * Exchanges the code and streams newly seen country codes as they are found.
  * The token lives only inside this call; nothing but codes and counts is sent.
  */
-export function streamCountries(
-  cfg: FsqConfig,
-  code: string,
-  log: Log,
-): ReadableStream<Uint8Array> {
-  const started = Date.now()
-  const read = { fetched: 0, total: 0 }
-  const progress = () => ({ ...read, ms: Date.now() - started })
+export function streamCountries(cfg: FsqConfig, code: string): ReadableStream<Uint8Array> {
   const abort = new AbortController()
   const encoder = new TextEncoder()
   return new ReadableStream({
@@ -29,7 +32,6 @@ export function streamCountries(
           cfg,
           token,
           (fresh, fetched, total) => {
-            Object.assign(read, { fetched, total })
             const countries: string[] = []
             for (const checkin of fresh) {
               const cc = checkin.venue?.location?.cc?.toUpperCase()
@@ -44,17 +46,13 @@ export function streamCountries(
           abort.signal,
         )
         send({ type: 'done', ...result, withoutCountry })
-        log({ event: 'read_done', ...progress() })
       }
       // Not awaited: start() must return for the response to begin.
       run()
         .catch((e) => {
           // The visitor left; the failure is only our own cancellation.
-          if (abort.signal.aborted) return log({ event: 'read_cancelled', ...progress() })
-          if (e instanceof FsqError) {
-            const { stage, kind, status, reason, detail } = e
-            log({ event: 'read_failed', stage, kind, status, reason, detail, ...progress() })
-          } else log({ event: 'read_failed', ...describe(e), ...progress() })
+          if (abort.signal.aborted) return
+          logFailure(e)
           send({ type: 'error', kind: e instanceof FsqError ? e.kind : 'upstream' })
         })
         .finally(() => {

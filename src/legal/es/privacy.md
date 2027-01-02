@@ -2,14 +2,14 @@
 
 ## Información que tratamos
 
-| Información                                                                                                          | Para qué se usa                                 | Cuánto permanece                                                                                                                                   |
-| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Token de acceso de Foursquare                                                                                        | Leer tu historial de check-ins                  | Solo en la memoria del servidor mientras se lee                                                                                                    |
-| Historial de check-ins, con lugares y fechas                                                                         | Extraer códigos de país y cantidades            | Igual que arriba; se descarta justo después                                                                                                        |
-| Códigos de país                                                                                                      | Mostrar el mapa                                 | En una cookie de tu navegador. Llega al servidor con cada solicitud, pero no se guarda allí                                                        |
-| Cantidades                                                                                                           | Mostrar el progreso                             | En tu navegador hasta que cierres o recargues la página                                                                                            |
-| Dirección IP                                                                                                         | Limitar un exceso de solicitudes en poco tiempo | Solo para esa comprobación; el Servicio no la registra                                                                                             |
-| Registro de conexión: fecha y hora, país desde el que te conectas, tipo de navegador, resultado y motivo, cantidades | Investigar fallos                               | En los servidores de Cloudflare durante 7 días como máximo. No incluye tu nombre, tu cuenta de Foursquare, los países visitados ni la dirección IP |
+| Información                                                                                                                                        | Para qué se usa                                 | Cuánto permanece                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Token de acceso de Foursquare                                                                                                                      | Leer tu historial de check-ins                  | Solo en la memoria del servidor mientras se lee                                                                                   |
+| Historial de check-ins, con lugares y fechas                                                                                                       | Extraer códigos de país y cantidades            | Igual que arriba; se descarta justo después                                                                                       |
+| Códigos de país                                                                                                                                    | Mostrar el mapa                                 | En una cookie de tu navegador. Llega al servidor con cada solicitud, pero no se guarda allí                                       |
+| Cantidades                                                                                                                                         | Mostrar el progreso                             | En tu navegador hasta que cierres o recargues la página                                                                           |
+| Dirección IP                                                                                                                                       | Limitar un exceso de solicitudes en poco tiempo | Para esa comprobación. Sobre el registro, consulta la fila siguiente                                                              |
+| Registro de acceso: fecha y hora, dirección IP, ubicación aproximada, tipo de navegador, dirección abierta, motivo de los fallos y datos similares | Investigar fallos                               | En los servidores de Cloudflare durante 7 días como máximo. No incluye tu nombre, tu cuenta de Foursquare ni los países visitados |
 
 La contraseña de Foursquare se introduce en la página de Foursquare, por lo que nunca llega al Servicio.
 
@@ -17,9 +17,6 @@ El Servicio no usa publicidad ni análisis de visitas y no vende tu información
 
 ## Compartir el mapa
 
-- El enlace compartido contiene, codificada, la lista de países y regiones que has visitado. Cualquiera que tenga el enlace puede verla.
-- El Servicio no guarda una lista de enlaces ni de quién los creó, por lo que no se puede desactivar un enlace ya compartido.
-- Para cargar más rápido, las imágenes de vista previa de los enlaces pueden almacenarse temporalmente en Cloudflare hasta 30 días.
 - Las imágenes que guardas o compartes se crean dentro de tu navegador.
 - Lo que publiques en X, Facebook u otros servicios se rige por los términos y la política de privacidad de cada uno.
 

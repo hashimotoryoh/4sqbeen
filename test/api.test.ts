@@ -1,10 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMock, TOKEN } from '../scripts/mock-foursquare.mjs'
 import type { StreamEvent } from '../shared/events.ts'
 import { encodeSavedMap } from '../shared/saved-map.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 import app, { type Env } from '../worker/index.ts'
-import { redact } from '../worker/log.ts'
+import { redact } from '../worker/foursquare.ts'
 
 const ORIGIN = 'http://localhost:8787'
 type MockOptions = Parameters<typeof createMock>[0]
@@ -273,20 +274,7 @@ describe('saved map', () => {
 })
 
 describe('logs', () => {
-  const entries = () => logs.map((l) => (l as Record<string, unknown>[])[0]!)
-
-  it('follows one connection from start to end under one number', async () => {
-    const { text } = await run({ count: 300 })
-    expect(entries().map((e) => e.event)).toEqual([
-      'connect_started',
-      'connect_returned',
-      'read_done',
-    ])
-    expect(entries()[2]).toMatchObject({ fetched: 300, total: 300 })
-    expect(entries()[0]!.attempt).toMatch(/^[0-9a-f]{12}$/)
-    expect(new Set(entries().map((e) => e.attempt)).size).toBe(1)
-    expect(text).not.toContain(entries()[0]!.attempt)
-  })
+  const written = () => logs.map((l) => (l as unknown[])[0])
 
   it('keeps the reason for a refused token request, without the values we sent', async () => {
     const { events } = await run({
@@ -296,52 +284,24 @@ describe('logs', () => {
       },
     })
     expect(events).toEqual([{ type: 'error', kind: 'upstream' }])
-    expect(entries().at(-1)).toMatchObject({
-      event: 'read_failed',
-      stage: 'token',
-      kind: 'upstream',
-      status: 400,
-      reason: 'invalid_grant',
-      detail: 'Code [secret] of [email] is bad for [secret]',
-    })
-  })
-
-  it('records how far the reading got', async () => {
-    await run({ mode: '403-late', count: 15_000 })
-    const last = entries().at(-1)!
-    expect(last).toMatchObject({ event: 'read_failed', stage: 'checkins', status: 403 })
-    expect(last.fetched).toBeGreaterThan(0)
-    expect(last.total).toBe(15_000)
-  })
-
-  it('records a refusal by the visitor', async () => {
-    await app.request(`${ORIGIN}/callback?error=access_denied&state=ja.x`, {}, {})
-    expect(entries()).toMatchObject([{ outcome: 'no_code', error: 'access_denied' }])
-  })
-
-  it('records why a connection was rejected, without its values', async () => {
-    const { env } = await setup()
-    const { cookie, state } = await connect(env)
-    logs.length = 0
-    await post(env, cookie, { code: 'mock-code', state }, 'https://evil.example')
-    await post(env, '', { code: 'mock-code', state })
-    await post(env, cookie, { code: 'mock-code', state: 'x' })
-    await post(env, cookie, { state })
-    expect(entries().map((e) => e.reason)).toEqual([
-      'wrong_origin',
-      'no_cookie',
-      'state_mismatch',
-      'bad_code',
+    expect(written()).toEqual([
+      {
+        stage: 'token',
+        status: 400,
+        reason: 'invalid_grant',
+        detail: 'Code [secret] of [email] is bad for [secret]',
+      },
     ])
-    for (const s of ['mock-code', state]) expect(JSON.stringify(logs)).not.toContain(s)
   })
 
-  it('never records the address or cookies', async () => {
-    const { env } = await setup()
-    const headers = { 'CF-Connecting-IP': '203.0.113.9', Cookie: 'x=COOKIE', 'User-Agent': 'UA' }
-    await app.request(`${ORIGIN}/api/login`, { headers }, env)
-    expect(entries()).toMatchObject([{ event: 'connect_started', userAgent: 'UA' }])
-    expect(JSON.stringify(logs)).not.toMatch(/203\.0|COOKIE/)
+  it('records a failure while reading the history', async () => {
+    await run({ mode: '402' })
+    expect(written()).toEqual([{ stage: 'checkins', status: 402, reason: '', detail: '' }])
+  })
+
+  it('writes nothing when all goes well', async () => {
+    await run({ count: 300 })
+    expect(logs).toEqual([])
   })
 
   it('removes addresses and long values from text written by others', () => {
@@ -349,6 +309,12 @@ describe('logs', () => {
       'see [url] or [long]',
     )
     expect(redact({ a: 1 })).toBe('')
+  })
+
+  it('keeps query strings out of the request log, and the calls to Foursquare out of traces', () => {
+    const config = readFileSync('wrangler.jsonc', 'utf8')
+    expect(config).toContain('"redact_query_string": true')
+    expect(config).toContain('"traces": { "enabled": false }')
   })
 })
 

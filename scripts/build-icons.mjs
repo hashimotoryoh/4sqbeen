@@ -1,7 +1,10 @@
-// Draws the site icon: a map pin with a check mark, in the light theme's primary colour.
+// Draws the site icon (a map pin with a check mark, in the light theme's primary colour) and the
+// link card, which shows a sample map.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { initWasm, Resvg } from '@resvg/resvg-wasm'
+import { shareSvg } from '../shared/share-image.ts'
+import sample from '../src/data/sample.json' with { type: 'json' }
 
 /** `radius` rounds the corners; phones round square icons themselves. */
 const icon = (radius) =>
@@ -17,3 +20,4 @@ writeFileSync('public/favicon.svg', icon(14))
 writeFileSync('public/icon-192.png', png(192, 14))
 writeFileSync('public/icon-512.png', png(512, 14))
 writeFileSync('public/apple-touch-icon.png', png(180, 0))
+writeFileSync('public/card.png', new Resvg(shareSvg(sample, 'wide')).render().asPng())

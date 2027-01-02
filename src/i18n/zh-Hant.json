@@ -54,21 +54,11 @@
     "square": "正方形",
     "native": "分享圖片",
     "save": "儲存圖片",
-    "copy": "複製連結",
-    "copied": "已複製連結。",
-    "copyFailed": "無法複製。請選取此連結後複製。",
-    "failed": "無法產生圖片。連結仍可使用。",
+    "failed": "無法產生圖片。",
     "text": "到目前為止，我去過 {count} 個國家與地區。",
     "button": "分享",
     "preparing": "正在準備圖片",
     "story": "直式"
-  },
-  "shared": {
-    "title": "去過的國家與地區",
-    "cardTitle": "去過 __COUNT__ 個國家與地區",
-    "cardDescription": "根據 Swarm 打卡上色的世界地圖。",
-    "invalid": "無法讀取此連結中的地圖。",
-    "cta": "為自己的地圖上色"
   },
   "legal": {
     "terms": "使用條款",

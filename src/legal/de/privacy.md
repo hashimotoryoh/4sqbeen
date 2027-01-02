@@ -2,14 +2,14 @@
 
 ## Welche Daten wir verarbeiten
 
-| Daten                                                                                        | Zweck                                        | Verbleib                                                                                                              |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Foursquare-Zugriffstoken                                                                     | Lesen deines Check-in-Verlaufs               | Nur im Arbeitsspeicher des Servers, während gelesen wird                                                              |
-| Check-in-Verlauf mit Orten und Zeiten                                                        | Ermitteln von Ländercodes und Anzahl         | Wie oben; wird direkt danach verworfen                                                                                |
-| Ländercodes                                                                                  | Anzeige der Karte                            | In einem Cookie in deinem Browser. Es erreicht den Server bei jeder Anfrage, wird dort aber nicht gespeichert         |
-| Anzahl                                                                                       | Anzeige des Fortschritts                     | In deinem Browser, bis du die Seite schließt oder neu lädst                                                           |
-| IP-Adresse                                                                                   | Begrenzung zu vieler Anfragen in kurzer Zeit | Nur für diese Prüfung; der Dienst zeichnet sie nicht auf                                                              |
-| Verbindungsprotokoll: Zeitpunkt, Land der Verbindung, Browsertyp, Ergebnis mit Grund, Anzahl | Untersuchung von Fehlern                     | Bis zu 7 Tage auf Servern von Cloudflare. Name, Foursquare-Konto, besuchte Länder und IP-Adresse sind nicht enthalten |
+| Daten                                                                                                                     | Zweck                                        | Verbleib                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Foursquare-Zugriffstoken                                                                                                  | Lesen deines Check-in-Verlaufs               | Nur im Arbeitsspeicher des Servers, während gelesen wird                                                      |
+| Check-in-Verlauf mit Orten und Zeiten                                                                                     | Ermitteln von Ländercodes und Anzahl         | Wie oben; wird direkt danach verworfen                                                                        |
+| Ländercodes                                                                                                               | Anzeige der Karte                            | In einem Cookie in deinem Browser. Es erreicht den Server bei jeder Anfrage, wird dort aber nicht gespeichert |
+| Anzahl                                                                                                                    | Anzeige des Fortschritts                     | In deinem Browser, bis du die Seite schließt oder neu lädst                                                   |
+| IP-Adresse                                                                                                                | Begrenzung zu vieler Anfragen in kurzer Zeit | Für diese Prüfung. Zur Protokollierung siehe nächste Zeile                                                    |
+| Zugriffsprotokoll: Zeitpunkt, IP-Adresse, ungefährer Standort, Browsertyp, aufgerufene Adresse, Fehlergrund und Ähnliches | Untersuchung von Fehlern                     | Bis zu 7 Tage auf Servern von Cloudflare. Name, Foursquare-Konto und besuchte Länder sind nicht enthalten     |
 
 Dein Foursquare-Passwort gibst du auf der Seite von Foursquare ein. Es erreicht den Dienst nie.
 
@@ -17,9 +17,6 @@ Der Dienst nutzt weder Werbung noch Besucheranalyse und verkauft deine Daten nic
 
 ## Karte teilen
 
-- Ein geteilter Link enthält in codierter Form die Liste der besuchten Länder und Regionen. Alle, die den Link haben, können sie sehen.
-- Der Dienst führt keine Liste der Links oder ihrer Ersteller. Ein geteilter Link lässt sich daher nicht nachträglich sperren.
-- Damit Vorschaubilder schneller laden, kann Cloudflare sie bis zu 30 Tage zwischenspeichern.
 - Bilder, die du speicherst oder teilst, entstehen in deinem Browser.
 - Für Inhalte, die du auf X, Facebook oder anderswo postest, gelten die Bedingungen und Datenschutzhinweise des jeweiligen Dienstes.
 
