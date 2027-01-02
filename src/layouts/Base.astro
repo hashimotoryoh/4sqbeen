@@ -154,6 +154,16 @@ const t = messages[lang]
   const year = document.querySelector('#year')
   if (year) year.textContent = String(new Date().getFullYear())
   let keeping: AbortController | undefined
+  // The last link wins, whichever it is. Captured, so it runs before the handlers of the links.
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (!(e.target instanceof Element && e.target.closest('a'))) return
+      keeping?.abort()
+      keeping = undefined
+    },
+    { capture: true },
+  )
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
     a.addEventListener('click', (e) => {
       // `/` follows the cookie set below: name this page's language, so Back returns to it.
@@ -162,7 +172,6 @@ const t = messages[lang]
 
       // Safari drops cookies written by a page after 7 days, so the server sends the same one back.
       // Wait for it, but not for long: an answer that came later could undo a newer choice.
-      keeping?.abort()
       const current = (keeping = new AbortController())
       const signal = AbortSignal.any([current.signal, AbortSignal.timeout(1000)])
       const kept = fetch('/api/lang', { method: 'POST', signal }).catch(() => {})
