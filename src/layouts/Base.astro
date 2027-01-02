@@ -129,11 +129,20 @@ const t = messages[lang]
 <script>
   import { isLanguage, negotiate } from '../../shared/languages.ts'
 
-  // `/` shows the visitor's language: leave the language out of the link only if that is this page's.
-  const chosen = /(?:^|; )lang=([^;]*)/.exec(document.cookie)?.[1]
-  const shown = isLanguage(chosen) ? chosen : negotiate(navigator.languages.join())
+  /** Whether `/` would show this page's language. */
+  function isDefaultLanguage() {
+    const chosen = /(?:^|; )lang=([^;]*)/.exec(document.cookie)?.[1]
+    // Some browsers send only the first language to the server, so both readings must agree.
+    const shown = isLanguage(chosen)
+      ? [chosen]
+      : [negotiate(navigator.language), negotiate(navigator.languages.join())]
+    return shown.every((l) => l === document.documentElement.lang)
+  }
+  // Decided on the click: the cookie may have changed since the page was opened.
   const home = document.querySelector<HTMLAnchorElement>('a[data-home]')
-  if (home && shown === document.documentElement.lang) home.href = '/'
+  home?.addEventListener('click', () => {
+    home.href = isDefaultLanguage() ? '/' : `/${document.documentElement.lang}/`
+  })
 
   // The page is prebuilt; keep the year current between deploys.
   const year = document.querySelector('#year')
