@@ -51,7 +51,7 @@ const t = messages[lang]
     </a>
     <header class="navbar bg-base-100 px-2 sm:px-4">
       <div class="navbar-start">
-        <a class="btn btn-ghost text-xl" href="/">
+        <a class="btn btn-ghost text-xl" href={`/${lang}/`} data-home>
           {SITE_NAME}
         </a>
       </div>
@@ -127,6 +127,14 @@ const t = messages[lang]
   </body>
 </html>
 <script>
+  import { isLanguage, negotiate } from '../../shared/languages.ts'
+
+  // `/` shows the visitor's language: leave the language out of the link only if that is this page's.
+  const chosen = /(?:^|; )lang=([^;]*)/.exec(document.cookie)?.[1]
+  const shown = isLanguage(chosen) ? chosen : negotiate(navigator.languages.join())
+  const home = document.querySelector<HTMLAnchorElement>('a[data-home]')
+  if (home && shown === document.documentElement.lang) home.href = '/'
+
   // The page is prebuilt; keep the year current between deploys.
   const year = document.querySelector('#year')
   if (year) year.textContent = String(new Date().getFullYear())
