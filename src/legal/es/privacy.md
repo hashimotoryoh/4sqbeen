@@ -2,13 +2,14 @@
 
 ## Información que tratamos
 
-| Información                                  | Para qué se usa                                 | Cuánto permanece                                                                            |
-| -------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Token de acceso de Foursquare                | Leer tu historial de check-ins                  | Solo en la memoria del servidor mientras se lee                                             |
-| Historial de check-ins, con lugares y fechas | Extraer códigos de país y cantidades            | Igual que arriba; se descarta justo después                                                 |
-| Códigos de país                              | Mostrar el mapa                                 | En una cookie de tu navegador. Llega al servidor con cada solicitud, pero no se guarda allí |
-| Cantidades                                   | Mostrar el progreso                             | En tu navegador hasta que cierres o recargues la página                                     |
-| Dirección IP                                 | Limitar un exceso de solicitudes en poco tiempo | Solo para esa comprobación; el Servicio no la registra                                      |
+| Información                                                                                                          | Para qué se usa                                 | Cuánto permanece                                                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Token de acceso de Foursquare                                                                                        | Leer tu historial de check-ins                  | Solo en la memoria del servidor mientras se lee                                                                                                    |
+| Historial de check-ins, con lugares y fechas                                                                         | Extraer códigos de país y cantidades            | Igual que arriba; se descarta justo después                                                                                                        |
+| Códigos de país                                                                                                      | Mostrar el mapa                                 | En una cookie de tu navegador. Llega al servidor con cada solicitud, pero no se guarda allí                                                        |
+| Cantidades                                                                                                           | Mostrar el progreso                             | En tu navegador hasta que cierres o recargues la página                                                                                            |
+| Dirección IP                                                                                                         | Limitar un exceso de solicitudes en poco tiempo | Solo para esa comprobación; el Servicio no la registra                                                                                             |
+| Registro de conexión: fecha y hora, país desde el que te conectas, tipo de navegador, resultado y motivo, cantidades | Investigar fallos                               | En los servidores de Cloudflare durante 7 días como máximo. No incluye tu nombre, tu cuenta de Foursquare, los países visitados ni la dirección IP |
 
 La contraseña de Foursquare se introduce en la página de Foursquare, por lo que nunca llega al Servicio.
 
@@ -43,7 +44,7 @@ El Servicio no conserva el token de acceso, pero Foursquare mantiene constancia 
 
 ## Consultas y solicitudes
 
-Para solicitar el acceso, la rectificación o la supresión de datos personales, usa el contacto indicado arriba. Como el Servicio no guarda nada que te identifique, es posible que respondamos que no existe tal información. Los correos que envíes solo se usan para responderte.
+Para solicitar el acceso, la rectificación o la supresión de datos personales, usa el contacto indicado arriba. Como el registro no contiene nombres ni cuentas, es posible que no podamos saber qué entradas son tuyas ni, por tanto, atender la solicitud. Los correos que envíes solo se usan para responderte.
 
 ## Cambios
 

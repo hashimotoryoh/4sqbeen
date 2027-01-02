@@ -1,12 +1,19 @@
 import type { StreamEvent } from '../shared/events.ts'
 import { exchangeCode, type FsqConfig, FsqError, readHistory } from './foursquare.ts'
-import { log } from './log.ts'
+import { describe, type Log } from './log.ts'
 
 /**
  * Exchanges the code and streams newly seen country codes as they are found.
  * The token lives only inside this call; nothing but codes and counts is sent.
  */
-export function streamCountries(cfg: FsqConfig, code: string): ReadableStream<Uint8Array> {
+export function streamCountries(
+  cfg: FsqConfig,
+  code: string,
+  log: Log,
+): ReadableStream<Uint8Array> {
+  const started = Date.now()
+  const read = { fetched: 0, total: 0 }
+  const progress = () => ({ ...read, ms: Date.now() - started })
   const abort = new AbortController()
   const encoder = new TextEncoder()
   return new ReadableStream({
@@ -22,6 +29,7 @@ export function streamCountries(cfg: FsqConfig, code: string): ReadableStream<Ui
           cfg,
           token,
           (fresh, fetched, total) => {
+            Object.assign(read, { fetched, total })
             const countries: string[] = []
             for (const checkin of fresh) {
               const cc = checkin.venue?.location?.cc?.toUpperCase()
@@ -36,20 +44,18 @@ export function streamCountries(cfg: FsqConfig, code: string): ReadableStream<Ui
           abort.signal,
         )
         send({ type: 'done', ...result, withoutCountry })
+        log({ event: 'read_done', ...progress() })
       }
       // Not awaited: start() must return for the response to begin.
       run()
         .catch((e) => {
           // The visitor left; the failure is only our own cancellation.
-          if (abort.signal.aborted) return
+          if (abort.signal.aborted) return log({ event: 'read_cancelled', ...progress() })
           if (e instanceof FsqError) {
-            const { stage, kind, status, reason } = e
-            log({ event: 'foursquare_error', stage, kind, status, reason })
-            send({ type: 'error', kind })
-          } else {
-            log({ event: 'unexpected_error' })
-            send({ type: 'error', kind: 'upstream' })
-          }
+            const { stage, kind, status, reason, detail } = e
+            log({ event: 'read_failed', stage, kind, status, reason, detail, ...progress() })
+          } else log({ event: 'read_failed', ...describe(e), ...progress() })
+          send({ type: 'error', kind: e instanceof FsqError ? e.kind : 'upstream' })
         })
         .finally(() => {
           if (!abort.signal.aborted) controller.close()

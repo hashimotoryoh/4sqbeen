@@ -21,7 +21,7 @@
     { "name": "IMAGE_LIMIT", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } },
   ],
   // Only the lines the Worker writes itself (worker/log.ts). Request logs and traces stay off:
-  // they hold IP addresses, and callback URLs that carry the authorization code.
+  // they would keep IP addresses next to shared links, which list the countries visited.
   "observability": {
     "redact_query_string": true,
     "logs": { "enabled": true, "invocation_logs": false },

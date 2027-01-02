@@ -2,13 +2,14 @@
 
 ## Information we handle
 
-| Information                                  | What it is for                             | How long it remains                                                                           |
-| -------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| Foursquare access token                      | Reading your check-in history              | Only in server memory while the history is being read                                         |
-| Check-in history, including places and times | Extracting country codes and counts        | As above; discarded right after extraction                                                    |
-| Country codes                                | Showing the map                            | In a cookie in your browser. It reaches the server with each request, but is not stored there |
-| Counts                                       | Showing progress                           | In your browser until you close or reload the page                                            |
-| IP address                                   | Limiting too many requests in a short time | Used only for that check; the Service does not record it                                      |
+| Information                                                                             | What it is for                             | How long it remains                                                                                                          |
+| --------------------------------------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Foursquare access token                                                                 | Reading your check-in history              | Only in server memory while the history is being read                                                                        |
+| Check-in history, including places and times                                            | Extracting country codes and counts        | As above; discarded right after extraction                                                                                   |
+| Country codes                                                                           | Showing the map                            | In a cookie in your browser. It reaches the server with each request, but is not stored there                                |
+| Counts                                                                                  | Showing progress                           | In your browser until you close or reload the page                                                                           |
+| IP address                                                                              | Limiting too many requests in a short time | Used only for that check; the Service does not record it                                                                     |
+| Connection log: time, country you connect from, browser type, result and reason, counts | Investigating problems                     | On Cloudflare's servers for up to 7 days. It does not include your name, Foursquare account, countries visited or IP address |
 
 You enter your Foursquare password on Foursquare's own page, so it never reaches the Service.
 
@@ -43,7 +44,7 @@ The Service does not keep your access token, but Foursquare keeps a record that 
 
 ## Questions and requests
 
-To ask for access to, correction of or deletion of personal information, use the contact address above. Because the Service stores nothing that identifies you, we may answer that there is no such information. Emails you send are used only to respond to you.
+To ask for access to, correction of or deletion of personal information, use the contact address above. Because the log holds no name or account, we may be unable to tell which entries are yours and so unable to act on a request. Emails you send are used only to respond to you.
 
 ## Changes
 

@@ -1,3 +1,5 @@
+import { redact } from './log.ts'
+
 /** Foursquare v2 client. Errors never carry URLs, tokens or response bodies. */
 
 export const PAGE_LIMIT = 250
@@ -30,8 +32,9 @@ export class FsqError extends Error {
     readonly kind: FsqErrorKind,
     readonly stage: 'token' | 'checkins',
     readonly status: number,
-    /** One of `REASONS`, or why there is none. Safe to log. */
-    readonly reason: string = 'none',
+    /** Already redacted, for the log only. */
+    readonly reason = '',
+    readonly detail = '',
   ) {
     super(`${stage}: ${kind} (${status})`)
   }
@@ -45,37 +48,18 @@ function classify(status: number): FsqErrorKind {
   return 'upstream'
 }
 
-/** The error codes we expect. Anything else is reported as `other`, never copied. */
-const REASONS = new Set([
-  // Token request (RFC 6749, plus one Foursquare uses)
-  'invalid_request',
-  'invalid_client',
-  'invalid_grant',
-  'unauthorized_client',
-  'unsupported_grant_type',
-  'redirect_uri_mismatch',
-  // API v2 `meta.errorType`
-  'invalid_auth',
-  'param_error',
-  'endpoint_error',
-  'not_authorized',
-  'rate_limit_exceeded',
-  'quota_exceeded',
-  'deprecated',
-  'server_error',
-])
-
-async function readReason(res: Response): Promise<string> {
-  const body = await res.json().catch(() => null)
-  const { error, meta } = (body ?? {}) as { error?: unknown; meta?: { errorType?: unknown } }
-  const reason = error ?? meta?.errorType
-  if (reason === undefined) return 'none'
-  return typeof reason === 'string' && REASONS.has(reason) ? reason : 'other'
+/** Foursquare's own words for what went wrong, with the values we sent taken out. */
+function explain(body: unknown, secrets: readonly string[]): [reason: string, detail: string] {
+  const { error, error_description, meta } = (body ?? {}) as Record<string, unknown>
+  const { errorType, errorDetail } = (meta ?? {}) as Record<string, unknown>
+  return [redact(error ?? errorType, secrets), redact(error_description ?? errorDetail, secrets)]
 }
 
 async function request(
   stage: 'token' | 'checkins',
   url: URL,
+  /** Values that must never reach the log. */
+  secrets: readonly string[],
   init: RequestInit = {},
   abort?: AbortSignal,
 ): Promise<Response> {
@@ -87,12 +71,13 @@ async function request(
       redirect: 'manual',
       signal: abort ? AbortSignal.any([abort, timeout]) : timeout,
     })
-  } catch {
-    // The original error may contain the URL, which holds secrets.
-    throw new FsqError('upstream', stage, 0)
+  } catch (e) {
+    // Only the name: the message may contain the URL, which holds secrets.
+    throw new FsqError('upstream', stage, 0, e instanceof Error ? redact(e.name) : '')
   }
   if (!res.ok) {
-    throw new FsqError(classify(res.status), stage, res.status, await readReason(res))
+    const body = await res.json().catch(() => null)
+    throw new FsqError(classify(res.status), stage, res.status, ...explain(body, secrets))
   }
   return res
 }
@@ -121,10 +106,11 @@ export async function exchangeCode(
     redirect_uri: cfg.redirectUri,
     code,
   }).toString()
-  const res = await request('token', url, {}, abort)
+  const secrets = [cfg.clientSecret, code]
+  const res = await request('token', url, secrets, {}, abort)
   const body = (await res.json().catch(() => null)) as Record<string, unknown> | null
   if (typeof body?.access_token !== 'string' || !body.access_token) {
-    throw new FsqError('bad_response', 'token', res.status)
+    throw new FsqError('bad_response', 'token', res.status, ...explain(body, secrets))
   }
   return body.access_token
 }
@@ -143,6 +129,7 @@ export async function fetchPage(
   const res = await request(
     'checkins',
     url,
+    [token],
     { headers: { Authorization: `Bearer ${token}` } },
     abort,
   )

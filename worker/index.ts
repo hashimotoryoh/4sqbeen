@@ -13,7 +13,7 @@ import {
 import { decodeShare } from '../shared/share-code.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 import { authorizeUrl, type FsqConfig } from './foursquare.ts'
-import { log } from './log.ts'
+import { describe, logger, redact } from './log.ts'
 import { streamCountries } from './stream.ts'
 
 export interface Env {
@@ -89,30 +89,46 @@ app.use(async (c, next) => {
   if (isSecure(c)) c.header('Strict-Transport-Security', 'max-age=31536000')
 })
 
-// Hono's default handler logs the error, which could carry request details.
-app.onError((_, c) => c.text('Internal error', 500))
+// Hono's default handler logs the error as it is, which could carry request details.
+app.onError(async (e, c) => {
+  const log = await logger(c)
+  log({ event: 'internal_error', ...describe(e) })
+  return c.text('Internal error', 500)
+})
 
 app.get('/', (c) => {
   c.header('Vary', 'Accept-Language, Cookie')
   return c.redirect(`/${pickLanguage(c)}/`)
 })
 
-app.get('/api/login', (c) => {
+app.get('/api/login', async (c) => {
   const cfg = config(c)
-  if (!cfg) return c.text('Not configured', 500)
+  if (!cfg) {
+    const log = await logger(c)
+    log({ event: 'not_configured' })
+    return c.text('Not configured', 500)
+  }
   const asked = c.req.query('lang')
   const lang = isLanguage(asked) ? asked : negotiate(c.req.header('Accept-Language'))
   if (!canFetch(savedMap(c))) return c.redirect(`/${lang}/`)
   // The language rides in the state so the callback can return to the right page.
   const state = `${lang}.${crypto.randomUUID()}`
   writeState(c, state, 600)
+  const log = await logger(c, state)
+  log({ event: 'connect_started' })
   return c.redirect(authorizeUrl(cfg, state))
 })
 
-app.get('/callback', (c) => {
+app.get('/callback', async (c) => {
   const state = c.req.query('state') ?? ''
   const lang = state.split('.')[0]
   const code = c.req.query('code')
+  const log = await logger(c, state)
+  log({
+    event: 'connect_returned',
+    outcome: code ? 'code' : 'no_code',
+    error: redact(c.req.query('error')) || undefined,
+  })
   // A fragment is never sent to a server, so the code stays out of later requests.
   const fragment = new URLSearchParams(code ? { code, state } : { error: 'denied' })
   return c.redirect(
@@ -123,16 +139,33 @@ app.get('/callback', (c) => {
 app.post('/api/checkins', async (c) => {
   const cfg = config(c)
   if (!cfg) return c.text('Not configured', 500)
+  const expected = getCookie(c, stateCookie(c))
+  const log = await logger(c, expected)
   const fail = () => c.json({ type: 'error', kind: 'state' } satisfies StreamEvent, 400)
 
-  if (c.req.header('Origin') !== appOrigin(c) || !canFetch(savedMap(c))) return fail()
-  if (await overLimit(c, c.env.API_LIMIT))
+  if (c.req.header('Origin') !== appOrigin(c)) {
+    log({ event: 'connect_rejected', reason: 'wrong_origin' })
+    return fail()
+  }
+  if (!canFetch(savedMap(c))) {
+    log({ event: 'connect_rejected', reason: 'already_read' })
+    return fail()
+  }
+  if (await overLimit(c, c.env.API_LIMIT)) {
+    log({ event: 'connect_rejected', reason: 'rate_limited' })
     return c.json({ type: 'error', kind: 'busy' } satisfies StreamEvent, 429)
-  const expected = getCookie(c, stateCookie(c))
+  }
   writeState(c, '', 0)
   const body = (await c.req.json().catch(() => null)) as { code?: unknown; state?: unknown } | null
-  if (!expected || body?.state !== expected) {
-    log({ event: 'connect_rejected', reason: expected ? 'state_mismatch' : 'no_cookie' })
+  if (!expected) {
+    // Without the cookie, only the page knows which connection this was.
+    const state = typeof body?.state === 'string' ? body.state : undefined
+    const logByPage = await logger(c, state)
+    logByPage({ event: 'connect_rejected', reason: 'no_cookie' })
+    return fail()
+  }
+  if (body?.state !== expected) {
+    log({ event: 'connect_rejected', reason: 'state_mismatch' })
     return fail()
   }
   if (typeof body.code !== 'string' || !body.code || body.code.length > 512) {
@@ -140,7 +173,7 @@ app.post('/api/checkins', async (c) => {
     return fail()
   }
 
-  return c.body(streamCountries(cfg, body.code), 200, {
+  return c.body(streamCountries(cfg, body.code, log), 200, {
     'Content-Type': 'application/x-ndjson; charset=utf-8',
     // Compression would hold lines back until a buffer fills.
     'Content-Encoding': 'identity',

@@ -2,13 +2,14 @@
 
 ## İşlenen bilgiler
 
-| Bilgi                               | Ne için kullanılır                      | Ne kadar kalır                                                             |
-| ----------------------------------- | --------------------------------------- | -------------------------------------------------------------------------- |
-| Foursquare erişim belirteci         | Check-in geçmişini okumak               | Yalnızca okuma sürerken sunucu belleğinde                                  |
-| Yer ve zaman dâhil check-in geçmişi | Ülke kodlarını ve sayıları çıkarmak     | Yukarıdaki gibi; hemen ardından silinir                                    |
-| Ülke kodları                        | Haritayı göstermek                      | Tarayıcındaki bir çerezde. Her istekte sunucuya ulaşır ama orada saklanmaz |
-| Sayılar                             | İlerlemeyi göstermek                    | Sayfayı kapatana veya yenileyene kadar tarayıcında                         |
-| IP adresi                           | Kısa sürede çok fazla isteği sınırlamak | Yalnızca bu denetim için; Hizmet kaydetmez                                 |
+| Bilgi                                                                            | Ne için kullanılır                      | Ne kadar kalır                                                                                                |
+| -------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Foursquare erişim belirteci                                                      | Check-in geçmişini okumak               | Yalnızca okuma sürerken sunucu belleğinde                                                                     |
+| Yer ve zaman dâhil check-in geçmişi                                              | Ülke kodlarını ve sayıları çıkarmak     | Yukarıdaki gibi; hemen ardından silinir                                                                       |
+| Ülke kodları                                                                     | Haritayı göstermek                      | Tarayıcındaki bir çerezde. Her istekte sunucuya ulaşır ama orada saklanmaz                                    |
+| Sayılar                                                                          | İlerlemeyi göstermek                    | Sayfayı kapatana veya yenileyene kadar tarayıcında                                                            |
+| IP adresi                                                                        | Kısa sürede çok fazla isteği sınırlamak | Yalnızca bu denetim için; Hizmet kaydetmez                                                                    |
+| Bağlantı kaydı: zaman, bağlandığın ülke, tarayıcı türü, sonuç ve nedeni, sayılar | Sorunları araştırmak                    | En fazla 7 gün Cloudflare sunucularında. Adını, Foursquare hesabını, gittiğin ülkeleri ve IP adresini içermez |
 
 Foursquare parolanı Foursquare’in kendi sayfasında girersin; parola Hizmet’e hiç ulaşmaz.
 
@@ -43,7 +44,7 @@ Hizmet erişim belirtecini saklamaz, ancak verdiğin iznin kaydı Foursquare’d
 
 ## Sorular ve talepler
 
-Kişisel verilere erişim, düzeltme veya silme talepleri için yukarıdaki iletişim adresini kullan. Hizmet seni tanımlayan bir bilgi saklamadığından, böyle bir verinin bulunmadığını bildirebiliriz. Gönderdiğin e-postalar yalnızca yanıt vermek için kullanılır.
+Kişisel verilere erişim, düzeltme veya silme talepleri için yukarıdaki iletişim adresini kullan. Kayıtta ad veya hesap bulunmadığından, hangi kayıtların sana ait olduğunu belirleyemeyebilir ve talebini yerine getiremeyebiliriz. Gönderdiğin e-postalar yalnızca yanıt vermek için kullanılır.
 
 ## Değişiklikler
 

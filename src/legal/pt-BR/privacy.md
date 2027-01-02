@@ -2,13 +2,14 @@ O 4sqBeen (“o Serviço”) encontra no seu histórico de check-ins do Swarm os
 
 ## Informações que tratamos
 
-| Informação                                  | Finalidade                                     | Por quanto tempo permanece                                                                       |
-| ------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Token de acesso do Foursquare               | Ler seu histórico de check-ins                 | Somente na memória do servidor durante a leitura                                                 |
-| Histórico de check-ins, com lugares e datas | Extrair códigos de país e quantidades          | Igual ao anterior; descartado logo após a extração                                               |
-| Códigos de país                             | Mostrar o mapa                                 | Em um cookie no seu navegador. Ele chega ao servidor a cada solicitação, mas não é armazenado lá |
-| Quantidades                                 | Mostrar o progresso                            | No seu navegador até você fechar ou recarregar a página                                          |
-| Endereço IP                                 | Limitar excesso de solicitações em pouco tempo | Somente para essa verificação; o Serviço não o registra                                          |
+| Informação                                                                                                         | Finalidade                                     | Por quanto tempo permanece                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Token de acesso do Foursquare                                                                                      | Ler seu histórico de check-ins                 | Somente na memória do servidor durante a leitura                                                                                 |
+| Histórico de check-ins, com lugares e datas                                                                        | Extrair códigos de país e quantidades          | Igual ao anterior; descartado logo após a extração                                                                               |
+| Códigos de país                                                                                                    | Mostrar o mapa                                 | Em um cookie no seu navegador. Ele chega ao servidor a cada solicitação, mas não é armazenado lá                                 |
+| Quantidades                                                                                                        | Mostrar o progresso                            | No seu navegador até você fechar ou recarregar a página                                                                          |
+| Endereço IP                                                                                                        | Limitar excesso de solicitações em pouco tempo | Somente para essa verificação; o Serviço não o registra                                                                          |
+| Registro de conexão: data e hora, país de onde você se conecta, tipo de navegador, resultado e motivo, quantidades | Investigar falhas                              | Nos servidores da Cloudflare por até 7 dias. Não inclui seu nome, sua conta do Foursquare, os países visitados nem o endereço IP |
 
 A senha do Foursquare é digitada na página do Foursquare e nunca chega ao Serviço.
 
@@ -43,7 +44,7 @@ O Serviço não guarda o token de acesso, mas o Foursquare mantém o registro da
 
 ## Dúvidas e solicitações
 
-Para pedir acesso, correção ou exclusão de dados pessoais, use o contato indicado acima. Como o Serviço não armazena nada que identifique você, podemos responder que não há tais dados. Os e-mails enviados são usados somente para responder.
+Para pedir acesso, correção ou exclusão de dados pessoais, use o contato indicado acima. Como o registro não contém nome nem conta, talvez não seja possível saber quais entradas são suas e, portanto, atender à solicitação. Os e-mails enviados são usados somente para responder.
 
 ## Alterações
 

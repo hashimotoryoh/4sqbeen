@@ -49,7 +49,7 @@ Cookieはポートを区別しないので、`npm run dev` の地図も一緒に
 | `shared/saved-map.ts`            | 訪れた国と全件取得の成否をCookie `map` に保存する形式。再取得を許すかは `canFetch` だけで決める                    |
 | `shared/share-code.ts`           | 訪れた国を44文字の共有コードに変換する。**`SHARE_ORDER` は末尾への追加のみ**(順序を変えると公開済みリンクが壊れる) |
 | `shared/share-image.ts`          | シェア画像の描画。ブラウザでの保存・共有とリンクカードで共用する                                                   |
-| `worker/log.ts`                  | 失敗の記録。ログはここからだけ書く                                                                                 |
+| `worker/log.ts`                  | 連携と読み取りの記録。ログはここからだけ書く                                                                       |
 | `worker/og.ts`                   | リンクカード画像(PNG)の生成                                                                                        |
 | `src/i18n/`                      | 画面の文言(10言語)。言語を足すときは `shared/languages.ts`、`src/legal/` にも追加する                              |
 | `src/legal/`                     | 利用規約とプライバシーポリシー。日本語が正本。内容を変えたら `src/site.ts` の `LEGAL_UPDATED` も変える             |
@@ -96,11 +96,22 @@ GitHubでリリースを公開すると、検査の成功後に自動で本番�
 
 ## ログ
 
-連携や読み取りに失敗したときだけ、段階・HTTPステータス・理由コードを1行残す(`worker/log.ts`)。
-Cloudflareのダッシュボードで、Workers → `4sqbeen` → Observability を開くと見られる。
+連携の開始から読み取りの終わりまでを、`worker/log.ts` だけが記録する。Cloudflareに最長7日残る。
+ダッシュボードの Workers → `4sqbeen` → Observability で見る。同じ連携の記録は `attempt` が同じになる。
 
-- 認可コード、トークン、履歴、IPアドレスは書かない。Foursquareの応答も、既知の理由コード以外は `other` とする
-- **`wrangler.jsonc` の `invocation_logs` と `traces` を有効にしない。** IPアドレスや、認可コードを含むURLが残りうる
+| `event`                             | 意味                                                                    |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| `connect_started`                   | Foursquareの許可画面へ送った                                            |
+| `connect_returned`                  | 許可画面から戻った。`outcome` が `no_code` なら許可されていない         |
+| `connect_rejected`                  | Foursquareに接続する前に断った。理由は `reason`                         |
+| `read_done` / `read_cancelled`      | 読み終えた / 途中でページを離れた                                       |
+| `read_failed`                       | 失敗した。`stage`、`status`、Foursquareの説明(`reason`、`detail`)を見る |
+| `not_configured` / `internal_error` | シークレットの未設定 / 想定外のエラー                                   |
+
+- 国(接続元)とブラウザの種類も残す。環境による失敗を見分けるため
+- 認可コード、`state`、トークン、IPアドレス、訪れた国は残さない。IPアドレスは、失敗の調査では国とブラウザ以上の手がかりにならない
+- **`wrangler.jsonc` の `invocation_logs` と `traces` を有効にしない。** IPアドレスと、訪れた国を含む共有リンクのURLが並んで残る
+- 記録する項目を変えたら、プライバシーポリシーも直す
 
 ## Foursquare APIの挙動
 

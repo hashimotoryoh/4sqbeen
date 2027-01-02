@@ -2,13 +2,14 @@
 
 ## Welche Daten wir verarbeiten
 
-| Daten                                 | Zweck                                        | Verbleib                                                                                                      |
-| ------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Foursquare-Zugriffstoken              | Lesen deines Check-in-Verlaufs               | Nur im Arbeitsspeicher des Servers, während gelesen wird                                                      |
-| Check-in-Verlauf mit Orten und Zeiten | Ermitteln von Ländercodes und Anzahl         | Wie oben; wird direkt danach verworfen                                                                        |
-| Ländercodes                           | Anzeige der Karte                            | In einem Cookie in deinem Browser. Es erreicht den Server bei jeder Anfrage, wird dort aber nicht gespeichert |
-| Anzahl                                | Anzeige des Fortschritts                     | In deinem Browser, bis du die Seite schließt oder neu lädst                                                   |
-| IP-Adresse                            | Begrenzung zu vieler Anfragen in kurzer Zeit | Nur für diese Prüfung; der Dienst zeichnet sie nicht auf                                                      |
+| Daten                                                                                        | Zweck                                        | Verbleib                                                                                                              |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Foursquare-Zugriffstoken                                                                     | Lesen deines Check-in-Verlaufs               | Nur im Arbeitsspeicher des Servers, während gelesen wird                                                              |
+| Check-in-Verlauf mit Orten und Zeiten                                                        | Ermitteln von Ländercodes und Anzahl         | Wie oben; wird direkt danach verworfen                                                                                |
+| Ländercodes                                                                                  | Anzeige der Karte                            | In einem Cookie in deinem Browser. Es erreicht den Server bei jeder Anfrage, wird dort aber nicht gespeichert         |
+| Anzahl                                                                                       | Anzeige des Fortschritts                     | In deinem Browser, bis du die Seite schließt oder neu lädst                                                           |
+| IP-Adresse                                                                                   | Begrenzung zu vieler Anfragen in kurzer Zeit | Nur für diese Prüfung; der Dienst zeichnet sie nicht auf                                                              |
+| Verbindungsprotokoll: Zeitpunkt, Land der Verbindung, Browsertyp, Ergebnis mit Grund, Anzahl | Untersuchung von Fehlern                     | Bis zu 7 Tage auf Servern von Cloudflare. Name, Foursquare-Konto, besuchte Länder und IP-Adresse sind nicht enthalten |
 
 Dein Foursquare-Passwort gibst du auf der Seite von Foursquare ein. Es erreicht den Dienst nie.
 
@@ -43,7 +44,7 @@ Der Dienst bewahrt das Zugriffstoken nicht auf, aber bei Foursquare bleibt verme
 
 ## Fragen und Anträge
 
-Wenn du Auskunft, Berichtigung oder Löschung personenbezogener Daten wünschst, nutze die oben genannte Kontaktadresse. Da der Dienst nichts speichert, was dich identifiziert, kann die Antwort lauten, dass keine Daten vorliegen. Deine E-Mails werden nur zur Beantwortung verwendet.
+Wenn du Auskunft, Berichtigung oder Löschung personenbezogener Daten wünschst, nutze die oben genannte Kontaktadresse. Da das Protokoll weder Namen noch Konto enthält, können wir deine Einträge möglicherweise nicht zuordnen und einem Antrag dann nicht nachkommen. Deine E-Mails werden nur zur Beantwortung verwendet.
 
 ## Änderungen
 
