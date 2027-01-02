@@ -340,6 +340,26 @@ describe('leaks', () => {
   })
 })
 
+describe('chosen language', () => {
+  const keep = (Cookie: string, Origin = ORIGIN) =>
+    app.request(`${ORIGIN}/api/lang`, { method: 'POST', headers: { Origin, Cookie } }, {})
+
+  it('sends the same cookie back for a year', async () => {
+    expect((await keep('lang=pt-BR')).headers.get('Set-Cookie')).toBe(
+      'lang=pt-BR; Max-Age=31536000; Path=/; SameSite=Lax',
+    )
+  })
+
+  it('sends nothing back for a bad cookie or a foreign origin', async () => {
+    for (const res of [
+      await keep(''),
+      await keep('lang=//evil'),
+      await keep('lang=ja', 'https://evil.example'),
+    ])
+      expect(res.headers.get('Set-Cookie')).toBeNull()
+  })
+})
+
 describe('top page', () => {
   const ASSETS = {
     fetch: async (req: Request) => {

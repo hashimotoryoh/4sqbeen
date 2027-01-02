@@ -144,7 +144,10 @@ const t = messages[lang]
   }
   // Decided on the click: the cookie may have changed since the page was opened.
   home.addEventListener('click', () => {
-    home.href = isDefaultLanguage() ? '/' : `/${lang}/`
+    if (!isDefaultLanguage()) return
+    home.href = '/'
+    // A middle click or the context menu skips this check, so they get the safe link.
+    setTimeout(() => (home.href = `/${lang}/`))
   })
 
   // The page is prebuilt; keep the year current between deploys.
@@ -155,6 +158,8 @@ const t = messages[lang]
       // `/` follows the cookie set below: name this page's language, so Back returns to it.
       if (location.pathname === '/') history.replaceState(null, '', `/${lang}/`)
       document.cookie = `lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
+      // Safari drops cookies written by a page after 7 days, so the server sends the same one back.
+      fetch('/api/lang', { method: 'POST', keepalive: true }).catch(() => {})
     })
   }
 </script>

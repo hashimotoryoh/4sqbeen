@@ -164,4 +164,13 @@ app.post('/api/map', (c) => {
   return c.body(null, 204)
 })
 
+/** The same for the chosen language, asked for once when it is chosen. */
+app.post('/api/lang', (c) => {
+  if (c.req.header('Origin') !== appOrigin(c)) return c.body(null, 400)
+  const chosen = getCookie(c, 'lang')
+  if (isLanguage(chosen))
+    setCookie(c, 'lang', chosen, { path: '/', sameSite: 'Lax', maxAge: 31536000 })
+  return c.body(null, 204)
+})
+
 export default app
