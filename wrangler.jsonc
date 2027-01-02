@@ -9,6 +9,7 @@
   "routes": [{ "pattern": "4sqbeen.hashimotoryoh.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
     // Everything else is served as a free static asset.

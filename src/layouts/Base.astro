@@ -32,11 +32,7 @@ const t = messages[lang]
         {LANGUAGES.map((l) => (
           <link rel="alternate" hreflang={l} href={`${SITE_ORIGIN}/${l}/${path}`} />
         ))}
-        <link
-          rel="alternate"
-          hreflang="x-default"
-          href={path ? `${SITE_ORIGIN}/${FALLBACK}/${path}` : `${SITE_ORIGIN}/`}
-        />
+        <link rel="alternate" hreflang="x-default" href={`${SITE_ORIGIN}/${FALLBACK}/${path}`} />
       </>
     )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -55,7 +51,7 @@ const t = messages[lang]
     </a>
     <header class="navbar bg-base-100 px-2 sm:px-4">
       <div class="navbar-start">
-        <a class="btn btn-ghost text-xl" href={`/${lang}/`}>
+        <a class="btn btn-ghost text-xl" href={`/${lang}/`} data-home={lang}>
           {SITE_NAME}
         </a>
       </div>
@@ -131,12 +127,40 @@ const t = messages[lang]
   </body>
 </html>
 <script>
+  import { isLanguage, negotiate } from '../../shared/languages.ts'
+
+  const home = document.querySelector<HTMLAnchorElement>('a[data-home]')!
+  // Not <html lang>: a browser's translation rewrites that.
+  const lang = home.dataset.home
+
+  /** Whether `/` would show this page's language. */
+  function isDefaultLanguage() {
+    const chosen = /(?:^|; )lang=([^;]*)/.exec(document.cookie)?.[1]
+    // Some browsers send only the first language to the server, so both readings must agree.
+    const shown = isLanguage(chosen)
+      ? [chosen]
+      : [negotiate(navigator.language), negotiate(navigator.languages.join())]
+    return shown.every((l) => l === lang)
+  }
+  // Decided on the click: the cookie may have changed since the page was opened.
+  home.addEventListener('click', () => {
+    if (!isDefaultLanguage()) return
+    home.href = '/'
+    // A middle click or the context menu skips this check, so they get the safe link.
+    setTimeout(() => (home.href = `/${lang}/`))
+  })
+
   // The page is prebuilt; keep the year current between deploys.
   const year = document.querySelector('#year')
   if (year) year.textContent = String(new Date().getFullYear())
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
+    const href = a.getAttribute('href')!
     a.addEventListener('click', () => {
-      document.cookie = `lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
+      // `/` follows the choice: name this page's language, so Back returns to it.
+      if (location.pathname === '/') history.replaceState(null, '', `/${lang}/`)
+      // Goes through the server, which remembers the choice: Safari drops a page's own cookies after 7 days.
+      a.href = `/api/lang?to=${href}`
+      setTimeout(() => (a.href = href))
     })
   }
 </script>

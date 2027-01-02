@@ -16,6 +16,8 @@ import { streamCountries } from './stream.ts'
 export interface Env {
   FSQ_CLIENT_ID?: string
   FSQ_CLIENT_SECRET?: string
+  /** The prebuilt pages. */
+  ASSETS?: Fetcher
   /** Per visitor, per minute. Absent in unit tests. */
   API_LIMIT?: RateLimit
   /** Local mock only. */
@@ -69,6 +71,9 @@ function pickLanguage(c: Ctx): Language {
   return negotiate(c.req.header('Accept-Language'))
 }
 
+/** The top page in this language, without the language in the URL when `/` shows the same one. */
+const homePath = (c: Ctx, lang: Language) => (lang === pickLanguage(c) ? '/' : `/${lang}/`)
+
 const app = new Hono<{ Bindings: Env }>()
 
 app.use(async (c, next) => {
@@ -86,9 +91,18 @@ app.use(async (c, next) => {
 // Hono's default handler logs the error, which could carry request details.
 app.onError((_, c) => c.text('Internal error', 500))
 
-app.get('/', (c) => {
-  c.header('Vary', 'Accept-Language, Cookie')
-  return c.redirect(`/${pickLanguage(c)}/`)
+/** The visitor's language under the bare address. /ja/ and the others stay for search engines. */
+app.get('/', async (c) => {
+  if (!c.env.ASSETS) return c.text('Not configured', 500)
+  // Passing the request on keeps If-None-Match working: each language has its own ETag.
+  const page = await c.env.ASSETS.fetch(
+    new Request(new URL(`/${pickLanguage(c)}/`, c.req.url), c.req.raw),
+  )
+  const res = new Response(page.body, page)
+  res.headers.set('Vary', 'Accept-Language, Cookie')
+  // The page carries its own detailed policy in a meta tag, which cannot hold this directive.
+  res.headers.set('Content-Security-Policy', "frame-ancestors 'none'")
+  return res
 })
 
 app.get('/api/login', (c) => {
@@ -96,7 +110,7 @@ app.get('/api/login', (c) => {
   if (!cfg) return c.text('Not configured', 500)
   const asked = c.req.query('lang')
   const lang = isLanguage(asked) ? asked : negotiate(c.req.header('Accept-Language'))
-  if (!canFetch(savedMap(c))) return c.redirect(`/${lang}/`)
+  if (!canFetch(savedMap(c))) return c.redirect(homePath(c, lang))
   // The language rides in the state so the callback can return to the right page.
   const state = `${lang}.${crypto.randomUUID()}`
   writeState(c, state, 600)
@@ -105,13 +119,12 @@ app.get('/api/login', (c) => {
 
 app.get('/callback', (c) => {
   const state = c.req.query('state') ?? ''
-  const lang = state.split('.')[0]
+  const asked = state.split('.')[0]
+  const lang = isLanguage(asked) ? asked : pickLanguage(c)
   const code = c.req.query('code')
   // A fragment is never sent to a server, so the code stays out of later requests.
   const fragment = new URLSearchParams(code ? { code, state } : { error: 'denied' })
-  return c.redirect(
-    `/${isLanguage(lang) ? lang : negotiate(c.req.header('Accept-Language'))}/#${fragment}`,
-  )
+  return c.redirect(`${homePath(c, lang)}#${fragment}`)
 })
 
 app.post('/api/checkins', async (c) => {
@@ -149,6 +162,17 @@ app.post('/api/map', (c) => {
       maxAge: MAP_MAX_AGE,
     })
   return c.body(null, 204)
+})
+
+/** Remembers the language chosen in the menu, then opens the page in it. */
+app.get('/api/lang', (c) => {
+  const to = c.req.query('to') ?? ''
+  const [, lang] = /^\/([\w-]+)\/(?:terms\/|privacy\/)?$/.exec(to) ?? []
+  if (!isLanguage(lang)) return c.redirect('/')
+  // Only our own menu may change the choice. Every browser that can open it sends this header.
+  if (c.req.header('Sec-Fetch-Site') === 'same-origin')
+    setCookie(c, 'lang', lang, { path: '/', sameSite: 'Lax', maxAge: 31536000 })
+  return c.redirect(to)
 })
 
 export default app
