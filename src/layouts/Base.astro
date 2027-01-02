@@ -153,33 +153,14 @@ const t = messages[lang]
   // The page is prebuilt; keep the year current between deploys.
   const year = document.querySelector('#year')
   if (year) year.textContent = String(new Date().getFullYear())
-  let keeping: AbortController | undefined
-  // The last link wins, whichever it is. Captured, so it runs before the handlers of the links.
-  document.addEventListener(
-    'click',
-    (e) => {
-      if (!(e.target instanceof Element && e.target.closest('a'))) return
-      keeping?.abort()
-      keeping = undefined
-    },
-    { capture: true },
-  )
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
-    a.addEventListener('click', (e) => {
-      // `/` follows the cookie set below: name this page's language, so Back returns to it.
+    a.addEventListener('click', () => {
+      // `/` follows the choice: name this page's language, so Back returns to it.
       if (location.pathname === '/') history.replaceState(null, '', `/${lang}/`)
-      document.cookie = `lang=${a.dataset.lang}; Path=/; Max-Age=31536000; SameSite=Lax`
-
-      // Safari drops cookies written by a page after 7 days, so the server sends the same one back.
-      // Wait for it, but not for long: an answer that came later could undo a newer choice.
-      const current = (keeping = new AbortController())
-      const signal = AbortSignal.any([current.signal, AbortSignal.timeout(1000)])
-      const kept = fetch('/api/lang', { method: 'POST', signal }).catch(() => {})
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-      e.preventDefault()
-      kept.then(() => {
-        if (keeping === current) location.assign(a.href)
-      })
+      // Goes through the server, which remembers the choice: Safari drops a page's own cookies after 7 days.
+      const href = a.getAttribute('href')!
+      a.href = `/api/lang?to=${href}`
+      setTimeout(() => (a.href = href))
     })
   }
 </script>

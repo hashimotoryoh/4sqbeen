@@ -164,13 +164,15 @@ app.post('/api/map', (c) => {
   return c.body(null, 204)
 })
 
-/** The same for the chosen language, asked for once when it is chosen. */
-app.post('/api/lang', (c) => {
-  if (c.req.header('Origin') !== appOrigin(c)) return c.body(null, 400)
-  const chosen = getCookie(c, 'lang')
-  if (isLanguage(chosen))
-    setCookie(c, 'lang', chosen, { path: '/', sameSite: 'Lax', maxAge: 31536000 })
-  return c.body(null, 204)
+/** Remembers the language chosen in the menu, then opens the page in it. */
+app.get('/api/lang', (c) => {
+  const to = c.req.query('to') ?? ''
+  const [, lang] = /^\/([\w-]+)\/(?:terms\/|privacy\/)?$/.exec(to) ?? []
+  if (!isLanguage(lang)) return c.redirect('/')
+  // A link on another site must not change the choice.
+  if (c.req.header('Sec-Fetch-Site') !== 'cross-site')
+    setCookie(c, 'lang', lang, { path: '/', sameSite: 'Lax', maxAge: 31536000 })
+  return c.redirect(to)
 })
 
 export default app

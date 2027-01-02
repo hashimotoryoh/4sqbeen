@@ -341,22 +341,33 @@ describe('leaks', () => {
 })
 
 describe('chosen language', () => {
-  const keep = (Cookie: string, Origin = ORIGIN) =>
-    app.request(`${ORIGIN}/api/lang`, { method: 'POST', headers: { Origin, Cookie } }, {})
+  const choose = (to: string, headers: Record<string, string> = {}) =>
+    app.request(`${ORIGIN}/api/lang?to=${to}`, { headers }, {})
 
-  it('sends the same cookie back for a year', async () => {
-    expect((await keep('lang=pt-BR')).headers.get('Set-Cookie')).toBe(
-      'lang=pt-BR; Max-Age=31536000; Path=/; SameSite=Lax',
-    )
-  })
+  it.each(['/pt-BR/', '/pt-BR/terms/', '/pt-BR/privacy/'])(
+    'is kept for a year on the way to %s',
+    async (to) => {
+      const res = await choose(to)
+      expect(res.headers.get('Location')).toBe(to)
+      expect(res.headers.get('Set-Cookie')).toBe(
+        'lang=pt-BR; Max-Age=31536000; Path=/; SameSite=Lax',
+      )
+    },
+  )
 
-  it('sends nothing back for a bad cookie or a foreign origin', async () => {
-    for (const res of [
-      await keep(''),
-      await keep('lang=//evil'),
-      await keep('lang=ja', 'https://evil.example'),
-    ])
+  it.each(['', '/xx/', '//evil.example/', 'https://evil.example/ja/', '/ja/../x', '/ja/other/'])(
+    'goes nowhere else for "%s"',
+    async (to) => {
+      const res = await choose(to)
+      expect(res.headers.get('Location')).toBe('/')
       expect(res.headers.get('Set-Cookie')).toBeNull()
+    },
+  )
+
+  it('is not changed by a link on another site', async () => {
+    const res = await choose('/ja/', { 'Sec-Fetch-Site': 'cross-site' })
+    expect(res.headers.get('Location')).toBe('/ja/')
+    expect(res.headers.get('Set-Cookie')).toBeNull()
   })
 })
 
