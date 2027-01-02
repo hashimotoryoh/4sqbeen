@@ -271,6 +271,54 @@ describe('saved map', () => {
   })
 })
 
+describe('logs', () => {
+  it.each([
+    [{ error: 'invalid_grant' }, 'invalid_grant'],
+    [{ error: 'mock-code SECRET_VENUE' }, 'other'],
+    [{ error: { code: 'mock-code' } }, 'other'],
+    [{}, 'none'],
+  ])('records why the token request was refused: %j', async (tokenError, reason) => {
+    const { events } = await run({ tokenError })
+    expect(events).toEqual([{ type: 'error', kind: 'upstream' }])
+    expect(logs).toEqual([
+      [{ event: 'foursquare_error', stage: 'token', kind: 'upstream', status: 400, reason }],
+    ])
+  })
+
+  it('records a failure while reading the history', async () => {
+    await run({ mode: '402' })
+    expect(logs).toEqual([
+      [
+        {
+          event: 'foursquare_error',
+          stage: 'checkins',
+          kind: 'payment_required',
+          status: 402,
+          reason: 'none',
+        },
+      ],
+    ])
+  })
+
+  it('records why a connection was rejected, without its values', async () => {
+    const { env } = await setup()
+    const { cookie, state } = await connect(env)
+    await post(env, '', { code: 'mock-code', state })
+    await post(env, cookie, { code: 'mock-code', state: 'x' })
+    await post(env, cookie, { state })
+    expect(logs).toEqual(
+      ['no_cookie', 'state_mismatch', 'bad_code'].map((reason) => [
+        { event: 'connect_rejected', reason },
+      ]),
+    )
+  })
+
+  it('stays silent when all goes well', async () => {
+    await run({ count: 300 })
+    expect(logs).toEqual([])
+  })
+})
+
 describe('leaks', () => {
   const secrets = [TOKEN, 'CLIENT_SECRET_MUST_NOT_LEAK', 'SECRET_VENUE', 'mock-code']
 

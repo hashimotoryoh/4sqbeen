@@ -49,6 +49,7 @@ Cookieはポートを区別しないので、`npm run dev` の地図も一緒に
 | `shared/saved-map.ts`            | 訪れた国と全件取得の成否をCookie `map` に保存する形式。再取得を許すかは `canFetch` だけで決める                    |
 | `shared/share-code.ts`           | 訪れた国を44文字の共有コードに変換する。**`SHARE_ORDER` は末尾への追加のみ**(順序を変えると公開済みリンクが壊れる) |
 | `shared/share-image.ts`          | シェア画像の描画。ブラウザでの保存・共有とリンクカードで共用する                                                   |
+| `worker/log.ts`                  | 失敗の記録。ログはここからだけ書く                                                                                 |
 | `worker/og.ts`                   | リンクカード画像(PNG)の生成                                                                                        |
 | `src/i18n/`                      | 画面の文言(10言語)。言語を足すときは `shared/languages.ts`、`src/legal/` にも追加する                              |
 | `src/legal/`                     | 利用規約とプライバシーポリシー。日本語が正本。内容を変えたら `src/site.ts` の `LEGAL_UPDATED` も変える             |
@@ -92,6 +93,14 @@ GitHubでリリースを公開すると、検査の成功後に自動で本番�
 手元で本番と同じビルドを確かめる: `npm run build && npx wrangler deploy --dry-run`
 
 公開中のサイトを確かめる: `npm run smoke`(Foursquareには接続しない)
+
+## ログ
+
+連携や読み取りに失敗したときだけ、段階・HTTPステータス・理由コードを1行残す(`worker/log.ts`)。
+Cloudflareのダッシュボードで、Workers → `4sqbeen` → Observability を開くと見られる。
+
+- 認可コード、トークン、履歴、IPアドレスは書かない。Foursquareの応答も、既知の理由コード以外は `other` とする
+- **`wrangler.jsonc` の `invocation_logs` と `traces` を有効にしない。** IPアドレスや、認可コードを含むURLが残りうる
 
 ## Foursquare APIの挙動
 

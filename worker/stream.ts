@@ -1,5 +1,6 @@
 import type { StreamEvent } from '../shared/events.ts'
 import { exchangeCode, type FsqConfig, FsqError, readHistory } from './foursquare.ts'
+import { log } from './log.ts'
 
 /**
  * Exchanges the code and streams newly seen country codes as they are found.
@@ -38,7 +39,18 @@ export function streamCountries(cfg: FsqConfig, code: string): ReadableStream<Ui
       }
       // Not awaited: start() must return for the response to begin.
       run()
-        .catch((e) => send({ type: 'error', kind: e instanceof FsqError ? e.kind : 'upstream' }))
+        .catch((e) => {
+          // The visitor left; the failure is only our own cancellation.
+          if (abort.signal.aborted) return
+          if (e instanceof FsqError) {
+            const { stage, kind, status, reason } = e
+            log({ event: 'foursquare_error', stage, kind, status, reason })
+            send({ type: 'error', kind })
+          } else {
+            log({ event: 'unexpected_error' })
+            send({ type: 'error', kind: 'upstream' })
+          }
+        })
         .finally(() => {
           if (!abort.signal.aborted) controller.close()
         })

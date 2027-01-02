@@ -13,6 +13,7 @@ import {
 import { decodeShare } from '../shared/share-code.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 import { authorizeUrl, type FsqConfig } from './foursquare.ts'
+import { log } from './log.ts'
 import { streamCountries } from './stream.ts'
 
 export interface Env {
@@ -130,8 +131,14 @@ app.post('/api/checkins', async (c) => {
   const expected = getCookie(c, stateCookie(c))
   writeState(c, '', 0)
   const body = (await c.req.json().catch(() => null)) as { code?: unknown; state?: unknown } | null
-  if (!expected || body?.state !== expected) return fail()
-  if (typeof body.code !== 'string' || !body.code || body.code.length > 512) return fail()
+  if (!expected || body?.state !== expected) {
+    log({ event: 'connect_rejected', reason: expected ? 'state_mismatch' : 'no_cookie' })
+    return fail()
+  }
+  if (typeof body.code !== 'string' || !body.code || body.code.length > 512) {
+    log({ event: 'connect_rejected', reason: 'bad_code' })
+    return fail()
+  }
 
   return c.body(streamCountries(cfg, body.code), 200, {
     'Content-Type': 'application/x-ndjson; charset=utf-8',

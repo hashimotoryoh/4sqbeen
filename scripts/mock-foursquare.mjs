@@ -191,6 +191,7 @@ export function createMock(options = {}) {
     }
     if (url.pathname === '/oauth2/access_token') {
       failedOnce.clear()
+      if (options.tokenError) return json(400, options.tokenError)
       return json(200, { access_token: `${TOKEN}.${q.get('code')}` })
     }
     if (url.pathname !== '/v2/users/self/checkins') return json(404, {})

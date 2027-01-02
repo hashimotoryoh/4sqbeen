@@ -20,6 +20,11 @@
     { "name": "API_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
     { "name": "IMAGE_LIMIT", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } },
   ],
-  // Callback URLs carry the authorization code, so no request logs or traces.
-  "observability": { "enabled": false },
+  // Only the lines the Worker writes itself (worker/log.ts). Request logs and traces stay off:
+  // they hold IP addresses, and callback URLs that carry the authorization code.
+  "observability": {
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false },
+  },
 }

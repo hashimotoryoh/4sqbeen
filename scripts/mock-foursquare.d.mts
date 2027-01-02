@@ -4,6 +4,7 @@ export function createMock(options?: {
   count?: number
   latency?: number
   countries?: readonly string[]
+  tokenError?: object
 }): {
   server: {
     listen(port: number, host: string, cb: () => void): void

@@ -30,6 +30,8 @@ export class FsqError extends Error {
     readonly kind: FsqErrorKind,
     readonly stage: 'token' | 'checkins',
     readonly status: number,
+    /** One of `REASONS`, or why there is none. Safe to log. */
+    readonly reason: string = 'none',
   ) {
     super(`${stage}: ${kind} (${status})`)
   }
@@ -41,6 +43,34 @@ function classify(status: number): FsqErrorKind {
   // Documented behaviour: exceeding the rate limit returns 403, not 429.
   if (status === 403 || status === 429) return 'rate_limited_or_forbidden'
   return 'upstream'
+}
+
+/** The error codes we expect. Anything else is reported as `other`, never copied. */
+const REASONS = new Set([
+  // Token request (RFC 6749, plus one Foursquare uses)
+  'invalid_request',
+  'invalid_client',
+  'invalid_grant',
+  'unauthorized_client',
+  'unsupported_grant_type',
+  'redirect_uri_mismatch',
+  // API v2 `meta.errorType`
+  'invalid_auth',
+  'param_error',
+  'endpoint_error',
+  'not_authorized',
+  'rate_limit_exceeded',
+  'quota_exceeded',
+  'deprecated',
+  'server_error',
+])
+
+async function readReason(res: Response): Promise<string> {
+  const body = await res.json().catch(() => null)
+  const { error, meta } = (body ?? {}) as { error?: unknown; meta?: { errorType?: unknown } }
+  const reason = error ?? meta?.errorType
+  if (reason === undefined) return 'none'
+  return typeof reason === 'string' && REASONS.has(reason) ? reason : 'other'
 }
 
 async function request(
@@ -62,8 +92,7 @@ async function request(
     throw new FsqError('upstream', stage, 0)
   }
   if (!res.ok) {
-    await res.body?.cancel()
-    throw new FsqError(classify(res.status), stage, res.status)
+    throw new FsqError(classify(res.status), stage, res.status, await readReason(res))
   }
   return res
 }
