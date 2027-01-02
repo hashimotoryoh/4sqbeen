@@ -7,8 +7,8 @@ import { exchangeCode, type FsqConfig, FsqError, readHistory, redact } from './f
  */
 function logFailure(e: unknown) {
   if (e instanceof FsqError) {
-    const { stage, status, reason, detail } = e
-    console.error({ stage, status, reason, detail })
+    const { stage, kind, status, reason, detail } = e
+    console.error({ stage, kind, status, reason, detail })
   } else if (e instanceof Error) console.error({ reason: e.name, detail: redact(e.message) })
 }
 

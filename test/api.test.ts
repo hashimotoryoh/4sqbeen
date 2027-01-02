@@ -287,6 +287,7 @@ describe('logs', () => {
     expect(written()).toEqual([
       {
         stage: 'token',
+        kind: 'upstream',
         status: 400,
         reason: 'invalid_grant',
         detail: 'Code [secret] of [email] is bad for [secret]',
@@ -296,7 +297,21 @@ describe('logs', () => {
 
   it('records a failure while reading the history', async () => {
     await run({ mode: '402' })
-    expect(written()).toEqual([{ stage: 'checkins', status: 402, reason: '', detail: '' }])
+    expect(written()).toMatchObject([{ stage: 'checkins', kind: 'payment_required', status: 402 }])
+  })
+
+  it.each([
+    ['upstream', () => new Response(new ReadableStream({ start: (c) => c.error(new Error()) }))],
+    ['bad_response', () => new Response('not json')],
+  ])('tells a reply cut off from one it cannot read: %s', async (kind, reply) => {
+    const { env } = await setup()
+    const { cookie, state } = await connect(env)
+    const real = globalThis.fetch
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) =>
+      String(input).includes('/v2/') ? reply() : real(input, init),
+    )
+    await (await post(env, cookie, { code: 'mock-code', state })).text()
+    expect(written()).toMatchObject([{ stage: 'checkins', kind, status: 200 }])
   })
 
   it('writes nothing when all goes well', async () => {

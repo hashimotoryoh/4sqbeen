@@ -97,7 +97,7 @@ GitHubでリリースを公開すると、検査の成功後に自動で本番�
 Cloudflareのダッシュボードで Workers → `4sqbeen` → Observability を開く。最長7日残る。
 
 - **リクエストの記録**はCloudflareが自動で残す(日時、IPアドレス、国、ブラウザ、パス、ステータス)。静的なページは対象外
-- **読み取りの失敗**は `worker/stream.ts` が1行残す。`/api/checkins` は200を返してから結果を送るので、リクエストの記録では成功に見える。`stage`、`status`、Foursquareの説明(`reason`、`detail`)を見る
+- **読み取りの失敗**は `worker/stream.ts` が1行残す。`/api/checkins` は200を返してから結果を送るので、リクエストの記録では成功に見える。`stage`、`kind`、`status`、Foursquareの説明(`reason`、`detail`)を見る
 
 守ること:
 
