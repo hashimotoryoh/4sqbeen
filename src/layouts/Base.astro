@@ -154,11 +154,11 @@ const t = messages[lang]
   const year = document.querySelector('#year')
   if (year) year.textContent = String(new Date().getFullYear())
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-lang]')) {
+    const href = a.getAttribute('href')!
     a.addEventListener('click', () => {
       // `/` follows the choice: name this page's language, so Back returns to it.
       if (location.pathname === '/') history.replaceState(null, '', `/${lang}/`)
       // Goes through the server, which remembers the choice: Safari drops a page's own cookies after 7 days.
-      const href = a.getAttribute('href')!
       a.href = `/api/lang?to=${href}`
       setTimeout(() => (a.href = href))
     })
